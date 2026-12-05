@@ -480,7 +480,7 @@ const COLOR_WORDS = [["dark green", 14], ["neon green", 26], ["light green", 13]
   ["yellow", 0], ["gold", 1], ["golden", 1], ["orange", 2], ["red", 3], ["crimson", 3], ["scarlet", 3], ["pink", 5], ["magenta", 28], ["purple", 6], ["violet", 6], ["lavender", 6], ["lilac", 6],
   ["indigo", 7], ["blue", 9], ["navy", 31], ["cyan", 27], ["teal", 11], ["turquoise", 11], ["aqua", 11], ["mint", 13], ["green", 12], ["lime", 29], ["emerald", 14], ["black", 17], ["gray", 19], ["grey", 19],
   ["silver", 19], ["white", 21], ["brown", 22], ["tan", 23], ["beige", 25], ["cream", 25], ["maroon", 30], ["peach", 24]];
-const B_SHAPES = ["bean", "blob", "block", "bot", "cat", "ghost", "bunny", "spiky"];
+const B_SHAPES = ["bean", "blob", "puff", "bot", "cat", "ghost", "bunny", "spiky"];
 const B_EYES = ["big", "happy", "sleepy", "glow", "visor", "star", "cool", "one"];
 const B_MOUTHS = ["smile", "open", "grin", "none"];
 const B_HEADS = ["none", "crown", "cap", "beanie", "headphones", "horns", "bow", "antenna", "halo", "wizard", "helmet", "flower", "leaf", "ears", "tophat", "hood"];
@@ -499,12 +499,12 @@ function mix(a, b, k) { const x = hex2(a), y = hex2(b); return "#" + x.map((v, i
 const lighten = (h, k) => mix(h, "#ffffff", k), darken = (h, k) => mix(h, "#000000", k);
 
 /* ---------- the buddy drawing (original "Champ buddy" characters) ---------- */
-const TOPY = { bean: 36, blob: 50, block: 40, bot: 42, cat: 36, ghost: 34, bunny: 36, spiky: 38 };
+const TOPY = { bean: 36, blob: 50, puff: 46, bot: 42, cat: 36, ghost: 34, bunny: 36, spiky: 38 };
 const BODY = {
   bean: "M60 36C86 36 96 58 96 84C96 110 82 124 60 124C38 124 24 110 24 84C24 58 34 36 60 36Z",
   blob: "M60 50C92 50 104 72 104 94C104 116 86 124 60 124C34 124 16 116 16 94C16 72 28 50 60 50Z",
-  block: "M31 40H89Q96 40 96 47V117Q96 124 89 124H31Q24 124 24 117V47Q24 40 31 40Z",
-  bot: "M36 42H84Q98 42 98 56V112Q98 124 86 124H34Q22 124 22 112V56Q22 42 36 42Z",
+  puff: "M34 124C20 124 15 112 21 102C11 94 14 78 27 76C25 60 40 50 52 56C58 42 78 42 84 56C96 50 108 62 101 77C111 83 109 99 99 103C105 114 97 124 85 124Z",
+  bot: "M44 42H76Q98 42 98 64V104Q98 124 78 124H42Q22 124 22 104V64Q22 42 44 42Z",
   ghost: "M60 34C86 34 96 56 96 82V122L87 115L78 122L69 115L60 122L51 115L42 122L33 115L24 122V82C24 56 34 34 60 34Z",
 };
 BODY.cat = BODY.bean; BODY.bunny = BODY.bean; BODY.spiky = BODY.bean;
@@ -514,7 +514,7 @@ function buddySVG(B, attrs = "", cls = "") {
   const shape = B_SHAPES[B.s] || "bean", eyes = B_EYES[B.e] || "big", mouth = B_MOUTHS[B.m] || "smile";
   const head = B_HEADS[B.h] || "none", face = B_FACES[B.f] || "none", back = B_BACKS[B.b] || "none", pat = B_PATTERNS[B.p] || "none", aura = B_AURAS[B.a] || "none";
   const c1 = C(B.c1), c2 = C(B.c2), hc = C(B.hc), bc = C(B.bc), ec = C(B.ec), ac = C(B.ac);
-  const T = TOPY[shape], ey = shape === "blob" ? 82 : (shape === "block" || shape === "bot") ? 70 : 72, ex = shape === "blob" ? 14 : 13, my = ey + 19;
+  const T = TOPY[shape], ey = shape === "blob" ? 82 : shape === "bot" ? 72 : shape === "puff" ? 78 : 72, ex = shape === "blob" ? 14 : 13, my = ey + 19;
   const ink = "#14213D", body = BODY[shape];
   let o = `<defs><linearGradient id="${id}g" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${lighten(c1, .28)}"/><stop offset="1" stop-color="${darken(c1, .16)}"/></linearGradient>
     <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lighten(hc, .3)}"/><stop offset="1" stop-color="${darken(hc, .12)}"/></linearGradient>
@@ -689,7 +689,7 @@ const PLACE_WORDS = [
   [/garden|farm|flower|park/, { base: 1, wall: 10, floor: 13, props: ["flower", "tree", "sprout", "butterfly"] }],
   [/art|studio|paint|draw/, { base: 0, wall: 25, floor: 23, props: ["painting", "lamp", "plant", "star"] }],
   [/library|book|reading|study/, { base: 0, wall: 25, floor: 22, props: ["shelf", "book", "lamp", "plant"] }],
-  [/game|gaming|arcade|esport|roblox|minecraft/, { base: 0, wall: 31, floor: 17, props: ["dice", "phone", "star", "trophy"] }],
+  [/game|gaming|arcade|esport/, { base: 0, wall: 31, floor: 17, props: ["dice", "phone", "star", "trophy"] }],
   [/sport|stadium|soccer|basketball|gym|field/, { base: 4, wall: 10, floor: 1, props: ["ball", "soccer", "trophy", "flag"] }],
   [/space|galaxy|moon|rocket|planet|star|alien|mars/, { base: 3, wall: 31, floor: 18, props: ["planet", "rocket", "ufo", "crystal"] }],
   [/sky|cloud|heaven|fly/, { base: 1, wall: 10, floor: 20, props: ["rainbow", "kite", "balloon", "sun"] }],
@@ -750,7 +750,7 @@ const PERSONAL = /(@|\b\d{7,}\b|\bmy (real )?name is\b|\baddress\b|\bstreet\b|\b
 const WEAPONS = /\b(sword|swords|shank|venomshank|blade|axe|gun|knife|dagger|weapon|weapons|scythe|spear|bow and arrow)\b/i;
 const FEATURES = [
   ["s", 3, /\b(robot|android|bot|cyborg|mech|machine)\b/], ["s", 4, /\b(cat|kitten|kitty|feline)\b/], ["s", 6, /\b(bunny|rabbit)\b/], ["s", 5, /\b(ghost|spirit|phantom|spooky)\b/],
-  ["s", 1, /\b(slime|blob|jelly|squishy)\b/], ["s", 2, /\b(block|blocky|roblox|minecraft|cube|noob|lego|pixel)\b/], ["s", 7, /\b(dragon|dino|dinosaur|monster|spikes?|spiky)\b/],
+  ["s", 1, /\b(slime|blob|jelly|squishy)\b/], ["s", 2, /\b(cloud|puff|puffy|fluffy|fluff|sheep|cotton|marshmallow)\b/], ["s", 7, /\b(dragon|dino|dinosaur|monster|spikes?|spiky)\b/],
   ["e", 3, /\b(glow|glowing|laser|glaring|red eye|evil eye)\b/], ["e", 4, /\b(visor)\b/], ["e", 2, /\b(sleepy|tired|lazy)\b/], ["e", 1, /\b(happy|cheerful|smiling|kind)\b/],
   ["e", 5, /\b(star eyes|starry)\b/], ["e", 6, /\b(cool|serious|angry|evil|villain|tough|brave)\b/], ["e", 7, /\b(cyclops|one eye|one-eyed)\b/],
   ["m", 2, /\b(grin|grinning|laugh|laughing|silly)\b/], ["m", 1, /\b(shout|shouting|roar|surprised)\b/],
@@ -761,7 +761,7 @@ const FEATURES = [
   ["f", 1, /\b(glasses|nerd|spectacles|smart)\b/], ["f", 2, /\b(mask|masked|bandana)\b/], ["f", 3, /\b(goggles|pilot|scientist|inventor)\b/],
   ["b", 1, /\b(cape|superhero|hero)\b/], ["b", 2, /\b(wings?|fairy|bird|winged)\b/], ["b", 3, /\b(scarf)\b/], ["b", 4, /\b(tail|tails)\b/], ["b", 5, /\b(backpack|explorer|adventurer)\b/],
   ["b", 6, /\b(jetpack|jet pack)\b/], ["b", 7, /\b(fins?|fish|shark)\b/],
-  ["p", 1, /\b(belly|tummy)\b/], ["p", 2, /\b(spots?|spotted|dots?|cheetah|leopard|dalmatian)\b/], ["p", 3, /\b(stripes?|striped|tiger|zebra)\b/], ["p", 4, /\b(glitch|glitchy|hacker|hacked|corrupt|corrupted|virus|code)\b/],
+  ["p", 1, /\b(belly|tummy)\b/], ["p", 2, /\b(spots?|spotted|dots?|cheetah|leopard|dalmatian)\b/], ["p", 3, /\b(stripes?|striped|tiger|zebra)\b/], ["p", 4, /\b(glitch|glitchy|hacker|hacked|corrupt|corrupted)\b/],
   ["p", 5, /\b(skeleton|ribs?|ribcage|bones?|skull)\b/], ["p", 6, /\b(stars|galaxy|cosmic)\b/], ["p", 7, /\b(freckles?)\b/],
   ["a", 1, /\b(flames?|fire|burning|blaze)\b/], ["a", 2, /\b(sparkles?|sparkly|shiny|magic)\b/], ["a", 3, /\b(glitch|glitching|static|error)\b/],
 ];
@@ -786,7 +786,9 @@ function readFeatures(text) {
     }
   }
   const bw = new RegExp(BODY_WORDS.source, "g"); let mm;
-  while ((mm = bw.exec(t))) { const near = cw.filter(c => Math.abs(c.at - mm.index) < 26).sort((a, b) => Math.abs(a.at - mm.index) - Math.abs(b.at - mm.index))[0]; if (near) { colors.c1 = near.i; break; } }
+  const bodyVotes = {};
+  while ((mm = bw.exec(t))) { const near = cw.filter(c => Math.abs(c.at - mm.index) < 26).sort((a, b) => Math.abs(a.at - mm.index) - Math.abs(b.at - mm.index))[0]; if (near) bodyVotes[near.i] = (bodyVotes[near.i] || 0) + (/^(body|torso|skin|fur)$/.test(mm[1]) ? 2 : 1) * (near.at < mm.index && mm.index - near.at < 14 ? 3 : 1); }
+  const topBody = Object.entries(bodyVotes).sort((a, b) => b[1] - a[1])[0]; if (topBody) colors.c1 = +topBody[0];
   const counts = {}; cw.forEach(c => counts[c.i] = (counts[c.i] || 0) + 1);
   const palette = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(x => +x[0]);
   return { parts, colors, palette };
@@ -813,7 +815,7 @@ async function jget(url, ms = 7000) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
   try { const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error("bad"); return await r.json(); } finally { clearTimeout(t); }
 }
-const cleanWiki = s => s.replace(/\{\{[^{}|]*\|([^{}|]*)\}\}/g, "$1").replace(/\{\{[^{}|]*\}\}/g, " ").replace(/\{\{[^{}|]*\|/g, " ").replace(/\}\}/g, " ").replace(/\[\[(?:File|Image):[^\]]*\]\]/gi, " ")
+const cleanWiki = s => s.replace(/(^|[^'])''[^']+''(?!')/g, "$1 ").replace(/\{\{[^{}|]*\|([^{}|]*)\}\}/g, "$1").replace(/\{\{[^{}|]*\}\}/g, " ").replace(/\{\{[^{}|]*\|/g, " ").replace(/\}\}/g, " ").replace(/\[\[(?:File|Image):[^\]]*\]\]/gi, " ")
   .replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, "$1").replace(/\[\[([^\]]*)\]\]/g, "$1").replace(/<[^>]+>/g, " ").replace(/'''?|==+/g, " ").replace(/\s+/g, " ");
 function parseRequest(text) {
   const t = text.trim();
@@ -826,7 +828,7 @@ function parseRequest(text) {
 async function lookUpCharacter(req, step) {
   if (req.from) {
     const s = req.from.toLowerCase().replace(/[^a-z0-9]/g, "");
-    const cands = [s, s + "2024", s + "2025", s + "game", s + "-game", s + "roblox", "roblox-" + s, s + "2023", s + "wiki", s + "-roblox"];
+    const cands = [s, s + "2024", s + "2025", s + "game", s + "-game", s + "2023", s + "wiki", "the" + s];
     step(`Searching for the ${req.from} wiki`);
     const tries = await Promise.allSettled(cands.map(async (sub, i) => {
       const d = await jget(`https://${sub}.fandom.com/api.php?action=query&list=search&srsearch=${encodeURIComponent(req.who)}&srlimit=1&titles=${encodeURIComponent(req.who)}&redirects=1&format=json&origin=*`);
@@ -841,12 +843,13 @@ async function lookUpCharacter(req, step) {
         jget(`${api}?action=query&titles=${tt}&prop=pageimages|categories&piprop=thumbnail&pithumbsize=200&cllimit=30&format=json&origin=*`).catch(() => null),
         jget(`${api}?action=parse&page=${tt}&prop=sections&format=json&origin=*`).catch(() => null)]);
       const page = info ? Object.values(info.query.pages)[0] : {};
-      const sec = (secs?.parse?.sections || []).find(x => /appearance|design|description|looks?\b|physiology|physical/i.test(x.line));
+      const sl = (secs?.parse?.sections || []).map(x => ({ ...x, line: x.line.replace(/<[^>]+>/g, "").trim() }));
+      const sec = sl.find(x => /^(physical )?(appearance|design|description|physiology|looks?)$/i.test(x.line)) || sl.find(x => /\b(appearance|physiology|character design)\b/i.test(x.line));
       step(sec ? "Reading how the character looks" : "Reading about the character");
       const wt = await jget(`${api}?action=parse&page=${tt}&prop=wikitext&section=${sec ? sec.index : 0}&format=json&origin=*`).catch(() => null);
       const cats = (page.categories || []).map(c => c.title).join(" ");
       return { title: hit.title, site: `${req.from} wiki (fandom.com)`, url: `https://${hit.sub}.fandom.com/wiki/${encodeURIComponent(hit.title.replace(/ /g, "_"))}`,
-        text: cleanWiki(wt?.parse?.wikitext?.["*"] || "").slice(0, 4000), extra: /roblox/i.test(cats + " " + req.from) ? "roblox" : "", image: page.thumbnail?.source || "" };
+        text: cleanWiki(wt?.parse?.wikitext?.["*"] || "").slice(0, 4000), extra: "", image: page.thumbnail?.source || "", looks: !!sec };
     }
   }
   step(`Searching Wikipedia for “${req.who}”`);
@@ -865,15 +868,20 @@ async function designBuddy(text, step, variant = 0) {
   if (found?.image) { step("Studying the picture's colors (k-means clustering)"); try { pic = await pictureColors(found.image); } catch (e) { pic = null; } }
   step("Designing your buddy");
   const mine = readFeatures(text), wiki = found ? readFeatures(found.text + " " + found.extra) : { parts: {}, colors: {}, palette: [] };
+  // a wiki page talks about lots of things, so only keep its strongest clues about how the character LOOKS
+  const BODYISH = { h: [5, 7, 8, 13], b: [1, 2, 4, 7], p: [1, 2, 3, 5], e: [3, 7] };
+  const keep = Object.entries(wiki.parts).filter(([k, v]) => found?.looks ? (v.count >= 1) : (k === "s" || (BODYISH[k] || []).includes(v.v)))
+    .sort((a, b) => b[1].count - a[1].count).slice(0, found?.looks ? 5 : 3);
+  wiki.parts = Object.fromEntries(keep);
   if (WEAPONS.test(text) || (found && WEAPONS.test(found.text))) notes.push("Weapons are left out. Buddies are friendly!");
   const B = defaultBuddy(Math.floor(Math.random() * 8) + variant);
   B.m = 0; B.p = 1; B.h = 0; B.a = 0; B.b = 0; B.f = 0; B.e = 0;
+  if (found) B.s = [0, 1, 0, 2][Math.floor(Math.random() * 4)]; // characters start round and squishy
   for (const k of Object.keys(PART_LIST)) { const p = mine.parts[k] || wiki.parts[k]; if (p) B[k] = p.v; }
-  if (found?.extra === "roblox" && !mine.parts.s) B.s = 2;
   if (B.p === 1 && !(mine.parts.p || wiki.parts.p) && B.s === 3) B.p = 0;
   // colours: your words first, then the wiki words, then the picture
   const vivid = (pic || []).filter(c => c.vivid).map(c => c.idx), darkC = (pic || []).filter(c => !c.vivid && c.share > .25).map(c => c.idx);
-  const pal = [...new Set([...(mine.colors.c1 != null ? [mine.colors.c1] : []), ...mine.palette, ...(wiki.colors.c1 != null ? [wiki.colors.c1] : []), ...vivid, ...wiki.palette, ...darkC])];
+  const pal = [...new Set([...(mine.colors.c1 != null ? [mine.colors.c1] : []), ...mine.palette, ...vivid, ...(wiki.colors.c1 != null ? [wiki.colors.c1] : []), ...wiki.palette, ...darkC])];
   if (pal.length) B.c1 = pal[0];
   const rest = pal.filter(i => i !== B.c1);
   for (const slot of ["c2", "hc", "bc", "ec", "ac"]) { const c = mine.colors[slot] ?? wiki.colors[slot]; if (c != null) B[slot] = c; }
@@ -885,8 +893,7 @@ async function designBuddy(text, step, variant = 0) {
   if (variant) { // "try again": shuffle the parts you didn't ask for
     for (const k of ["e", "m", "p"]) if (!mine.parts[k] && !wiki.parts[k]) B[k] = Math.floor(Math.random() * (k === "m" ? 3 : k === "e" ? 3 : 3));
   }
-  for (const k of Object.keys(PART_LIST)) if (B[k] && (mine.parts[k] || wiki.parts[k]) && !(k === "s" && found?.extra === "roblox" && !mine.parts.s)) used.push(`${PART_LABEL[k]}: ${PART_LIST[k][B[k]]}`);
-  if (found?.extra === "roblox" && !mine.parts.s) used.unshift("Body: block (Roblox style)");
+  for (const k of Object.keys(PART_LIST)) if (B[k] && (mine.parts[k] || wiki.parts[k])) used.push(`${PART_LABEL[k]}: ${PART_LIST[k][B[k]]}`);
   return { buddy: B, notes, used, source: found ? { title: found.title, site: found.site, url: found.url, pic: !!pic } : null };
 }
 
@@ -1417,7 +1424,7 @@ function resultsText(m) {
 }
 
 /* ---------- sheets ---------- */
-const IDEAS = ["1x1x1 from Forsaken", "Pikachu from Pokemon", "a purple robot with headphones", "a blue cat with a red cape", "a green slime with a crown"];
+const IDEAS = ["Pikachu from Pokemon", "Stitch from Lilo and Stitch", "a purple robot with headphones", "a blue cat with a red cape", "a green slime with a crown"];
 function makerSheet(m) {
   const k = ui.mk || (ui.mk = { prompt: "", steps: [], busy: false, draft: JSON.parse(JSON.stringify(m.buddy)), res: null });
   const B = k.draft, slots = [["c1", "Body"], ["c2", "Pattern"], ["hc", "Head"], ["bc", "Back"], ["ec", "Eyes"], ["ac", "Aura"]];
@@ -1427,7 +1434,7 @@ function makerSheet(m) {
       <p class="small" style="margin:0 0 6px">Type what you want your buddy to look like. Name a character and where it's from, and the AI looks up its design online.</p>
       ${k.res?.source ? `<p class="small" style="margin:0"><b>Inspired by:</b> <a href="${esc(k.res.source.url)}" target="_blank" rel="noopener noreferrer">${esc(k.res.source.title)}</a> (${esc(k.res.source.site)})</p>` : ""}</div></div>
     <div class="field" style="margin-top:12px"><label for="mkPrompt" class="sr">Describe your buddy</label>
-      <textarea id="mkPrompt" class="input" rows="2" maxlength="120" placeholder="e.g. I want 1x1x1 from Forsaken">${esc(k.prompt)}</textarea>
+      <textarea id="mkPrompt" class="input" rows="2" maxlength="120" placeholder="e.g. I want Pikachu from Pokemon">${esc(k.prompt)}</textarea>
       <div class="ideas">${IDEAS.map(t => `<button class="opt" data-act="idea" data-v="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>
     <div class="note" style="margin:0 0 12px">${ic("shield")}<div><b>This search goes online</b> (Fandom wikis and Wikipedia). Only the words you type are sent. Never type your real name, school or address.</div></div>
     <div class="grid2"><button class="btn primary" data-act="makeBuddy" ${k.busy ? "disabled" : ""}>${ic("sparkles")} ${k.busy ? "Designing..." : "Design it"}</button>
