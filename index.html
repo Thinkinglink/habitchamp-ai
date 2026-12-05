@@ -2,167 +2,259 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HabitChamp AI</title>
 <meta name="description" content="An AI habit coach that learns which strategies help each person keep a habit — built for families and student teams.">
+<meta name="theme-color" content="#A9D2F5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#FFF7EC; --card:#FFFFFF; --ink:#1E2230; --muted:#5F6577; --line:#EFE4D3;
-  --brand:#5B4BDB; --brand-ink:#3F31B8; --brand-2:#EEEBFF;
-  --accent:#FF7A2F; --accent-2:#FFF0E5;
-  --good:#11845A; --good-2:#E2F5EC; --miss:#C8461F; --miss-2:#FDEBE4;
-  --radius:20px; --shadow:0 1px 0 rgba(30,34,48,.05),0 8px 24px rgba(30,34,48,.07);
-  color-scheme:light;
+:root {
+  --ink: #14213D; --ink2: #4A5878; --ink3: #8592AD;
+  --glass: rgba(255,255,255,.72); --glass2: rgba(255,255,255,.5); --line: rgba(20,33,61,.08);
+  --amber: #FFC83D; --amber2: #FFB020; --good: #1F9D61; --bad: #E2574C;
+  --r: 28px; --r2: 20px; --shadow: 0 10px 30px rgba(39,76,128,.12), 0 2px 6px rgba(39,76,128,.06);
 }
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-.app{max-width:560px;margin:0 auto;padding:16px 16px 112px;min-height:100vh}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  font: 500 16px/1.45 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #CFE5FA;
+  background-image:
+    radial-gradient(circle at 88% 4%, rgba(255,244,214,.95) 0, rgba(255,236,190,.55) 90px, transparent 230px),
+    radial-gradient(ellipse 160px 40px at 18% 15%, rgba(255,255,255,.75), transparent 70%),
+    radial-gradient(ellipse 120px 30px at 70% 26%, rgba(255,255,255,.6), transparent 70%),
+    linear-gradient(180deg, #9FCBF2 0%, #CFE5FA 38%, #EEF5FC 75%, #F6F9FD 100%);
+  background-attachment: fixed;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #3D8BEA; outline-offset: 2px; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.app { max-width: 480px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 16px 120px; }
+svg.art { display: block; width: 100%; height: 100%; }
+.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ic.sm { width: 18px; height: 18px; }
 
-/* header */
-.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.mascot{width:54px;height:54px;border-radius:18px;background:var(--brand);display:grid;place-items:center;font-size:30px;overflow:hidden;flex:none;box-shadow:var(--shadow)}
-.mascot img{width:100%;height:100%;object-fit:cover}
-.brand h1{margin:0;font-size:23px;font-weight:900;letter-spacing:-.01em;line-height:1.1}
-.brand p{margin:2px 0 0;color:var(--muted);font-size:14px;font-weight:600}
-.gear{margin-left:auto;width:46px;height:46px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:20px}
-.demo-day{display:inline-block;margin-top:4px;background:var(--accent-2);color:#9A3D0B;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px}
+/* top bar */
+.top { display: flex; align-items: center; gap: 12px; padding: 4px 0 2px; }
+.top .hello { flex: 1; min-width: 0; }
+.top .hello small { display: block; color: var(--ink2); font-weight: 600; font-size: 13px; }
+.top .hello b { font-size: 15px; font-weight: 800; }
+.roundbtn { width: 46px; height: 46px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow); }
+.demo-day { display: inline-block; margin-top: 2px; font-size: 11px; font-weight: 800; background: var(--amber); padding: 2px 9px; border-radius: 99px; }
+h1.big { font-size: 34px; line-height: 1.05; letter-spacing: -.03em; font-weight: 800; margin: 18px 0 4px; }
+h1.big span { color: #2A6FC4; }
+.sub { margin: 0 0 14px; color: var(--ink2); font-weight: 600; }
 
-/* cards & text */
-.card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
-.card h2{margin:0 0 6px;font-size:20px;font-weight:900}
-.card h3{margin:0 0 8px;font-size:16px;font-weight:800}
-.muted{color:var(--muted)}
-.small{font-size:14px}
-.row{display:flex;align-items:center;gap:10px}
-.wrap{flex-wrap:wrap}
-.spacer{flex:1}
-.label{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
+/* avatar */
+.av { --a: #8EC5FF; --b: #3D8BEA; width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 18px;
+  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.55), transparent 45%), linear-gradient(140deg, var(--a), var(--b)); box-shadow: inset 0 -3px 6px rgba(0,0,0,.12), 0 4px 10px rgba(39,76,128,.15); text-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.av.s { width: 30px; height: 30px; font-size: 13px; }
+.av.l { width: 56px; height: 56px; font-size: 22px; }
 
 /* chips */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 6px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px 8px 10px;font-weight:800;min-height:44px}
-.chip[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-2);color:var(--brand-ink)}
-.chip .av{font-size:22px}
-.chip.add{color:var(--brand-ink);border-style:dashed}
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; margin: 0 -2px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 99px; padding: 6px 16px 6px 6px; font-weight: 700; font-size: 15px; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 2px 8px rgba(39,76,128,.08); }
+.chip[aria-pressed="true"] { background: var(--amber); box-shadow: 0 6px 16px rgba(255,176,32,.35); }
+.chip.add { padding: 10px 16px; color: var(--ink2); }
 
-/* buttons */
-.btn{border:0;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn.primary{background:var(--brand);color:#fff}
-.btn.good{background:var(--good);color:#fff}
-.btn.miss{background:var(--miss-2);color:var(--miss);border:2px solid #F6CDBE}
-.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
-.btn.block{width:100%}
-.link{background:none;border:0;color:var(--brand-ink);font-weight:800;text-decoration:underline;padding:8px 0;min-height:44px}
-.big2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.big2 .btn{min-height:96px;flex-direction:column;font-size:18px}
-.big2 .btn .e{font-size:34px;line-height:1}
+/* cards */
+.card { background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.7); border-radius: var(--r); padding: 18px; margin: 0 0 14px; box-shadow: var(--shadow); }
+.card h2 { margin: 0 0 4px; font-size: 22px; line-height: 1.2; letter-spacing: -.02em; font-weight: 800; }
+.card h3 { margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+.muted { color: var(--ink2); } .small { font-size: 14px; } .tiny { font-size: 12px; }
+.label { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); margin: 0 0 6px; }
+.sechead { display: flex; align-items: baseline; justify-content: space-between; margin: 20px 4px 10px; }
+.sechead h2 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.sechead button { border: 0; background: none; color: var(--ink2); font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 2px; padding: 4px; }
+.row { display: flex; align-items: center; gap: 10px; } .wrap { flex-wrap: wrap; } .spacer { flex: 1; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-/* habit card */
-.habit{display:flex;gap:14px;align-items:center}
-.habit .hi{width:64px;height:64px;border-radius:18px;background:var(--accent-2);display:grid;place-items:center;font-size:34px;flex:none}
-.habit .name{font-size:21px;font-weight:900;line-height:1.15}
-.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.pill{background:#F6F1E9;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:800;color:#4B5060}
-.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.stat{background:#FBF7F1;border-radius:14px;padding:10px;text-align:center}
-.stat b{display:block;font-size:22px;font-weight:900;line-height:1.1}
-.stat span{font-size:12px;font-weight:800;color:var(--muted)}
+/* image cards (soft colour + 3D illustration) */
+.img { --l: #E0F0FF; --m: #8EC5FF; --d: #3D8BEA; position: relative; overflow: hidden; border-radius: var(--r2);
+  background: radial-gradient(circle at 78% 18%, rgba(255,255,255,.75), transparent 38%), radial-gradient(circle at 10% 110%, color-mix(in srgb, var(--m) 55%, transparent), transparent 55%), linear-gradient(155deg, var(--l) 0%, color-mix(in srgb, var(--l) 45%, var(--m)) 100%); }
+.img::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -10px 24px color-mix(in srgb, var(--m) 30%, transparent); pointer-events: none; }
+.tile { display: flex; flex-direction: column; justify-content: flex-end; text-align: left; border: 0; padding: 14px; min-height: 150px; box-shadow: 0 8px 20px color-mix(in srgb, var(--d) 22%, transparent); }
+.tile .pic { position: absolute; top: 8px; right: 6px; width: 64%; aspect-ratio: 1; }
+.tile b { position: relative; z-index: 1; font-size: 17px; font-weight: 800; line-height: 1.15; }
+.tile small { position: relative; z-index: 1; color: color-mix(in srgb, var(--d) 70%, var(--ink)); font-weight: 700; font-size: 13px; }
+button.tile { transition: transform .12s; } button.tile:active { transform: scale(.97); }
+
+/* hero habit card */
+.hero { min-height: 230px; padding: 0; margin-bottom: 14px; box-shadow: 0 14px 34px color-mix(in srgb, var(--d) 28%, transparent); }
+.hero .pic { position: absolute; right: -6px; top: 4px; width: 62%; aspect-ratio: 1; }
+.hero .tag { position: absolute; left: 14px; top: 14px; display: flex; gap: 6px; flex-wrap: wrap; max-width: 55%; }
+.hero .glassbar { position: absolute; left: 10px; right: 10px; bottom: 10px; background: rgba(255,255,255,.66); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+.hero .glassbar .t { flex: 1; min-width: 0; }
+.hero .glassbar .t small { display: block; color: var(--ink2); font-weight: 700; font-size: 12px; }
+.hero .glassbar .t b { display: block; font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 99px; background: rgba(255,255,255,.75); }
+.pill.amber { background: var(--amber); }
+.pill.dark { background: var(--ink); color: #fff; }
+.pill .ic { width: 15px; height: 15px; }
+
+/* insight tiles */
+.insights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ins { padding: 12px; min-height: 128px; display: flex; flex-direction: column; justify-content: flex-end; border: 0; text-align: left; }
+.ins .pic { position: absolute; top: 4px; right: 2px; width: 58px; height: 58px; }
+.ins b { position: relative; z-index: 1; font-size: 24px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.ins small { position: relative; z-index: 1; font-size: 12px; font-weight: 700; color: color-mix(in srgb, var(--d) 65%, var(--ink)); line-height: 1.2; margin-top: 4px; }
 
 /* week strip */
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
-.dayc{text-align:center;font-size:11px;font-weight:800;color:var(--muted)}
-.dot{width:100%;aspect-ratio:1;max-width:38px;margin:0 auto 3px;border-radius:12px;display:grid;place-items:center;font-size:16px;background:#F3EEE6;color:#9A9FAD}
-.dot.done{background:var(--good-2);color:var(--good)}
-.dot.missed{background:var(--miss-2);color:var(--miss)}
-.dot.today{outline:2px dashed var(--brand);outline-offset:1px}
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.dayc { text-align: center; font-size: 11px; font-weight: 700; color: var(--ink3); }
+.dot { width: 100%; aspect-ratio: 1; max-width: 40px; margin: 0 auto 4px; border-radius: 14px; display: grid; place-items: center; background: rgba(20,33,61,.05); color: var(--ink3); }
+.dot .ic { width: 18px; height: 18px; stroke-width: 3; }
+.dot.done { background: linear-gradient(150deg, #93E0A8, #33B36B); color: #fff; box-shadow: 0 4px 10px rgba(51,179,107,.3); }
+.dot.missed { background: linear-gradient(150deg, #FFC9AE, #F27A4E); color: #fff; }
+.dot.today { outline: 2.5px solid var(--ink); outline-offset: 2px; }
 
-/* reasons */
-.reasons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.reason{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 10px;font-weight:900;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.reason .e{font-size:30px}
+/* buttons */
+.btn { border: 0; border-radius: 99px; padding: 14px 22px; font-weight: 800; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn.primary { background: var(--ink); color: #fff; box-shadow: 0 8px 20px rgba(20,33,61,.25); }
+.btn.ghost { background: rgba(255,255,255,.8); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn.amber { background: var(--amber); box-shadow: 0 8px 18px rgba(255,176,32,.35); }
+.btn.block { width: 100%; }
+.btn:disabled { opacity: .45; cursor: default; }
+.link { display: flex; align-items: center; gap: 4px; margin: 10px auto 0; border: 0; background: none; color: var(--ink2); font-weight: 700; padding: 8px; font-size: 14px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.opt { border: 0; border-radius: 99px; padding: 9px 15px; font-weight: 700; font-size: 14px; background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1.5px var(--line); display: inline-flex; align-items: center; gap: 6px; }
+.opt.amber { background: var(--amber); box-shadow: none; }
+label.opt:has(input:checked) { background: var(--amber); box-shadow: 0 4px 12px rgba(255,176,32,.35); }
+
+/* check-in */
+.checkin { min-height: 170px; }
+.checkin b { font-size: 20px; }
+.reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.reasons .tile { min-height: 140px; }
 
 /* coach */
-.coach{border:3px solid var(--brand);background:linear-gradient(180deg,#F5F3FF, #fff 60%)}
-.coach .who{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--brand-ink);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
-.strategy{display:flex;gap:12px;align-items:center;margin:10px 0 6px}
-.strategy .si{width:56px;height:56px;border-radius:16px;background:var(--brand-2);display:grid;place-items:center;font-size:30px;flex:none}
-.strategy .sn{font-size:22px;font-weight:900;line-height:1.1}
-.why{background:#fff;border:2px dashed #D9D3FF;border-radius:14px;padding:10px 12px;font-size:15px;margin:10px 0}
-.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-weight:800;min-height:44px}
-.opt[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-2)}
-.success{background:var(--good-2);border:2px solid #BDE7D3}
-.success .big{font-size:44px;line-height:1}
-.levelup{background:#FFF4D6;border:2px solid #F6DE95}
-.inbox{background:#FFF0F6;border:2px solid #F8CADF}
+.coach .head { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; color: var(--ink2); margin-bottom: 12px; }
+.coach .head .spark { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--amber); }
+.coach .head .ic { width: 16px; height: 16px; }
+.strat { min-height: 128px; padding: 16px; display: flex; align-items: flex-end; margin-bottom: 12px; }
+.strat .pic { position: absolute; right: 4px; top: 0; width: 120px; height: 120px; }
+.strat .nm { position: relative; z-index: 1; max-width: 60%; }
+.strat .nm small { display: block; font-weight: 700; font-size: 12px; color: color-mix(in srgb, var(--d) 70%, var(--ink)); text-transform: uppercase; letter-spacing: .06em; }
+.strat .nm b { font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.why { margin-top: 12px; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.7); font-size: 14px; display: flex; gap: 10px; align-items: flex-start; }
+.why .ic { color: #7C66E8; margin-top: 1px; }
+.planset { margin: 12px 0 0; font-weight: 800; color: var(--good); display: flex; gap: 6px; align-items: center; }
+.strip { display: flex; gap: 6px; margin-top: 12px; }
+.strip .mini { width: 40px; height: 40px; border-radius: 12px; padding: 3px; opacity: .55; }
+.strip .mini.on { opacity: 1; outline: 2.5px solid var(--ink); outline-offset: 1px; }
+
+/* done / level up */
+.donecard { min-height: 150px; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; margin-bottom: 14px; }
+.donecard .pic { position: absolute; right: 0; top: 0; width: 130px; height: 130px; }
+.donecard h2 { position: relative; margin: 0; font-size: 24px; font-weight: 800; max-width: 70%; }
+.donecard p { position: relative; margin: 4px 0 0; font-size: 14px; max-width: 75%; color: var(--ink2); font-weight: 600; }
+
+/* inbox */
+.inbox { display: flex; gap: 12px; align-items: flex-start; }
+.inbox .pic { width: 54px; height: 54px; flex: none; border-radius: 16px; padding: 4px; }
+
+/* badges */
+.badges { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: none; }
+.badges::-webkit-scrollbar { display: none; }
+.badge { flex: none; width: 78px; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.2; }
+.badge .med { width: 70px; height: 70px; margin: 0 auto 6px; border-radius: 50%; padding: 8px; box-shadow: 0 6px 14px color-mix(in srgb, var(--d) 30%, transparent), inset 0 0 0 3px rgba(255,255,255,.7); }
+.badge.locked .med { filter: grayscale(1); opacity: .35; box-shadow: none; }
+.badge.locked { color: var(--ink3); }
+
+/* lists */
+.lrow { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.lrow:first-of-type { border-top: 0; }
+.lrow .t { flex: 1; min-width: 0; }
+.lrow .t b { display: block; font-weight: 800; }
+.lrow .t span { font-size: 13px; color: var(--ink2); font-weight: 600; }
+.lrow .go { border: 0; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.9); display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--line); }
+.thumb { width: 52px; height: 52px; flex: none; border-radius: 16px; padding: 3px; }
+.up { color: var(--good); font-weight: 800; } .down { color: var(--bad); font-weight: 800; }
 
 /* bars */
-.bar{height:12px;border-radius:99px;background:#F1ECE4;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:var(--brand)}
-.bar.good i{background:var(--good)}
-.bar.acc i{background:var(--accent)}
-.srow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.srow:first-of-type{border-top:0}
-.srow .bar{grid-column:1/-1}
-.best{background:#FFF4D6;color:#8A5A00;border-radius:99px;font-size:12px;font-weight:900;padding:2px 8px;margin-left:6px}
+.bar { height: 10px; border-radius: 99px; background: rgba(20,33,61,.07); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--m, #8EC5FF), var(--d, #3D8BEA)); }
+.bar.gold i { background: linear-gradient(90deg, #FFDD6B, #FFB020); }
+.srow { display: grid; grid-template-columns: 44px 1fr auto; gap: 4px 12px; align-items: center; padding: 8px 0; }
+.srow .thumb { width: 44px; height: 44px; border-radius: 14px; grid-row: span 2; }
+.srow .bar { grid-column: 2 / 4; }
+.pick { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 800; background: var(--amber); padding: 2px 8px; border-radius: 99px; vertical-align: 2px; }
+
+/* stats */
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.kpi { padding: 14px; min-height: 96px; display: flex; flex-direction: column; justify-content: flex-end; }
+.kpi b { position: relative; z-index: 1; font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.kpi small { position: relative; z-index: 1; font-size: 12px; font-weight: 700; color: color-mix(in srgb, var(--d) 65%, var(--ink)); margin-top: 4px; line-height: 1.25; }
+.kpi .pic { position: absolute; right: 2px; top: 2px; width: 50px; height: 50px; }
 
 /* steps */
-.steps{display:grid;gap:10px;counter-reset:s}
-.step{display:flex;gap:12px;align-items:flex-start}
-.step .n{width:34px;height:34px;border-radius:12px;background:var(--brand);color:#fff;font-weight:900;display:grid;place-items:center;flex:none}
+.steps { display: grid; gap: 12px; }
+.step { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
+.step .n { flex: none; width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; color: #fff; background: linear-gradient(150deg, var(--m), var(--d)); }
 
-/* team */
-.member{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.member:first-of-type{border-top:0}
-.member .av{font-size:34px}
-.up{color:var(--good);font-weight:900}
-.down{color:var(--miss);font-weight:900}
-.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kpi .stat b{font-size:28px}
+/* insight rows */
+.insight { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.insight:first-of-type { border-top: 0; }
+.insight .thumb { width: 46px; height: 46px; border-radius: 14px; }
+
+/* team challenge */
+.chal { padding: 18px; padding-top: 22px; min-height: 200px; display: flex; flex-direction: column; justify-content: flex-end; margin-bottom: 14px; box-shadow: 0 14px 30px rgba(242,169,59,.25); }
+.chal .pic { position: absolute; right: 2px; top: 2px; width: 104px; height: 104px; }
+.chal .label, .chal h2 { max-width: 68%; }
+.chal > * { position: relative; z-index: 1; }
+.chal h2 { margin: 0 0 4px; font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.chal .bar { height: 14px; background: rgba(255,255,255,.6); margin-top: 10px; }
+.faces { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.faces > span { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,.7); border-radius: 99px; padding: 3px 10px 3px 3px; font-size: 13px; font-weight: 800; }
+
+/* welcome */
+.welcome { min-height: 300px; padding: 150px 20px 20px; display: flex; flex-direction: column; justify-content: flex-end; margin-bottom: 14px; }
+.welcome .pic { position: absolute; right: 6px; top: 4px; width: 160px; height: 160px; }
+.welcome > * { position: relative; z-index: 1; }
+.welcome h2 { font-size: 30px; line-height: 1.05; letter-spacing: -.03em; margin: 0 0 8px; font-weight: 800; max-width: 75%; }
 
 /* nav */
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-nav.tabs button{border:0;background:none;border-radius:14px;padding:6px 2px;font-size:12px;font-weight:900;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px}
-nav.tabs button .e{font-size:22px}
-nav.tabs button[aria-current="page"]{background:var(--brand-2);color:var(--brand-ink)}
+.tabs { position: fixed; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 5; display: flex; justify-content: center; pointer-events: none; }
+.tabs .in { pointer-events: auto; display: flex; gap: 4px; padding: 7px; border-radius: 99px; background: rgba(255,255,255,.78); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 12px 30px rgba(20,33,61,.18), inset 0 0 0 1px rgba(255,255,255,.8); }
+.tabs button { border: 0; background: none; height: 50px; min-width: 50px; border-radius: 99px; display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--ink2); font-weight: 800; font-size: 14px; padding: 0 14px; }
+.tabs button .l { display: none; }
+.tabs button[aria-current="page"] { background: var(--ink); color: #fff; padding: 0 18px; }
+.tabs button[aria-current="page"] .l { display: inline; }
 
 /* sheet */
-.scrim{position:fixed;inset:0;background:rgba(20,22,32,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
-.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 16px 28px}
-.sheet h2{margin:0 0 12px;font-size:22px;font-weight:900}
-.field{margin-bottom:14px}
-.field > label,.field > .label{display:block;font-weight:800;margin-bottom:6px;font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink)}
-.input{width:100%;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;min-height:50px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.note{background:#F2F7FF;border:2px solid #D4E3FB;border-radius:14px;padding:12px;font-size:14px}
-hr.sep{border:0;border-top:1px solid var(--line);margin:18px 0}
+.scrim { position: fixed; inset: 0; z-index: 10; background: rgba(20,33,61,.35); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; background: linear-gradient(180deg, #EAF4FD, #FBFDFF 140px); border-radius: 30px 30px 0 0; padding: 12px 20px max(24px, env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px rgba(20,33,61,.2); }
+.sheet::before { content: ""; display: block; width: 44px; height: 5px; border-radius: 9px; background: rgba(20,33,61,.15); margin: 0 auto 14px; }
+.sheet h2 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin: 0 0 14px; }
+.field { margin-bottom: 16px; }
+.field > label, .field > .label { display: block; font-size: 13px; font-weight: 800; color: var(--ink2); margin-bottom: 6px; text-transform: none; letter-spacing: 0; }
+.input { width: 100%; padding: 13px 16px; border-radius: 16px; border: 0; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); font-size: 16px; }
+.pickgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pickgrid label { cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; min-height: 88px; padding: 8px 10px; font-size: 13px; font-weight: 800; line-height: 1.15; }
+.pickgrid label .pic { position: absolute; top: 2px; right: 2px; width: 52px; height: 52px; }
+.pickgrid label span { position: relative; z-index: 1; }
+.pickgrid label:has(input:checked) { outline: 3px solid var(--ink); outline-offset: 1px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.swatches label { cursor: pointer; border-radius: 50%; }
+.swatches label:has(input:checked) .av { outline: 3px solid var(--ink); outline-offset: 2px; }
+.sep { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.note { font-size: 14px; background: rgba(255,255,255,.8); border-radius: 16px; padding: 12px 14px; display: flex; gap: 10px; }
+.note .ic { color: var(--good); }
+.mrow { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 
-/* burst */
-.burst{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
-.burst span{position:absolute;bottom:20%;font-size:28px;animation:fly 1.2s ease-out forwards}
-@keyframes fly{to{transform:translate(var(--x),-60vh) rotate(var(--r));opacity:0}}
-@media (prefers-reduced-motion:reduce){.burst{display:none}}
-.forecast{margin-top:12px;background:#F2F7FF;border:2px solid #D4E3FB;border-radius:14px;padding:10px 12px;font-size:15px}
-.minichal{display:flex;align-items:center;gap:10px;background:#FFF4D6;border:2px solid #F6DE95;border-radius:16px;padding:10px 12px;margin-bottom:14px;font-weight:800;font-size:14px}
-.minichal .bar{flex:1}
-.bar.gold i{background:#E9A800}
-.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.badge{text-align:center;font-size:12px;font-weight:800;line-height:1.2;background:#FBF7F1;border-radius:14px;padding:8px 4px}
-.badge .bi{font-size:28px;display:block;margin-bottom:2px}
-.badge.locked{opacity:.4;filter:grayscale(1)}
-.insight{padding:8px 0;border-top:1px solid var(--line)}
-.insight:first-of-type{border-top:0}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:800;z-index:40;font-size:15px;max-width:90vw}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* toast + burst */
+.toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 20; background: var(--ink); color: #fff; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 99px; box-shadow: 0 10px 30px rgba(20,33,61,.3); animation: tin .25s ease-out; max-width: calc(100% - 32px); text-align: center; }
+@keyframes tin { from { opacity: 0; transform: translate(-50%, 10px); } }
+.burst { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
+.burst i { position: absolute; top: 45%; width: 10px; height: 16px; border-radius: 3px; animation: fly 1.3s cubic-bezier(.2,.7,.4,1) forwards; }
+@keyframes fly { to { transform: translate(var(--x), -260px) rotate(var(--r)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .burst { display: none; } .toast { animation: none; } button.tile { transition: none; } }
+@media (max-width: 360px) { .insights { grid-template-columns: 1fr 1fr; } h1.big { font-size: 30px; } .pickgrid { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -182,41 +274,139 @@ const KEY = "habitchamp-ai-v1";
 const EXPLORE_RATE = 0.2;           // 1 out of 5 times the AI tests a different idea
 const FAMILY_WEIGHT = 0.5;          // how much the team's experience counts for you
 
+/* ---------- colours: soft analogous palettes [light, mid, deep] ---------- */
+const PAL = {
+  sky:    ["#E0F0FF", "#8EC5FF", "#3D8BEA"],
+  lilac:  ["#EEE8FF", "#B9A7FF", "#7C66E8"],
+  peach:  ["#FFEBDD", "#FFB38A", "#F27A4E"],
+  aqua:   ["#DDF7F4", "#86DCD3", "#2FA9A0"],
+  lemon:  ["#FFF6D2", "#FFDD6B", "#F2A93B"],
+  mint:   ["#E3F9E9", "#93E0A8", "#33B36B"],
+  rose:   ["#FFE6EE", "#FFA3BF", "#E9608A"],
+  indigo: ["#E6E8FF", "#9EA8FF", "#5560E0"],
+};
+const palVars = k => { const p = PAL[k] || PAL.sky; return `--l:${p[0]};--m:${p[1]};--d:${p[2]}`; };
+
+/* ---------- soft 3D illustrations (drawn in code, no emoji, no image files) ----------
+   Each function gets: A = light→mid gradient, B = mid→deep gradient, L/M/D = plain colours */
+const W = "#fff";
+const hi = (d, o = .55) => `<path d="${d}" fill="${W}" opacity="${o}"/>`;
+const ARTS = {
+  book: (A, B, L, M, D) => `<path d="M7 49 q12.5-6 25 0 q12.5-6 25 0 v4 q-12.5-6-25 0 q-12.5-6-25 0z" fill="${D}"/><path d="M8 16 q12-7 24 0 v32 q-12-7-24 0z" fill="${A}"/><path d="M56 16 q-12-7-24 0 v32 q12-7 24 0z" fill="${B}"/><path d="M13 24 q7-2 14 0M13 31 q7-2 14 0M13 38 q7-2 14 0M37 24 q7-2 14 0M37 31 q7-2 14 0M37 38 q5-1.5 9 0" stroke="${W}" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/>`,
+  pencil: (A, B, L, M, D) => `<g transform="rotate(38 32 32)"><rect x="25" y="4" width="14" height="40" rx="4" fill="${B}"/><rect x="25" y="4" width="6" height="40" rx="3" fill="${W}" opacity=".35"/><rect x="25" y="2" width="14" height="8" rx="4" fill="${L}"/><path d="M25 44h14l-7 14z" fill="#FFE3BF"/><path d="M29.5 53h5l-2.5 5z" fill="${D}"/></g>`,
+  music: (A, B, L, M, D) => `<path d="M26 16 L54 9 v9 L26 25z" fill="${A}"/><rect x="26" y="16" width="5.5" height="31" rx="2.5" fill="${B}"/><rect x="49" y="9" width="5.5" height="31" rx="2.5" fill="${B}"/><ellipse cx="21" cy="47" rx="10" ry="8" fill="${B}"/><ellipse cx="44" cy="40" rx="10" ry="8" fill="${B}"/>${hi("M15 44 q3-4 8-3 q-5 1-6 5z")}${hi("M38 37 q3-4 8-3 q-5 1-6 5z")}`,
+  shoe: (A, B, L, M, D) => `<path d="M8 42 q1-18 13-21 q5 6 9 8 q12 4 21 6 q7 2 7 9 v2 H8z" fill="${A}"/><path d="M8 44 h50 v3 a6 6 0 0 1-6 6 H14 a6 6 0 0 1-6-6z" fill="${B}"/><path d="M24 29l5-3M28 33l5-3M33 36l4-3" stroke="${W}" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>${hi("M12 38 q1-10 8-13 q-4 6-5 13z", .5)}`,
+  moon: (A, B, L, M, D) => `<path d="M38 8 A24 24 0 1 0 56 42 A19 19 0 0 1 38 8z" fill="${B}"/>${hi("M20 18 q-8 8-6 20 q3-12 12-18z", .45)}<circle cx="50" cy="14" r="2.5" fill="${M}"/><circle cx="56" cy="26" r="1.6" fill="${M}"/>`,
+  phone: (A, B, L, M, D) => `<rect x="17" y="6" width="30" height="50" rx="8" fill="${B}"/><rect x="21" y="12" width="22" height="36" rx="4" fill="${A}"/><circle cx="32" cy="52" r="2" fill="${L}"/><path d="M27 30 a6 6 0 1 0 10 0" stroke="${D}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M32 24v7" stroke="${D}" stroke-width="2.5" stroke-linecap="round"/>`,
+  star: (A, B, L, M, D) => `<path d="M32 6 l7.6 15.4 17 2.5 -12.3 12 2.9 16.9 -15.2-8 -15.2 8 2.9-16.9 -12.3-12 17-2.5z" fill="${B}" stroke="${B}" stroke-width="3" stroke-linejoin="round"/>${hi("M32 14 l4 9 -8 1z", .5)}`,
+  thought: (A, B, L, M, D) => `<circle cx="22" cy="30" r="12" fill="${A}"/><circle cx="37" cy="23" r="14" fill="${A}"/><circle cx="47" cy="35" r="10" fill="${A}"/><rect x="14" y="30" width="40" height="15" rx="7.5" fill="${A}"/><circle cx="14" cy="52" r="4" fill="${A}"/><circle cx="7" cy="58" r="2.5" fill="${A}"/><text x="35" y="41" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="20" font-weight="800" text-anchor="middle" fill="${D}">?</text>${hi("M27 16 q6-5 14-3 q-8 1-11 6z")}`,
+  clock: (A, B, L, M, D) => `<circle cx="18" cy="13" r="6" fill="${B}"/><circle cx="46" cy="13" r="6" fill="${B}"/><circle cx="32" cy="35" r="21" fill="${B}"/><circle cx="32" cy="35" r="16" fill="${L}"/><path d="M32 35V24M32 35l8 5" stroke="${D}" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="35" r="2.6" fill="${D}"/>${hi("M17 26 q4-8 12-10 q-6 4-9 12z", .6)}`,
+  mountain: (A, B, L, M, D) => `<path d="M4 54 L25 16 L37 34 L45 24 L60 54z" fill="${B}"/><path d="M25 16 L37 34 L33 54 H20z" fill="${A}" opacity=".55"/><path d="M25 16 L19 27 l4-2 3 3 3-3 3 2z" fill="${W}" opacity=".9"/><path d="M45 24 l-4 6 3-1 2 2 2-2 2 1z" fill="${W}" opacity=".85"/><path d="M25 16 V5" stroke="${D}" stroke-width="2.2"/><path d="M25 5 l9 3 -9 3z" fill="${D}"/>`,
+  sleepy: (A, B, L, M, D) => `<circle cx="22" cy="34" r="12" fill="${A}"/><circle cx="36" cy="27" r="14" fill="${A}"/><circle cx="47" cy="38" r="10" fill="${A}"/><rect x="12" y="34" width="44" height="15" rx="7.5" fill="${A}"/><path d="M24 39 q3 3 6 0M38 39 q3 3 6 0" stroke="${D}" stroke-width="2.4" fill="none" stroke-linecap="round"/><text x="48" y="17" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="13" font-weight="800" fill="${D}">z</text><text x="55" y="9" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="9" font-weight="800" fill="${D}">z</text>${hi("M26 20 q6-5 13-3 q-7 1-10 6z")}`,
+  link: (A, B, L, M, D) => `<g transform="rotate(-35 32 32)"><rect x="6" y="23" width="30" height="18" rx="9" fill="none" stroke="${B}" stroke-width="7"/><rect x="28" y="23" width="30" height="18" rx="9" fill="none" stroke="${M}" stroke-width="7"/><path d="M12 25 q6-3 14-2" stroke="${W}" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/></g>`,
+  bell: (A, B, L, M, D) => `<circle cx="32" cy="9" r="3.5" fill="${D}"/><path d="M32 11 c-12 0-17 9-17 19 v9 l-5 7 h44 l-5-7 v-9 c0-10-5-19-17-19z" fill="${B}"/><circle cx="32" cy="51" r="5.5" fill="${D}"/>${hi("M20 34 q0-14 9-17 q-5 7-5 17z", .5)}`,
+  people: (A, B, L, M, D) => `<circle cx="42" cy="20" r="8" fill="${B}"/><path d="M28 52 q0-19 14-19 q14 0 14 19z" fill="${B}"/><circle cx="23" cy="23" r="9" fill="${A}"/><path d="M7 54 q0-20 16-20 q16 0 16 20z" fill="${A}"/>${hi("M18 19 q2-5 7-5 q-4 2-5 6z", .7)}`,
+  calendar: (A, B, L, M, D) => `<rect x="8" y="12" width="48" height="42" rx="9" fill="${A}"/><path d="M8 21 a9 9 0 0 1 9-9 h30 a9 9 0 0 1 9 9 v5 H8z" fill="${B}"/><rect x="18" y="6" width="5" height="11" rx="2.5" fill="${D}"/><rect x="41" y="6" width="5" height="11" rx="2.5" fill="${D}"/><circle cx="20" cy="35" r="3" fill="${W}"/><circle cx="32" cy="35" r="3" fill="${W}"/><circle cx="20" cy="45" r="3" fill="${W}"/><path d="M37 45 h10 m-4-4 l4 4 -4 4" stroke="${D}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+  sprout: (A, B, L, M, D) => `<ellipse cx="32" cy="52" rx="16" ry="5" fill="${D}" opacity=".55"/><path d="M32 52 V30" stroke="${D}" stroke-width="3.5" stroke-linecap="round"/><path d="M32 36 c-13 0-20-8-20-18 c11 0 20 7 20 18z" fill="${A}"/><path d="M32 31 c0-11 8-19 21-19 c0 11-8 19-21 19z" fill="${B}"/>${hi("M16 20 q8 1 12 8 q-6-5-12-8z", .6)}`,
+  split: (A, B, L, M, D) => `<path d="M28 10 a22 22 0 0 0 0 44z" fill="${A}"/><path d="M36 10 a22 22 0 0 1 0 44z" fill="${B}"/>${hi("M24 16 q-10 6-10 16 q2-9 10-12z", .6)}<path d="M32 4 v56" stroke="${D}" stroke-width="2" stroke-dasharray="3 4" opacity=".5"/>`,
+  steps: (A, B, L, M, D) => `<path d="M6 54 V42 H20 V30 H34 V18 H58 V54z" fill="${B}"/><path d="M6 42 h14 v3 H6z M20 30 h14 v3 H20z M34 18 h24 v3 H34z" fill="${W}" opacity=".55"/><path d="M46 18 V5" stroke="${D}" stroke-width="2.2"/><path d="M46 5 l9 3 -9 3z" fill="${D}"/>`,
+  dice: (A, B, L, M, D) => `<rect x="10" y="10" width="44" height="44" rx="12" fill="${B}"/><rect x="10" y="10" width="44" height="38" rx="12" fill="${A}"/><circle cx="22" cy="22" r="4" fill="${D}"/><circle cx="32" cy="29" r="4" fill="${D}"/><circle cx="42" cy="36" r="4" fill="${D}"/>${hi("M16 18 q2-4 8-4 q-6 2-6 6z", .7)}`,
+  gift: (A, B, L, M, D) => `<rect x="10" y="26" width="44" height="28" rx="6" fill="${B}"/><rect x="7" y="18" width="50" height="12" rx="5" fill="${A}"/><rect x="28" y="18" width="8" height="36" fill="${L}"/><path d="M32 18 c-4-10-16-12-15-4 c1 5 9 4 15 4z M32 18 c4-10 16-12 15-4 c-1 5-9 4-15 4z" fill="${D}"/>`,
+  sun: (A, B, L, M, D) => `<g stroke="${M}" stroke-width="4" stroke-linecap="round"><path d="M32 4v7M32 53v7M4 32h7M53 32h7M12 12l5 5M47 47l5 5M52 12l-5 5M17 47l-5 5"/></g><circle cx="32" cy="32" r="15" fill="${B}"/>${hi("M23 26 q3-6 10-7 q-6 3-8 9z", .6)}`,
+  backpack: (A, B, L, M, D) => `<path d="M24 12 a8 8 0 0 1 16 0" stroke="${D}" stroke-width="4" fill="none"/><rect x="12" y="12" width="40" height="44" rx="12" fill="${B}"/><rect x="18" y="34" width="28" height="16" rx="6" fill="${A}"/><path d="M24 40h16" stroke="${D}" stroke-width="2.5" stroke-linecap="round"/>${hi("M16 22 q2-7 9-8 q-6 3-7 10z", .5)}`,
+  flame: (A, B, L, M, D) => `<path d="M32 4 c5 10 18 17 18 33 a18 18 0 0 1-36 0 c0-9 5-14 9-18 c1 7 4 9 7 9 c-3-9 0-17 2-24z" fill="${B}"/><path d="M32 30 c3 5 9 8 9 15 a9 9 0 0 1-18 0 c0-6 5-9 9-15z" fill="#FFE6A3"/>`,
+  trophy: (A, B, L, M, D) => `<path d="M18 14 c-11 0-11 15 2 15M46 14 c11 0 11 15-2 15" stroke="${D}" stroke-width="4" fill="none"/><path d="M17 8 h30 v12 a15 15 0 0 1-30 0z" fill="${B}"/><rect x="28" y="33" width="8" height="10" fill="${D}"/><rect x="18" y="43" width="28" height="11" rx="4" fill="${A}"/><rect x="18" y="49" width="28" height="5" rx="2" fill="${D}" opacity=".35"/>${hi("M22 12 h5 v9 q0 6 3 9 q-8-2-8-10z", .5)}`,
+  medal: (A, B, L, M, D) => `<path d="M18 4 h10 l8 18 h-10z" fill="${A}"/><path d="M46 4 h-10 l-8 18 h10z" fill="${M}"/><circle cx="32" cy="38" r="17" fill="${B}"/><circle cx="32" cy="38" r="11" fill="${A}"/><path d="M32 31 l2.4 4.8 5.3.8 -3.8 3.7 .9 5.3 -4.8-2.5 -4.8 2.5 .9-5.3 -3.8-3.7 5.3-.8z" fill="${D}"/>`,
+  loop: (A, B, L, M, D) => `<path d="M14 30 a18 18 0 0 1 32-11" stroke="${B}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M50 34 a18 18 0 0 1-32 11" stroke="${M}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M40 10 l10 9 -12 3z" fill="${B}"/><path d="M24 54 l-10-9 12-3z" fill="${M}"/>`,
+  heart: (A, B, L, M, D) => `<path d="M32 54 C10 40 6 28 10 19 c4-9 17-10 22 0 c5-10 18-9 22 0 c4 9 0 21-22 35z" fill="${B}"/>${hi("M15 20 q4-6 10-4 q-6 2-8 8z", .6)}`,
+  envelope: (A, B, L, M, D) => `<rect x="8" y="16" width="48" height="34" rx="7" fill="${B}"/><path d="M10 19 l22 17 22-17" stroke="${L}" stroke-width="3.5" fill="none" stroke-linejoin="round"/><path d="M32 30 c-2-4-8-4-8 1 c0 4 8 8 8 8 s8-4 8-8 c0-5-6-5-8-1z" fill="${W}" opacity=".9" transform="translate(0 -16) scale(1)"/>`,
+  target: (A, B, L, M, D) => `<circle cx="30" cy="34" r="22" fill="${B}"/><circle cx="30" cy="34" r="15" fill="${L}"/><circle cx="30" cy="34" r="8" fill="${B}"/><path d="M30 34 L54 10" stroke="${D}" stroke-width="3.5" stroke-linecap="round"/><path d="M54 10 l-1 8 M54 10 l-8 1" stroke="${D}" stroke-width="3.5" stroke-linecap="round"/>`,
+  chart: (A, B, L, M, D) => `<rect x="8" y="34" width="12" height="20" rx="4" fill="${A}"/><rect x="26" y="24" width="12" height="30" rx="4" fill="${B}"/><rect x="44" y="12" width="12" height="42" rx="4" fill="${D}"/>${hi("M28 27 h3 v20 h-3z", .5)}`,
+  sparkle: (A, B, L, M, D) => `<path d="M28 6 c2 14 8 20 22 22 c-14 2-20 8-22 22 c-2-14-8-20-22-22 c14-2 20-8 22-22z" fill="${B}"/><path d="M50 36 c1 6 3 8 9 9 c-6 1-8 3-9 9 c-1-6-3-8-9-9 c6-1 8-3 9-9z" fill="${A}"/>${hi("M28 16 c1 6 3 9 7 11 c-5-1-7-5-7-11z", .6)}`,
+  check: (A, B, L, M, D) => `<circle cx="32" cy="32" r="23" fill="${B}"/><path d="M21 33 l8 8 15-17" stroke="${W}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${hi("M16 26 q4-11 15-13 q-9 5-11 14z", .5)}`,
+  rocket: (A, B, L, M, D) => `<g transform="rotate(40 32 32)"><path d="M32 4 c9 8 12 20 9 36 h-18 c-3-16 0-28 9-36z" fill="${A}"/><circle cx="32" cy="24" r="6" fill="${B}"/><path d="M23 30 l-8 12 h9z M41 30 l8 12 h-9z" fill="${B}"/><path d="M26 42 h12 l-6 14z" fill="#FFB38A"/></g>`,
+};
+let _gid = 0;
+function art(name, pal = "sky", cls = "") {
+  const p = PAL[pal] || PAL.sky, id = "g" + (++_gid);
+  const A = `url(#${id}a)`, B = `url(#${id}b)`;
+  return `<svg class="art ${cls}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="${id}a" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient>
+    <linearGradient id="${id}b" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient></defs>
+    <ellipse cx="32" cy="59" rx="17" ry="3" fill="${p[2]}" opacity=".16"/>${(ARTS[name] || ARTS.star)(A, B, p[0], p[1], p[2])}</svg>`;
+}
+// an "image card" wrapper: soft analogous gradient + illustration
+const pic = (name, pal, cls = "pic") => `<div class="${cls}">${art(name, pal)}</div>`;
+
+/* ---------- line icons (UI controls only) ---------- */
+const ICONS = {
+  home: `<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>`,
+  users: `<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3.2-6 6.5-6s6 2 6.5 6"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14c3 0 5 1.8 5.5 5"/>`,
+  sparkles: `<path d="M10 3c.7 4.3 2.7 6.3 7 7-4.3.7-6.3 2.7-7 7-.7-4.3-2.7-6.3-7-7 4.3-.7 6.3-2.7 7-7z"/><path d="M18.5 15c.3 2 1 2.7 3 3-2 .3-2.7 1-3 3-.3-2-1-2.7-3-3 2-.3 2.7-1 3-3z"/>`,
+  chart: `<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>`,
+  settings: `<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>`,
+  plus: `<path d="M12 5v14M5 12h14"/>`,
+  right: `<path d="M9 6l6 6-6 6"/>`,
+  left: `<path d="M15 6l-6 6 6 6"/>`,
+  copy: `<rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>`,
+  undo: `<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>`,
+  check: `<path d="M5 12.5l4.5 4.5L19 7.5"/>`,
+  x: `<path d="M6 6l12 12M18 6L6 18"/>`,
+  dot: `<circle cx="12" cy="12" r="1.5"/>`,
+  target: `<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/>`,
+  clock: `<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>`,
+  link: `<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>`,
+  flame: `<path d="M12 3c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 .3 2 1.3 3 2.3 3-1-3 0-6 .7-8z"/>`,
+  lock: `<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>`,
+  send: `<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>`,
+  next: `<path d="M5 6l7 6-7 6M13 6l7 6-7 6"/>`,
+  trash: `<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>`,
+  beaker: `<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>`,
+  edit: `<path d="M4 20h4L19 9l-4-4L4 16z"/>`,
+  info: `<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>`,
+  shield: `<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>`,
+  up: `<path d="M12 19V5M6 11l6-6 6 6"/>`,
+  heart: `<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.5 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>`,
+};
+const ic = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[n] || ""}</svg>`;
+
 const REASONS = {
-  forgot: { label: "I forgot",  icon: "🤔", ids: ["anchor", "alarm", "buddy"] },
-  busy:   { label: "Too busy",  icon: "🏃", ids: ["move", "shrink", "split"] },
-  hard:   { label: "Too hard",  icon: "🧗", ids: ["shrink", "steps", "split"] },
-  boring: { label: "Boring",    icon: "😐", ids: ["choice", "reward", "team"] },
+  forgot: { label: "I forgot",  art: "thought",  pal: "lilac", ids: ["anchor", "alarm", "buddy"] },
+  busy:   { label: "Too busy",  art: "clock",    pal: "peach", ids: ["move", "shrink", "split"] },
+  hard:   { label: "Too hard",  art: "mountain", pal: "aqua",  ids: ["shrink", "steps", "split"] },
+  boring: { label: "Boring",    art: "sleepy",   pal: "lemon", ids: ["choice", "reward", "team"] },
 };
 const TIMES = {
-  morning:     { label: "Morning",      icon: "🌅", phrase: "in the morning" },
-  afterschool: { label: "After school", icon: "🎒", phrase: "after school" },
-  evening:     { label: "Evening",      icon: "🌙", phrase: "in the evening" },
+  morning:     { label: "Morning",      art: "sun",      pal: "lemon", phrase: "in the morning" },
+  afterschool: { label: "After school", art: "backpack", pal: "peach", phrase: "after school" },
+  evening:     { label: "Evening",      art: "moon",     pal: "indigo", phrase: "in the evening" },
 };
 const ANCHORS = ["after breakfast", "after I get home", "after dinner", "after brushing my teeth"];
 const UNITS = { min: "minutes", pages: "pages", times: "times" };
-const HABITS = [
-  ["📚", "Read"], ["📝", "Homework on time"], ["🎹", "Practice music"],
-  ["🏃", "Exercise"], ["😴", "Sleep on time"], ["📵", "Less screen time"],
+const HABITS = [ // [illustration, name, palette]
+  ["book", "Read", "sky"], ["pencil", "Homework on time", "lemon"], ["music", "Practice music", "lilac"],
+  ["shoe", "Exercise", "mint"], ["moon", "Sleep on time", "indigo"], ["phone", "Less screen time", "aqua"],
 ];
-const AVATARS = ["🦊", "🐼", "🦉", "🐯", "🐸", "🐙", "🦄", "🐨", "🐧", "🦁"];
-const CHEERS = ["You got this! 💪", "Proud of you 🌟", "Comeback time! 🔁", "Let's do it together 🤝"];
+const habitPal = m => (HABITS.find(h => h[1] === m.habit) || [])[2] || "rose";
+const AVATARS = ["peach", "sky", "mint", "lilac", "rose", "aqua", "lemon", "indigo"]; // avatar colours
+const avatar = (m, cls = "") => `<span class="av ${cls}" style="--a:${(PAL[m.avatar] || PAL.sky)[1]};--b:${(PAL[m.avatar] || PAL.sky)[2]}" aria-hidden="true">${esc((m.name || "?").trim().charAt(0).toUpperCase() || "?")}</span>`;
+const CHEERS = ["You got this!", "Proud of you!", "Comeback time!", "Let's do it together!"];
 
 const unitShort = m => m.unit === "min" ? "min" : UNITS[m.unit];
 const shrunk = m => Math.max(m.unit === "min" ? 5 : 1, Math.round(m.goal / 2));
 const stepUp = m => m.unit === "times" ? 1 : 5;
 
 const STRATS = {
-  anchor: { name: "Link it",          icon: "🔗", action: "anchor", tip: m => `Do your habit right after something you already do every day. Pick one:` },
-  alarm:  { name: "Set a reminder",   icon: "🔔", action: "tip",    tip: m => `Put a sticky note or an alarm where you'll see it ${TIMES[m.time].phrase}.` },
-  buddy:  { name: "Buddy check",      icon: "🤝", action: "tip",    tip: m => `Ask a teammate to send you a cheer ${TIMES[m.time].phrase} as a reminder.` },
-  move:   { name: "Move the time",    icon: "🕒", action: "move",   tip: m => `${TIMES[m.time].label} isn't working. Pick a time that's less busy:` },
-  shrink: { name: "Make it tiny",     icon: "🐜", action: "shrink", tip: m => `Change your goal from ${m.goal} to ${shrunk(m)} ${unitShort(m)}. Small wins still build the habit.` },
-  split:  { name: "Split it in two",  icon: "✂️", action: "tip",    tip: m => `Do half now and half later — about ${Math.max(1, Math.round(m.goal / 2))} ${unitShort(m)} each time.` },
-  steps:  { name: "Just start",       icon: "👣", action: "tip",    tip: m => `Only promise yourself the first 2 minutes. Starting is the hardest part.` },
-  choice: { name: "Switch it up",     icon: "🎲", action: "tip",    tip: m => `Keep the habit, change how you do it: a new book, a new song, a new spot.` },
-  reward: { name: "Reward after",     icon: "🍪", action: "tip",    tip: m => `Pick a small treat you get right after you finish.` },
-  team:   { name: "Do it together",   icon: "👯", action: "tip",    tip: m => `Do it at the same time as a teammate.` },
+  anchor: { name: "Link it",          art: "link",     pal: "lilac",  action: "anchor", tip: m => `Do your habit right after something you already do every day. Pick one:` },
+  alarm:  { name: "Set a reminder",   art: "bell",     pal: "lemon",  action: "tip",    tip: m => `Put a sticky note or an alarm where you'll see it ${TIMES[m.time].phrase}.` },
+  buddy:  { name: "Buddy check",      art: "people",   pal: "rose",   action: "tip",    tip: m => `Ask a teammate to send you a cheer ${TIMES[m.time].phrase} as a reminder.` },
+  move:   { name: "Move the time",    art: "calendar", pal: "peach",  action: "move",   tip: m => `${TIMES[m.time].label} isn't working. Pick a time that's less busy:` },
+  shrink: { name: "Make it tiny",     art: "sprout",   pal: "mint",   action: "shrink", tip: m => `Change your goal from ${m.goal} to ${shrunk(m)} ${unitShort(m)}. Small wins still build the habit.` },
+  split:  { name: "Split it in two",  art: "split",    pal: "aqua",   action: "tip",    tip: m => `Do half now and half later — about ${Math.max(1, Math.round(m.goal / 2))} ${unitShort(m)} each time.` },
+  steps:  { name: "Just start",       art: "steps",    pal: "sky",    action: "tip",    tip: m => `Only promise yourself the first 2 minutes. Starting is the hardest part.` },
+  choice: { name: "Switch it up",     art: "dice",     pal: "lilac",  action: "tip",    tip: m => `Keep the habit, change how you do it: a new book, a new song, a new spot.` },
+  reward: { name: "Reward after",     art: "gift",     pal: "rose",   action: "tip",    tip: m => `Pick a small treat you get right after you finish.` },
+  team:   { name: "Do it together",   art: "people",   pal: "sky",    action: "tip",    tip: m => `Do it at the same time as a teammate.` },
 };
 
 /* ---------- dates ---------- */
@@ -236,6 +426,8 @@ function fresh() { return { v: 1, teamName: "Our Team", members: [], dayOffset: 
 function load() { try { const j = localStorage.getItem(KEY); if (j) return JSON.parse(j); } catch (e) {} return fresh(); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 let S = load();
+// upgrade data saved by older versions (emoji avatars/icons -> colours/illustrations)
+S.members.forEach((m, i) => { if (!PAL[m.avatar]) m.avatar = AVATARS[i % AVATARS.length]; if (!ARTS[m.habitIcon]) m.habitIcon = (HABITS.find(h => h[1] === m.habit) || [])[0] || "star"; });
 let undoSnap = null;
 const ui = { tab: "today", who: S.members[0]?.id || null, flow: null, sheet: null, editId: null };
 
@@ -245,7 +437,7 @@ const byId = id => S.members.find(m => m.id === id);
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
 
 function newMember(o) {
-  return Object.assign({ id: uid(), name: "", avatar: "🦊", habit: "Read", habitIcon: "📚", unit: "min",
+  return Object.assign({ id: uid(), name: "", avatar: "peach", habit: "Read", habitIcon: "book", unit: "min",
     goal: 20, startGoal: 20, time: "afterschool", anchor: "", log: {}, coach: {}, pending: null, inbox: [], levelOfferDay: null }, o);
 }
 
@@ -372,14 +564,14 @@ function weekWarrior(m) {
   return Object.keys(m.log).some(k => { let n = 0; for (let i = 0; i < 7; i++) if (m.log[addDays(k, i)]?.done) n++; return n >= WEEK_TARGET; });
 }
 const BADGES = [
-  { id: "first", icon: "🌱", name: "First Step", desc: "Check in once", test: m => Object.keys(m.log).length >= 1 },
-  { id: "fire", icon: "🔥", name: "On Fire", desc: "3 days in a row", test: m => maxStreak(m) >= 3 },
-  { id: "week", icon: "🏅", name: "Week Warrior", desc: "5 done days in a week", test: weekWarrior },
-  { id: "comeback", icon: "🔁", name: "Comeback Kid", desc: "An AI fix worked", test: m => Object.values(m.log).some(e => e.after && e.after.win) },
-  { id: "honest", icon: "🙌", name: "Honest Champ", desc: "Explain 3 misses", test: m => Object.values(m.log).filter(e => !e.done).length >= 3 },
-  { id: "level", icon: "⭐", name: "Level Up", desc: "Raise your goal", test: m => !!m.leveled },
-  { id: "cheer", icon: "💌", name: "Team Player", desc: "Send 3 cheers", test: m => (m.sent || 0) >= 3 },
-  { id: "champs", icon: "🏆", name: "Team Champs", desc: "Win a team challenge", test: () => everWonChallenge() },
+  { id: "first", art: "sprout", pal: "mint", name: "First Step", desc: "Check in once", test: m => Object.keys(m.log).length >= 1 },
+  { id: "fire", art: "flame", pal: "peach", name: "On Fire", desc: "3 days in a row", test: m => maxStreak(m) >= 3 },
+  { id: "week", art: "medal", pal: "lemon", name: "Week Warrior", desc: "5 done days in a week", test: weekWarrior },
+  { id: "comeback", art: "loop", pal: "aqua", name: "Comeback Kid", desc: "An AI fix worked", test: m => Object.values(m.log).some(e => e.after && e.after.win) },
+  { id: "honest", art: "heart", pal: "rose", name: "Honest Champ", desc: "Explain 3 misses", test: m => Object.values(m.log).filter(e => !e.done).length >= 3 },
+  { id: "level", art: "rocket", pal: "sky", name: "Level Up", desc: "Raise your goal", test: m => !!m.leveled },
+  { id: "cheer", art: "envelope", pal: "lilac", name: "Team Player", desc: "Send 3 cheers", test: m => (m.sent || 0) >= 3 },
+  { id: "champs", art: "trophy", pal: "lemon", name: "Team Champs", desc: "Win a team challenge", test: () => everWonChallenge() },
 ];
 const earned = m => BADGES.filter(b => b.test(m)).map(b => b.id);
 
@@ -402,23 +594,25 @@ function forecast(m) {
 }
 
 // AI pattern finder: looks for patterns in a person's check-ins
-function patterns(m) {
+function patterns(m) { // returns [{art, pal, html}]
   const entries = Object.entries(m.log).sort();
   if (entries.length < 5) return null;
   const out = [], misses = entries.filter(([, e]) => !e.done);
   if (misses.length) {
     const rc = {}; misses.forEach(([, e]) => rc[e.reason] = (rc[e.reason] || 0) + 1);
     const [top, n] = Object.entries(rc).sort((a, b) => b[1] - a[1])[0];
-    out.push(`${REASONS[top].icon} <b>${pct(n, misses.length)}% of misses</b> were “${REASONS[top].label.toLowerCase().replace(/^i /, "I ")}”. That's the #1 thing to fix.`);
+    out.push({ art: REASONS[top].art, pal: REASONS[top].pal, html: `<b>${pct(n, misses.length)}% of misses</b> were “${REASONS[top].label.toLowerCase().replace(/^i /, "I ")}”. That's the #1 thing to fix.` });
     const wd = {}; misses.forEach(([k]) => { const [y, mo, d] = k.split("-").map(Number); const name = new Date(y, mo - 1, d, 12).toLocaleDateString(undefined, { weekday: "long" }); wd[name] = (wd[name] || 0) + 1; });
     const [day, dn] = Object.entries(wd).sort((a, b) => b[1] - a[1])[0];
-    if (dn >= 2) out.push(`📅 Misses happen most on <b>${day}s</b> (${dn} times). Try a smaller goal that day.`);
+    if (dn >= 2) out.push({ art: "calendar", pal: "peach", html: `Misses happen most on <b>${day}s</b> (${dn} times). Try a smaller goal that day.` });
   }
   let best = null;
   for (const r in m.coach) for (const [id, t] of Object.entries(m.coach[r])) if (t.tries >= 2 && (!best || t.wins / t.tries > best.t.wins / best.t.tries)) best = { id, t };
-  if (best) out.push(`${STRATS[best.id].icon} Best fix so far: <b>${STRATS[best.id].name}</b> (worked ${best.t.wins} of ${best.t.tries} times).`);
+  if (best) out.push({ art: STRATS[best.id].art, pal: STRATS[best.id].pal, html: `Best fix so far: <b>${STRATS[best.id].name}</b> (worked ${best.t.wins} of ${best.t.tries} times).` });
   const s = memberSummary(m);
-  if (entries.length >= 6) out.push(s.r2 > s.r1 ? `📈 Getting better: completion went from <b>${s.r1}% to ${s.r2}%</b>.` : s.r2 === s.r1 ? `➡️ Steady: completion stayed at <b>${s.r1}%</b>. The AI keeps testing fixes to help it grow.` : `📉 Completion dipped from ${s.r1}% to ${s.r2}%. The AI will keep testing fixes.`);
+  if (entries.length >= 6) out.push(s.r2 > s.r1 ? { art: "chart", pal: "mint", html: `Getting better: completion went from <b>${s.r1}% to ${s.r2}%</b>.` }
+    : s.r2 === s.r1 ? { art: "chart", pal: "sky", html: `Steady: completion stayed at <b>${s.r1}%</b>. The AI keeps testing fixes to help it grow.` }
+    : { art: "chart", pal: "rose", html: `Completion dipped from ${s.r1}% to ${s.r2}%. The AI will keep testing fixes.` });
   return out;
 }
 
@@ -445,138 +639,152 @@ function memberSummary(m) {
    RENDER
    =========================================================== */
 const $app = document.getElementById("app"), $tabs = document.getElementById("tabs"), $layer = document.getElementById("layer");
+const NAV = [["today", "home", "Today"], ["team", "users", "Team"], ["brain", "sparkles", "AI Coach"], ["results", "chart", "Results"]];
 
 function render() {
+  _gid = 0;
   if (ui.who && !byId(ui.who)) ui.who = S.members[0]?.id || null;
   if (!ui.who && S.members.length) ui.who = S.members[0].id;
   $app.innerHTML = header() + ({ today: viewToday, team: viewTeam, brain: viewBrain, results: viewResults }[ui.tab])();
-  $tabs.innerHTML = `<div class="in">${[["today", "✅", "Today"], ["team", "🏆", "Team"], ["brain", "🧠", "AI Coach"], ["results", "📊", "Results"]]
-    .map(([id, e, l]) => `<button data-act="tab" data-v="${id}" ${ui.tab === id ? 'aria-current="page"' : ""}><span class="e" aria-hidden="true">${e}</span>${l}</button>`).join("")}</div>`;
+  $tabs.innerHTML = `<div class="in">${NAV.map(([id, i, l]) =>
+    `<button data-act="tab" data-v="${id}" aria-label="${l}" ${ui.tab === id ? 'aria-current="page"' : ""}>${ic(i)}<span class="l">${l}</span></button>`).join("")}</div>`;
   $layer.innerHTML = ui.sheet ? sheet() : "";
 }
+function greeting() { const h = new Date().getHours(); return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; }
 function header() {
+  const m = byId(ui.who);
   return `<header class="top">
-    <div class="mascot" aria-hidden="true"><img src="mascot.png" alt="" onerror="this.replaceWith('🏆')"></div>
-    <div class="brand"><h1>HabitChamp AI</h1><p>Your coach for habits that last</p>
-      ${S.dayOffset ? `<span class="demo-day">Demo day: ${esc(niceDate(keyFor(0)))}</span>` : ""}</div>
-    <button class="gear" data-act="open" data-v="settings" aria-label="Settings and demo tools">⚙️</button>
+    ${m ? avatar(m) : `<span class="av" style="--a:#FFDD6B;--b:#F2A93B">${ic("sparkles")}</span>`}
+    <div class="hello"><small>HabitChamp AI</small><b>${m ? `${greeting()}, ${esc(m.name)}` : "Welcome, Champ!"}</b>
+      ${S.dayOffset ? `<br><span class="demo-day">Demo day: ${esc(niceDate(keyFor(0)))}</span>` : ""}</div>
+    <button class="roundbtn" data-act="open" data-v="settings" aria-label="Settings and demo tools">${ic("settings")}</button>
   </header>`;
 }
 function whoChips(addBtn = true) {
   return `<div class="chips" role="group" aria-label="Who is checking in?">${S.members.map(m =>
-    `<button class="chip" data-act="who" data-v="${m.id}" aria-pressed="${m.id === ui.who}"><span class="av" aria-hidden="true">${m.avatar}</span>${esc(m.name)}</button>`).join("")}
-    ${addBtn ? `<button class="chip add" data-act="open" data-v="member">＋ Add</button>` : ""}</div>`;
+    `<button class="chip" data-act="who" data-v="${m.id}" aria-pressed="${m.id === ui.who}">${avatar(m, "s")}${esc(m.name)}</button>`).join("")}
+    ${addBtn ? `<button class="chip add" data-act="open" data-v="member">${ic("plus", "sm")} Add</button>` : ""}</div>`;
 }
 function weekStrip(m) {
   let h = "";
   for (let o = -6; o <= 0; o++) {
     const k = keyFor(o), e = m.log[k];
-    const cls = e ? (e.done ? "done" : "missed") : "", sym = e ? (e.done ? "✓" : "✕") : "·";
-    h += `<div class="dayc"><div class="dot ${cls} ${o === 0 ? "today" : ""}" aria-label="${esc(niceDate(k))}: ${e ? (e.done ? "done" : "missed") : "no check-in"}">${sym}</div>${o === 0 ? "Today" : dayName(k)}</div>`;
+    const cls = e ? (e.done ? "done" : "missed") : "";
+    h += `<div class="dayc"><div class="dot ${cls} ${o === 0 ? "today" : ""}" role="img" aria-label="${esc(niceDate(k))}: ${e ? (e.done ? "done" : "missed") : "no check-in"}">${e ? ic(e.done ? "check" : "x") : ""}</div>${o === 0 ? "Today" : dayName(k)}</div>`;
   }
   return `<div class="week">${h}</div>`;
 }
 
 function viewWelcome() {
-  return `<section class="card">
-    <h2>Welcome, Champ! 👋</h2>
-    <p class="muted">HabitChamp AI helps you keep a good habit. When you miss a day, tell it <b>why</b> — the AI coach suggests a fix and learns which fixes work best for <b>you</b>.</p>
-    <div class="row wrap" style="margin-top:14px">
-      <button class="btn primary" data-act="open" data-v="member">＋ Add yourself</button>
-      <button class="btn ghost" data-act="sample">Try a sample family</button>
-    </div>
+  return `<h1 class="big">Build habits<br><span>that last.</span></h1>
+  <p class="sub">An AI coach for your team and family.</p>
+  <section class="img welcome" style="${palVars("lemon")}">${pic("trophy", "lemon")}
+    <h2>Welcome, Champ!</h2>
+    <p class="small" style="margin:0 0 14px">When you miss a day, tell the app <b>why</b>. The AI coach suggests a fix and learns which fixes work best for <b>you</b>.</p>
+    <div class="row wrap"><button class="btn primary" data-act="open" data-v="member">${ic("plus")} Add yourself</button>
+      <button class="btn ghost" data-act="sample">Try a sample family</button></div>
   </section>
-  <section class="card"><p class="label">How it works</p>${howSteps()}</section>`;
+  <div class="sechead"><h2>Why do we miss?</h2></div>
+  <div class="reasons" style="margin-top:0">${Object.values(REASONS).map(r => `<div class="img tile" style="${palVars(r.pal)}">${pic(r.art, r.pal)}<b>${r.label}</b><small>The AI has 3 fixes</small></div>`).join("")}</div>
+  <section class="card" style="margin-top:14px"><p class="label">How it works</p>${howSteps()}</section>`;
 }
 function howSteps() {
-  return `<div class="steps">
-    <div class="step"><div class="n">1</div><div><b>Check in every day.</b> Did it? ✅ Missed it? Tap why: forgot, too busy, too hard, or boring.</div></div>
-    <div class="step"><div class="n">2</div><div><b>The AI picks a fix</b> that matches your reason — and it remembers which fixes worked for you before.</div></div>
-    <div class="step"><div class="n">3</div><div><b>Tomorrow tells the AI if it helped.</b> Fixes that work get picked more. 1 out of 5 times it tests a new idea, so it can find something even better.</div></div>
-    <div class="step"><div class="n">4</div><div><b>Your team wins together.</b> Points are for showing up and improving — never for doing the most minutes.</div></div>
-  </div>`;
+  const s = [["sky", "<b>Check in every day.</b> Did it? Missed it? Tap why: forgot, too busy, too hard, or boring."],
+    ["lilac", "<b>The AI picks a fix</b> that matches your reason, and it remembers which fixes worked for you before."],
+    ["peach", "<b>Tomorrow tells the AI if it helped.</b> Fixes that work get picked more. 1 out of 5 times it tests a new idea, so it can find something even better."],
+    ["mint", "<b>Your team wins together.</b> Points are for showing up and improving, never for doing the most minutes."]];
+  return `<div class="steps">${s.map(([p, t], i) => `<div class="step" style="${palVars(p)}"><div class="n">${i + 1}</div><div>${t}</div></div>`).join("")}</div>`;
 }
 
 function viewToday() {
   if (!S.members.length) return viewWelcome();
-  const m = byId(ui.who), day = keyFor(0), e = m.log[day];
+  const m = byId(ui.who), day = keyFor(0), e = m.log[day], hp = habitPal(m);
   let h = whoChips();
-  const ch = weekChallenge();
-  h += `<div class="minichal" role="group" aria-label="Weekly team challenge"><span aria-hidden="true">🏆</span><span>Team challenge ${ch.done}/${ch.goal}</span>
-    <div class="bar gold" role="img" aria-label="${pct(ch.done, ch.goal)} percent"><i style="width:${Math.min(100, pct(ch.done, ch.goal))}%"></i></div>${ch.complete ? "<span>🎉</span>" : ""}</div>`;
   // cheers inbox
   const unread = m.inbox.filter(c => !c.read);
-  if (unread.length) h += `<section class="card inbox" aria-live="polite"><h3>💌 ${unread.length === 1 ? "A cheer" : unread.length + " cheers"} for you!</h3>
-    ${unread.map(c => `<p style="margin:4px 0"><b>${esc(c.from)}:</b> ${esc(c.text)}</p>`).join("")}
-    <button class="btn ghost" data-act="readCheers" style="margin-top:8px">Thanks! 😊</button></section>`;
-  // habit card
-  h += `<section class="card">
-    <div class="habit"><div class="hi" aria-hidden="true">${m.habitIcon}</div>
-      <div><div class="muted small" style="font-weight:800">${esc(m.name)}'s habit</div><div class="name">${esc(m.habit)}</div>
-      <div class="meta"><span class="pill">🎯 ${m.goal} ${unitShort(m)}</span><span class="pill">${TIMES[m.time].icon} ${TIMES[m.time].label}</span>${m.anchor ? `<span class="pill">🔗 ${esc(m.anchor)}</span>` : ""}</div></div></div>
-    <div class="stats3"><div class="stat"><b>${streak(m)}🔥</b><span>day streak</span></div><div class="stat"><b>${points(m)}</b><span>points</span></div>
-      <div class="stat"><b>${(() => { const i = improvement(m); return i === null ? "—" : (i >= 0 ? "+" : "") + i + "%"; })()}</b><span>vs last week</span></div></div>
-    ${weekStrip(m)}
-    ${(() => { const f = forecast(m); return `<div class="forecast">🔮 <b>AI forecast:</b> ${f.need === 0 ? "you already reached 5 days this week! 🎯" : `<b>${f.pct}%</b> chance to reach 5 days this week`} <span class="muted small">(${f.doneSoFar} done · ${f.left} day${f.left === 1 ? "" : "s"} left)</span></div>`; })()}
+  if (unread.length) h += `<section class="card inbox" aria-live="polite"><div class="img pic" style="${palVars("rose")}">${art("envelope", "rose")}</div><div style="flex:1">
+    <h3 style="margin:0 0 4px">${unread.length === 1 ? "A cheer" : unread.length + " cheers"} for you!</h3>
+    ${unread.map(c => `<p class="small" style="margin:2px 0"><b>${esc(c.from)}:</b> ${esc(c.text)}</p>`).join("")}
+    <button class="opt amber" data-act="readCheers" style="margin-top:8px">${ic("heart", "sm")} Thanks!</button></div></section>`;
+  // hero habit card
+  h += `<section class="img hero" style="${palVars(hp)}" aria-label="${esc(m.name)}'s habit">${pic(m.habitIcon, hp)}
+    <div class="tag"><span class="pill">${ic("target")} ${m.goal} ${unitShort(m)}</span><span class="pill">${ic("clock")} ${TIMES[m.time].label}</span>${m.anchor ? `<span class="pill">${ic("link")} ${esc(m.anchor)}</span>` : ""}</div>
+    <div class="glassbar"><div class="t"><small>${esc(m.name)}'s habit</small><b>${esc(m.habit)}</b></div>
+      <span class="pill amber">${ic("flame")} ${streak(m)} day${streak(m) === 1 ? "" : "s"}</span></div>
   </section>`;
+  // AI insights
+  const f = forecast(m), ch = weekChallenge(), imp = improvement(m);
+  h += `<div class="sechead"><h2>AI Insights Today</h2><button data-act="tab" data-v="brain">See all ${ic("right", "sm")}</button></div>
+  <div class="insights">
+    <div class="img ins" style="${palVars("sky")}">${pic("target", "sky")}<b>${f.need === 0 ? "Done!" : f.pct + "%"}</b><small>${f.need === 0 ? "5 days reached this week" : "chance to hit 5 days this week"}</small></div>
+    <div class="img ins" style="${palVars("peach")}">${pic("star", "peach")}<b>${points(m)}</b><small>points${imp === null ? "" : ` · ${imp >= 0 ? "+" : ""}${imp}% vs last week`}</small></div>
+    <button class="img ins" style="${palVars("lemon")}" data-act="tab" data-v="team">${pic("trophy", "lemon")}<b>${ch.done}/${ch.goal}</b><small>team challenge${ch.complete ? " complete!" : ""}</small></button>
+  </div>
+  <section class="card" style="margin-top:14px"><div class="row" style="margin-bottom:10px"><h3 style="margin:0">This week</h3><span class="spacer"></span>
+    <span class="small muted">${f.doneSoFar} done · ${f.left} day${f.left === 1 ? "" : "s"} left</span></div>${weekStrip(m)}</section>`;
 
   if (!e) {
     if (ui.flow === "reasons") {
-      h += `<section class="card"><h2>What got in the way?</h2><p class="muted small">No judging — this helps the AI find a fix that fits.</p>
-        <div class="reasons">${Object.entries(REASONS).map(([k, r]) => `<button class="reason" data-act="miss" data-v="${k}"><span class="e" aria-hidden="true">${r.icon}</span>${r.label}</button>`).join("")}</div>
-        <button class="link" data-act="cancelFlow">← Back</button></section>`;
+      h += `<div class="sechead"><h2>What got in the way?</h2><button data-act="cancelFlow">${ic("left", "sm")} Back</button></div>
+        <p class="small muted" style="margin:-4px 4px 0">No judging. This helps the AI find a fix that fits.</p>
+        <div class="reasons">${Object.entries(REASONS).map(([k, r]) => `<button class="img tile reason" style="${palVars(r.pal)}" data-act="miss" data-v="${k}">${pic(r.art, r.pal)}<b>${r.label}</b><small>Tap to get a fix</small></button>`).join("")}</div>`;
     } else {
-      h += `<section class="card"><h2>Did you do it today?</h2><p class="muted small">${esc(niceDate(day))} · Goal: ${m.goal} ${unitShort(m)}</p>
-        <div class="big2" style="margin-top:12px"><button class="btn good" data-act="done"><span class="e" aria-hidden="true">✅</span>I did it!</button>
-        <button class="btn miss" data-act="startMiss"><span class="e" aria-hidden="true">🙈</span>I missed it</button></div></section>`;
+      h += `<div class="sechead"><h2>Did you do it today?</h2></div>
+        <div class="grid2">
+          <button class="img tile checkin" style="${palVars("mint")}" data-act="done">${pic("check", "mint")}<b>I did it!</b><small>+10 points</small></button>
+          <button class="img tile checkin" style="${palVars("peach")}" data-act="startMiss">${pic("loop", "peach")}<b>I missed it</b><small>Get an AI fix</small></button>
+        </div>`;
     }
   } else if (e.done) {
-    h += `<section class="card success" aria-live="polite"><div class="row"><div class="big" aria-hidden="true">🎉</div><div>
+    h += `<div style="height:14px"></div><section class="img donecard" style="${palVars("mint")}" aria-live="polite">${pic("check", "mint")}
       <h2>Done today! +${e.pts} points</h2>
-      <p class="muted small" style="margin:0">${e.after ? `Comeback bonus! The <b>${STRATS[e.after.sid].name}</b> fix worked — the AI will pick it more often for you.` : "Every check-in makes your habit stronger."}</p></div></div></section>`;
+      <p>${e.after ? `Comeback bonus! The <b>${STRATS[e.after.sid].name}</b> fix worked, so the AI will pick it more often for you.` : "Every check-in makes your habit stronger."}</p></section>`;
     if (levelUpOffer(m, day)) {
       if (m.levelOfferDay !== day) { m.levelOfferDay = day; m.levelAnswered = false; save(); }
-      h += `<section class="card levelup"><h3>⭐ 3 days in a row! Ready to level up?</h3>
-        <p class="small" style="margin:0 0 10px">The AI suggests: <b>${m.goal} → ${m.goal + stepUp(m)} ${unitShort(m)}</b>. Only if it feels right!</p>
-        <div class="row wrap"><button class="btn primary" data-act="levelUp">Level up</button><button class="btn ghost" data-act="levelNo">Not yet</button></div></section>`;
+      h += `<section class="card levelup"><div class="row" style="align-items:flex-start"><div class="img thumb" style="${palVars("lemon")}">${art("rocket", "lemon")}</div><div>
+        <h3 style="margin:0 0 4px">3 days in a row! Ready to level up?</h3>
+        <p class="small" style="margin:0 0 10px">The AI suggests <b>${m.goal} → ${m.goal + stepUp(m)} ${unitShort(m)}</b>. Only if it feels right!</p>
+        <div class="row wrap"><button class="btn primary" data-act="levelUp">Level up</button><button class="btn ghost" data-act="levelNo">Not yet</button></div></div></div></section>`;
     }
-    h += `<button class="link" data-act="undo">Change today's answer</button>`;
+    h += `<button class="link" data-act="undo">${ic("undo", "sm")} Change today's answer</button>`;
   } else {
-    h += coachCard(m, e);
-    h += `<button class="link" data-act="undo">Change today's answer</button>`;
+    h += `<div style="height:14px"></div>` + coachCard(m, e);
+    h += `<button class="link" data-act="undo">${ic("undo", "sm")} Change today's answer</button>`;
   }
   const got = earned(m);
-  h += `<section class="card"><h3>Badges · ${got.length}/${BADGES.length}</h3><div class="badges">${BADGES.map(b =>
-    `<div class="badge ${got.includes(b.id) ? "" : "locked"}" title="${b.desc}"><span class="bi" aria-hidden="true">${b.icon}</span>${b.name}<span class="sr">${got.includes(b.id) ? " (earned)" : " (locked: " + b.desc + ")"}</span></div>`).join("")}</div></section>`;
+  h += `<div class="sechead"><h2>Badges</h2><span class="small muted" style="font-weight:700">${got.length} of ${BADGES.length}</span></div>
+    <section class="card"><div class="badges">${BADGES.map(b => { const on = got.includes(b.id);
+    return `<div class="badge ${on ? "" : "locked"}" title="${b.desc}"><div class="img med" style="${palVars(b.pal)}">${art(b.art, b.pal)}</div>${b.name}<span class="sr">${on ? " (earned)" : " (locked: " + b.desc + ")"}</span></div>`; }).join("")}</div></section>`;
   return h;
 }
 function explain(m, e) {
   const own = myTally(m, e.reason, e.sid), fam = teamTally(e.reason, e.sid, m.id);
   const rs = `“${REASONS[e.reason].label.toLowerCase().replace(/^i /, "I ")}”`;
-  if (e.mode === "choice") return `👍 You picked a different fix. The AI learns from this one too.`;
-  if (e.mode === "explore") return `🧪 <b>Test day!</b> The AI tries a different idea 1 out of 5 times so it doesn't miss something better.`;
-  if (e.mode === "new" || (own.tries === 0 && fam.tries === 0)) return `🧪 No data yet for ${rs}. Let's test this fix and learn if it works for you.`;
-  if (own.tries > 0) return `📈 When you missed because of ${rs}, this fix worked <b>${own.wins} of ${own.tries}</b> times — your best one so far.`;
-  return `👪 No data for you yet — but it worked for your team <b>${fam.wins} of ${fam.tries}</b> times. Let's see if it works for you too.`;
+  if (e.mode === "choice") return `You picked a different fix. The AI learns from this one too.`;
+  if (e.mode === "explore") return `<b>Test day!</b> The AI tries a different idea 1 out of 5 times so it doesn't miss something better.`;
+  if (e.mode === "new" || (own.tries === 0 && fam.tries === 0)) return `No data yet for ${rs}. Let's test this fix and learn if it works for you.`;
+  if (own.tries > 0) return `When you missed because of ${rs}, this fix worked <b>${own.wins} of ${own.tries}</b> times. It's your best one so far.`;
+  return `No data for you yet, but it worked for your team <b>${fam.wins} of ${fam.tries}</b> times. Let's see if it works for you too.`;
 }
 function coachCard(m, e) {
-  const st = STRATS[e.sid];
+  const st = STRATS[e.sid], r = REASONS[e.reason];
   let actions = "";
   if (!e.accepted) {
-    if (st.action === "move") actions = `<div class="opts" role="group" aria-label="New time">${Object.entries(TIMES).filter(([k]) => k !== m.time).map(([k, t]) => `<button class="opt" data-act="accept" data-v="${k}">${t.icon} ${t.label}</button>`).join("")}</div>`;
+    if (st.action === "move") actions = `<div class="opts" role="group" aria-label="New time">${Object.entries(TIMES).filter(([k]) => k !== m.time).map(([k, t]) => `<button class="opt" data-act="accept" data-v="${k}">${t.label}</button>`).join("")}</div>`;
     else if (st.action === "anchor") actions = `<div class="opts" role="group" aria-label="Link it to">${ANCHORS.map(a => `<button class="opt" data-act="accept" data-v="${esc(a)}">${esc(a)}</button>`).join("")}</div>`;
-    else actions = `<button class="btn primary block" data-act="accept">I'll try it tomorrow 👍</button>`;
-    actions += `<button class="link" data-act="another">Show me a different fix</button>`;
+    else actions = `<button class="btn primary block" style="margin-top:14px" data-act="accept">I'll try it tomorrow</button>`;
+    actions += `<button class="link" data-act="another">Show me a different fix ${ic("right", "sm")}</button>`;
   } else {
-    actions = `<p style="margin:6px 0 0;font-weight:800;color:var(--good)">✓ Plan set${e.change ? ` · ${esc(e.change)}` : ""}. Tomorrow's check-in tells the AI if it helped.</p>`;
+    actions = `<p class="planset">${ic("check")} Plan set${e.change ? ` · ${esc(e.change)}` : ""}.</p><p class="small muted" style="margin:2px 0 0">Tomorrow's check-in tells the AI if it helped.</p>`;
   }
   return `<section class="card coach" aria-live="polite">
-    <div class="who"><span aria-hidden="true">🤖</span> AI Coach · you missed: ${REASONS[e.reason].icon} ${REASONS[e.reason].label}</div>
-    <div class="strategy"><div class="si" aria-hidden="true">${st.icon}</div><div><div class="sn">${st.name}</div></div></div>
-    <p style="margin:0">${esc(st.tip(m))}</p>
-    <div class="why">${explain(m, e)}</div>
+    <div class="head"><span class="spark">${ic("sparkles")}</span>AI Coach<span class="spacer"></span><span class="pill" style="${palVars(r.pal)};background:var(--l)">You missed: ${r.label}</span></div>
+    <div class="img strat" style="${palVars(st.pal)}">${pic(st.art, st.pal)}<div class="nm"><small>Try this fix</small><b class="sn">${st.name}</b></div></div>
+    ${e.accepted && st.action === "shrink" ? "" : `<p style="margin:0;font-weight:600">${esc(st.tip(m))}</p>`}
+    <div class="why">${ic("info")}<div>${explain(m, e)}</div></div>
     ${actions}
-    <p class="small muted" style="margin:10px 0 0">+${e.pts} points for an honest check-in 🙌</p>
+    <div class="strip" aria-label="Fixes the AI can choose for ${r.label}">${r.ids.map(id => `<div class="img mini ${id === e.sid ? "on" : ""}" style="${palVars(STRATS[id].pal)}" title="${STRATS[id].name}">${art(STRATS[id].art, STRATS[id].pal)}</div>`).join("")}
+      <span class="small muted" style="align-self:center;margin-left:4px">+${e.pts} points for an honest check-in</span></div>
   </section>`;
 }
 
@@ -585,25 +793,30 @@ function viewTeam() {
   const total = S.members.reduce((a, m) => a + points(m), 0);
   const imps = S.members.map(improvement).filter(x => x !== null);
   const avgImp = imps.length ? Math.round(imps.reduce((a, b) => a + b, 0) / imps.length) : null;
-  const me = byId(ui.who);
-  return `<section class="card"><p class="label">Team</p><h2>${esc(S.teamName)}</h2>
-    <div class="kpi" style="margin-top:10px"><div class="stat"><b>${total}</b><span>team points</span></div>
-    <div class="stat"><b>${avgImp === null ? "—" : (avgImp >= 0 ? "+" : "") + avgImp + "%"}</b><span>team improvement vs last week</span></div></div>
-    <p class="small muted" style="margin:12px 0 0">🏅 Points are for showing up, honest check-ins and comebacks — <b>never</b> for doing the most minutes. A 5-minute reader can beat a 60-minute reader.</p></section>
-  ${(() => { const ch = weekChallenge(); return `<section class="card levelup"><p class="label">This week's team challenge</p>
-    <h2>${ch.complete ? "🎉 Challenge complete!" : `Reach ${ch.goal} done-days together`}</h2>
-    <p class="small" style="margin:0 0 10px">That's ${WEEK_TARGET} each by Sunday. Everyone counts the same, whether your goal is 5 minutes or 50.</p>
-    <div class="bar gold" style="height:16px" role="img" aria-label="${ch.done} of ${ch.goal}"><i style="width:${Math.min(100, pct(ch.done, ch.goal))}%"></i></div>
-    <p class="small" style="margin:8px 0 0"><b>${ch.done}/${ch.goal}</b> · ${ch.daysLeft} day${ch.daysLeft === 1 ? "" : "s"} left · ${S.members.map(m => `${m.avatar} ${ch.per[m.id]}`).join("  ")}</p></section>`; })()}
+  const me = byId(ui.who), ch = weekChallenge();
+  return `<h1 class="big">${esc(S.teamName)}</h1><p class="sub">${S.members.length} teammate${S.members.length === 1 ? "" : "s"} · winning together</p>
+  <section class="img chal" style="${palVars("lemon")}">${pic("trophy", "lemon")}
+    <p class="label" style="color:#9A6A12">This week's team challenge</p>
+    <h2>${ch.complete ? "Challenge complete!" : `Reach ${ch.goal} done-days together`}</h2>
+    <p class="small" style="margin:6px 0 0">${WEEK_TARGET} each by Sunday. Everyone counts the same, whether your goal is 5 minutes or 50.</p>
+    <div class="bar gold" role="img" aria-label="${ch.done} of ${ch.goal}"><i style="width:${Math.min(100, pct(ch.done, ch.goal))}%"></i></div>
+    <div class="row small" style="margin-top:8px;font-weight:800"><span>${ch.done}/${ch.goal} days</span><span class="spacer"></span><span>${ch.daysLeft} day${ch.daysLeft === 1 ? "" : "s"} left</span></div>
+    <div class="faces">${S.members.map(m => `<span>${avatar(m, "s")}${ch.per[m.id]}</span>`).join("")}</div>
+  </section>
+  <div class="kpis" style="margin:0 0 14px">
+    <div class="img kpi" style="${palVars("sky")}">${pic("star", "sky")}<b>${total}</b><small>team points</small></div>
+    <div class="img kpi" style="${palVars("mint")}">${pic("chart", "mint")}<b>${avgImp === null ? "—" : (avgImp >= 0 ? "+" : "") + avgImp + "%"}</b><small>team improvement vs last week</small></div>
+  </div>
   <section class="card"><h3>Teammates</h3>${S.members.map(m => {
-    const i = improvement(m);
-    return `<div class="member"><div class="av" aria-hidden="true">${m.avatar}</div>
-      <div><b>${esc(m.name)}</b> <span class="muted small">· ${m.habitIcon} ${esc(m.habit)}</span>
-      <div class="small muted">${streak(m)}🔥 streak · ${points(m)} pts · ${earned(m).length} badges${i === null ? "" : ` · <span class="${i >= 0 ? "up" : "down"}">${i >= 0 ? "▲" : "▼"} ${Math.abs(i)}%</span>`}</div></div>
-      <button class="opt" data-act="who" data-v="${m.id}" aria-label="Switch to ${esc(m.name)}">Open</button></div>`;
-  }).join("")}</section>
-  ${S.members.length > 1 ? `<section class="card"><h3>💌 Send a cheer</h3><p class="small muted" style="margin-top:0">From <b>${me.avatar} ${esc(me.name)}</b>. Cheers are picked from a safe list — no open chat.</p>
-    <div class="field"><label for="cheerTo">To</label><select id="cheerTo" class="input">${S.members.filter(m => m.id !== me.id).map(m => `<option value="${m.id}">${m.avatar} ${esc(m.name)}</option>`).join("")}</select></div>
+    const i = improvement(m), hp = habitPal(m);
+    return `<div class="lrow"><div class="img thumb" style="${palVars(hp)}">${art(m.habitIcon, hp)}</div>
+      <div class="t"><b>${esc(m.name)}</b><span>${esc(m.habit)} · ${streak(m)}-day streak · ${points(m)} pts${i === null ? "" : ` · <span class="${i >= 0 ? "up" : "down"}">${i >= 0 ? "+" : "−"}${Math.abs(i)}%</span>`}</span></div>
+      <button class="go" data-act="who" data-v="${m.id}" aria-label="Open ${esc(m.name)}">${ic("right")}</button></div>`;
+  }).join("")}
+  <p class="small muted" style="margin:10px 0 0">Points are for showing up, honest check-ins and comebacks, <b>never</b> for doing the most minutes. A 5-minute reader can beat a 60-minute reader.</p></section>
+  ${S.members.length > 1 ? `<section class="card"><div class="row" style="align-items:flex-start"><div class="img thumb" style="${palVars("rose")}">${art("envelope", "rose")}</div><div style="flex:1;min-width:0">
+    <h3 style="margin:0 0 2px">Send a cheer</h3><p class="small muted" style="margin:0">From <b>${esc(me.name)}</b>. Cheers come from a safe list. There is no open chat.</p></div></div>
+    <div class="field" style="margin:12px 0 0"><label for="cheerTo" class="sr">To</label><select id="cheerTo" class="input">${S.members.filter(m => m.id !== me.id).map(m => `<option value="${m.id}">To: ${esc(m.name)}</option>`).join("")}</select></div>
     <div class="opts">${CHEERS.map((c, i) => `<button class="opt" data-act="cheer" data-v="${i}">${c}</button>`).join("")}</div></section>` : ""}`;
 }
 
@@ -612,21 +825,26 @@ function viewBrain() {
   const m = byId(ui.who);
   const sections = Object.entries(REASONS).map(([rk, r]) => {
     const rows = r.ids.map(id => { const t = myTally(m, rk, id); return { id, t, s: scoreOf(m, rk, id) }; });
-    const tested = rows.filter(x => x.t.tries > 0);
-    if (!tested.length) return "";
+    if (!rows.some(x => x.t.tries > 0)) return "";
     const best = rows.slice().sort((a, b) => b.s.score - a.s.score)[0].id;
-    return `<section class="card"><h3>${r.icon} When ${esc(m.name)} missed because: ${r.label}</h3>
-      ${rows.map(x => `<div class="srow"><div><b>${STRATS[x.id].icon} ${STRATS[x.id].name}</b>${x.id === best ? `<span class="best">⭐ AI's pick</span>` : ""}</div>
-        <div class="small muted">${x.t.tries ? `worked ${x.t.wins} of ${x.t.tries}` : "not tested yet"}</div>
-        <div class="bar ${x.id === best ? "good" : ""}" role="img" aria-label="${pct(x.t.wins, x.t.tries)} percent"><i style="width:${x.t.tries ? pct(x.t.wins, x.t.tries) : 0}%"></i></div></div>`).join("")}
+    return `<section class="card"><div class="row" style="margin-bottom:6px"><div class="img thumb" style="${palVars(r.pal)};width:46px;height:46px">${art(r.art, r.pal)}</div>
+      <div><p class="label" style="margin:0">When ${esc(m.name)} missed because</p><h3 style="margin:0">${r.label}</h3></div></div>
+      ${rows.map(x => { const s = STRATS[x.id]; return `<div class="srow" style="${palVars(s.pal)}"><div class="img thumb">${art(s.art, s.pal)}</div>
+        <div><b>${s.name}</b>${x.id === best ? `<span class="pick">AI's pick</span>` : ""}</div>
+        <div class="small muted" style="font-weight:700">${x.t.tries ? `${x.t.wins} of ${x.t.tries}` : "not tested"}</div>
+        <div class="bar" role="img" aria-label="${pct(x.t.wins, x.t.tries)} percent"><i style="width:${x.t.tries ? pct(x.t.wins, x.t.tries) : 0}%"></i></div></div>`; }).join("")}
     </section>`;
   }).join("");
-  return whoChips(false) + `<section class="card"><p class="label">Inside the AI coach</p><h2>What the AI learned about ${esc(m.name)}</h2>
-    <p class="muted small" style="margin:0">Every time ${esc(m.name)} misses, the AI tries a fix. The next check-in is the test result. Green bars = the fixes that work best, so the AI picks them more.</p></section>
-    ${(() => { const p = patterns(m); return `<section class="card"><h3>🔍 Patterns the AI found</h3>${p ? p.map(t => `<div class="insight">${t}</div>`).join("") : `<p class="muted small" style="margin:0">After 5 check-ins, the AI looks for patterns, like which day is hardest.</p>`}</section>`; })()}
+  const p = patterns(m);
+  return whoChips(false) + `<h1 class="big" style="margin-top:6px">Inside the<br><span>AI coach</span></h1>
+    <p class="sub">What the AI learned about ${esc(m.name)}. Every miss gets a fix, and the next check-in is the test result.</p>
+    <div class="sechead" style="margin-top:6px"><h2>Patterns the AI found</h2></div>
+    <section class="card">${p ? p.map(x => `<div class="insight"><div class="img thumb" style="${palVars(x.pal)}">${art(x.art, x.pal)}</div><div>${x.html}</div></div>`).join("")
+      : `<p class="muted small" style="margin:0">After 5 check-ins, the AI looks for patterns, like which day is hardest.</p>`}</section>
+    <div class="sechead"><h2>Fix scoreboard</h2><span class="small muted" style="font-weight:700">longer bar = works better</span></div>
     ${sections || `<section class="card"><p class="muted" style="margin:0">No data yet. After ${esc(m.name)} misses a day and checks in again, the scoreboard shows up here.</p></section>`}
     <section class="card"><p class="label">How the AI decides</p>${howSteps()}
-    <p class="small muted" style="margin:12px 0 0">Computer scientists call this a <b>multi-armed bandit</b>: like choosing between slot machines, the AI mostly uses the fix that works best (<i>exploit</i>) but sometimes tests another (<i>explore</i>).</p></section>`;
+    <p class="small muted" style="margin:12px 0 0">Computer scientists call this a <b>multi-armed bandit</b>. Like choosing between slot machines, the AI mostly uses the fix that works best (<i>exploit</i>) but sometimes tests another (<i>explore</i>).</p></section>`;
 }
 
 function viewResults() {
@@ -634,15 +852,19 @@ function viewResults() {
   let all = { n: 0, d: 0, a: 0, aw: 0, reasons: {} };
   S.members.forEach(m => { const s = memberSummary(m); all.n += s.entries.length; all.d += s.done; all.a += s.afters; all.aw += s.aWins; for (const k in s.reasons) all.reasons[k] = (all.reasons[k] || 0) + s.reasons[k]; });
   const misses = all.n - all.d;
-  return `<section class="card"><p class="label">Mini-test results</p><h2>Whole team</h2>
-    <div class="kpi" style="margin-top:10px"><div class="stat"><b>${all.n}</b><span>check-ins</span></div><div class="stat"><b>${pct(all.d, all.n)}%</b><span>days completed</span></div>
-    <div class="stat"><b>${all.a ? pct(all.aw, all.a) + "%" : "—"}</b><span>next-day success after an AI fix (${all.aw}/${all.a})</span></div><div class="stat"><b>${misses}</b><span>misses explained</span></div></div>
-    ${misses ? `<h3 style="margin-top:16px">Why we missed</h3>${Object.entries(REASONS).map(([k, r]) => `<div class="srow"><div><b>${r.icon} ${r.label}</b></div><div class="small muted">${all.reasons[k] || 0}</div><div class="bar acc"><i style="width:${pct(all.reasons[k] || 0, misses)}%"></i></div></div>`).join("")}` : ""}
-    <button class="btn primary block" style="margin-top:14px" data-act="copy" data-v="team">📋 Copy team results</button></section>
-  ${S.members.map(m => { const s = memberSummary(m); return `<section class="card"><h3>${m.avatar} ${esc(m.name)} · ${m.habitIcon} ${esc(m.habit)}</h3>
-    <p class="small" style="margin:0">${s.entries.length} check-ins · ${pct(s.done, s.entries.length)}% done · AI fixes worked ${s.aWins}/${s.afters}${s.entries.length >= 4 ? ` · first half ${s.r1}% → second half ${s.r2}%` : ""}</p>
-    <button class="btn ghost block" style="margin-top:10px" data-act="copy" data-v="${m.id}">📋 Copy ${esc(m.name)}'s results</button></section>`; }).join("")}
-  <p class="small muted">Paste results into the team Google Doc. Use nicknames only — no last names.</p>`;
+  return `<h1 class="big">Mini-test<br><span>results</span></h1><p class="sub">Real numbers from your team's check-ins.</p>
+  <div class="kpis" style="margin:0 0 14px">
+    <div class="img kpi" style="${palVars("sky")}">${pic("calendar", "sky")}<b>${all.n}</b><small>check-ins</small></div>
+    <div class="img kpi" style="${palVars("mint")}">${pic("check", "mint")}<b>${pct(all.d, all.n)}%</b><small>days completed</small></div>
+    <div class="img kpi" style="${palVars("lilac")}">${pic("sparkle", "lilac")}<b>${all.a ? pct(all.aw, all.a) + "%" : "—"}</b><small>next-day success after an AI fix (${all.aw}/${all.a})</small></div>
+    <div class="img kpi" style="${palVars("peach")}">${pic("heart", "peach")}<b>${misses}</b><small>misses explained</small></div>
+  </div>
+  ${misses ? `<section class="card"><h3>Why we missed</h3>${Object.entries(REASONS).map(([k, r]) => `<div class="srow" style="${palVars(r.pal)}"><div class="img thumb">${art(r.art, r.pal)}</div><div><b>${r.label}</b></div><div class="small muted" style="font-weight:700">${all.reasons[k] || 0}</div><div class="bar"><i style="width:${pct(all.reasons[k] || 0, misses)}%"></i></div></div>`).join("")}</section>` : ""}
+  <button class="btn primary block" style="margin:0 0 14px" data-act="copy" data-v="team">${ic("copy")} Copy team results</button>
+  ${S.members.map(m => { const s = memberSummary(m), hp = habitPal(m); return `<section class="card"><div class="lrow" style="padding-top:0"><div class="img thumb" style="${palVars(hp)}">${art(m.habitIcon, hp)}</div>
+    <div class="t"><b>${esc(m.name)} · ${esc(m.habit)}</b><span>${s.entries.length} check-ins · ${pct(s.done, s.entries.length)}% done · AI fixes worked ${s.aWins}/${s.afters}${s.entries.length >= 4 ? ` · first half ${s.r1}% → second half ${s.r2}%` : ""}</span></div></div>
+    <button class="btn ghost block" style="margin-top:6px" data-act="copy" data-v="${m.id}">${ic("copy")} Copy ${esc(m.name)}'s results</button></section>`; }).join("")}
+  <p class="small muted" style="margin:0 4px">Paste results into the team Google Doc. Use nicknames only, no last names.</p>`;
 }
 function resultsText(m) {
   const s = memberSummary(m);
@@ -662,12 +884,12 @@ function sheet() {
   if (ui.sheet === "settings") return `<div class="scrim" data-act="closeScrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="st">
     <h2 id="st">Settings</h2>
     <div class="field"><label for="tname">Team name</label><input id="tname" class="input" value="${esc(S.teamName)}" maxlength="30"></div>
-    <div class="row wrap"><button class="btn primary" data-act="saveTeam">Save name</button><button class="btn ghost" data-act="open" data-v="member">＋ Add member</button></div>
-    ${S.members.length ? `<hr class="sep"><p class="label">Members</p>${S.members.map(m => `<div class="row" style="margin-bottom:8px"><span style="font-size:24px">${m.avatar}</span><b>${esc(m.name)}</b><span class="spacer"></span><button class="opt" data-act="edit" data-v="${m.id}">Edit</button><button class="opt" data-act="remove" data-v="${m.id}">Remove</button></div>`).join("")}` : ""}
+    <div class="row wrap"><button class="btn primary" data-act="saveTeam">Save name</button><button class="btn ghost" data-act="open" data-v="member">${ic("plus")} Add member</button></div>
+    ${S.members.length ? `<hr class="sep"><p class="label">Members</p>${S.members.map(m => `<div class="mrow">${avatar(m, "s")}<b>${esc(m.name)}</b><span class="spacer"></span><button class="opt" data-act="edit" data-v="${m.id}">${ic("edit", "sm")} Edit</button><button class="opt" data-act="remove" data-v="${m.id}">Remove</button></div>`).join("")}` : ""}
     <hr class="sep"><p class="label">Demo tools (for testing & the video)</p>
-    <div class="grid2"><button class="btn ghost" data-act="nextDay">⏭️ Next day</button><button class="btn ghost" data-act="realDay" ${S.dayOffset ? "" : "disabled"}>📅 Back to today</button></div>
-    <div class="grid2" style="margin-top:10px"><button class="btn ghost" data-act="sample">🧪 Sample family</button><button class="btn ghost" data-act="erase">🗑️ Erase all</button></div>
-    <div class="note" style="margin-top:16px">🔒 <b>Privacy:</b> everything stays on this device. No accounts, no internet uploads, no ads. Use nicknames. Miss reasons are only shown to you and your AI coach's scoreboard.</div>
+    <div class="grid2"><button class="btn ghost" data-act="nextDay">${ic("next")} Next day</button><button class="btn ghost" data-act="realDay" ${S.dayOffset ? "" : "disabled"}>${ic("undo")} Back to today</button></div>
+    <div class="grid2" style="margin-top:10px"><button class="btn ghost" data-act="sample">${ic("beaker")} Sample family</button><button class="btn ghost" data-act="erase">${ic("trash")} Erase all</button></div>
+    <div class="note" style="margin-top:16px">${ic("shield")}<div><b>Privacy:</b> everything stays on this device. No accounts, no internet uploads, no ads. Use nicknames. Miss reasons are only shown to you and your AI coach's scoreboard.</div></div>
     <button class="btn primary block" style="margin-top:16px" data-act="close">Done</button></div></div>`;
   if (ui.sheet === "member") {
     const m = ui.editId ? byId(ui.editId) : newMember({ avatar: AVATARS[S.members.length % AVATARS.length] });
@@ -675,13 +897,13 @@ function sheet() {
     return `<div class="scrim" data-act="closeScrim"><form class="sheet" id="memberForm" role="dialog" aria-modal="true" aria-labelledby="mt">
       <h2 id="mt">${ui.editId ? "Edit member" : "Add a teammate"}</h2>
       <div class="field"><label for="mname">Nickname</label><input id="mname" name="name" class="input" required maxlength="16" value="${esc(m.name)}" placeholder="e.g. Mia" autocomplete="off"></div>
-      <div class="field"><span class="label">Avatar</span><div class="opts">${AVATARS.map(a => `<label class="opt"><input class="sr" type="radio" name="avatar" value="${a}" ${a === m.avatar ? "checked" : ""}><span style="font-size:24px">${a}</span></label>`).join("")}</div></div>
-      <div class="field"><span class="label">Habit</span><div class="opts">${HABITS.map(([i, n]) => `<label class="opt"><input class="sr" type="radio" name="habit" value="${n}" data-icon="${i}" ${m.habit === n ? "checked" : ""}>${i} ${n}</label>`).join("")}
-        <label class="opt"><input class="sr" type="radio" name="habit" value="__custom" ${custom ? "checked" : ""}>✏️ Other</label></div>
-        <input name="customHabit" class="input" maxlength="24" placeholder="Other habit (e.g. Draw)" value="${custom ? esc(m.habit) : ""}"></div>
+      <div class="field"><span class="label">Colour</span><div class="swatches">${AVATARS.map(a => `<label><input class="sr" type="radio" name="avatar" value="${a}" ${a === m.avatar ? "checked" : ""}>${avatar({ avatar: a, name: m.name || "A" })}<span class="sr">${a}</span></label>`).join("")}</div></div>
+      <div class="field"><span class="label">Habit</span><div class="pickgrid">${HABITS.map(([i, n, p]) => `<label class="img" style="${palVars(p)}"><input class="sr" type="radio" name="habit" value="${n}" ${m.habit === n ? "checked" : ""}>${pic(i, p)}<span>${n}</span></label>`).join("")}
+        <label class="img" style="${palVars("rose")}"><input class="sr" type="radio" name="habit" value="__custom" ${custom ? "checked" : ""}>${pic("star", "rose")}<span>Other</span></label></div>
+        <input name="customHabit" class="input" style="margin-top:8px" maxlength="24" placeholder="Other habit (e.g. Draw)" value="${custom ? esc(m.habit) : ""}"></div>
       <div class="grid2"><div class="field"><label for="mgoal">Daily goal</label><input id="mgoal" name="goal" type="number" min="1" max="300" class="input" value="${m.goal}" required></div>
         <div class="field"><label for="munit">Unit</label><select id="munit" name="unit" class="input">${Object.entries(UNITS).map(([k, v]) => `<option value="${k}" ${m.unit === k ? "selected" : ""}>${v}</option>`).join("")}</select></div></div>
-      <div class="field"><span class="label">Best time</span><div class="opts">${Object.entries(TIMES).map(([k, t]) => `<label class="opt"><input class="sr" type="radio" name="time" value="${k}" ${m.time === k ? "checked" : ""}>${t.icon} ${t.label}</label>`).join("")}</div></div>
+      <div class="field"><span class="label">Best time</span><div class="pickgrid">${Object.entries(TIMES).map(([k, t]) => `<label class="img" style="${palVars(t.pal)}"><input class="sr" type="radio" name="time" value="${k}" ${m.time === k ? "checked" : ""}>${pic(t.art, t.pal)}<span>${t.label}</span></label>`).join("")}</div></div>
       <div class="row"><button type="submit" class="btn primary">Save</button><button type="button" class="btn ghost" data-act="close">Cancel</button></div>
     </form></div>`;
   }
@@ -692,7 +914,8 @@ function sheet() {
 function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
 function burst() {
   const b = document.createElement("div"); b.className = "burst"; b.setAttribute("aria-hidden", "true");
-  for (let i = 0; i < 18; i++) { const s = document.createElement("span"); s.textContent = ["🎉", "⭐", "✨", "🏆"][i % 4]; s.style.left = (10 + Math.random() * 80) + "%"; s.style.setProperty("--x", (Math.random() * 200 - 100) + "px"); s.style.setProperty("--r", (Math.random() * 360) + "deg"); b.appendChild(s); }
+  const cols = ["#FFC83D", "#8EC5FF", "#93E0A8", "#FFA3BF", "#B9A7FF", "#FFB38A"];
+  for (let i = 0; i < 26; i++) { const s = document.createElement("i"); s.style.background = cols[i % cols.length]; s.style.left = (10 + Math.random() * 80) + "%"; s.style.setProperty("--x", (Math.random() * 220 - 110) + "px"); s.style.setProperty("--r", (Math.random() * 540) + "deg"); b.appendChild(s); }
   document.body.appendChild(b); setTimeout(() => b.remove(), 1400);
 }
 function snapshot() { undoSnap = JSON.stringify(S); }
@@ -711,9 +934,9 @@ const act = {
   cancelFlow: () => { ui.flow = null; },
   miss: v => { snapshot(); checkIn(byId(ui.who), keyFor(0), false, v); ui.flow = null; save(); },
   another: () => { anotherStrategy(byId(ui.who), keyFor(0)); save(); },
-  accept: v => { acceptStrategy(byId(ui.who), keyFor(0), v); save(); toast("Plan set! See you tomorrow 👋"); },
+  accept: v => { acceptStrategy(byId(ui.who), keyFor(0), v); save(); toast("Plan set! See you tomorrow"); },
   undo: () => { if (undoSnap) { S = JSON.parse(undoSnap); undoSnap = null; save(); } else toast("Can't undo after reloading the page"); },
-  levelUp: () => { const m = byId(ui.who); m.goal += stepUp(m); m.levelAnswered = true; m.leveled = true; save(); toast(`New goal: ${m.goal} ${unitShort(m)} ⭐`); },
+  levelUp: () => { const m = byId(ui.who); m.goal += stepUp(m); m.levelAnswered = true; m.leveled = true; save(); toast(`New goal: ${m.goal} ${unitShort(m)}!`); },
   levelNo: () => { byId(ui.who).levelAnswered = true; save(); },
   readCheers: () => { byId(ui.who).inbox.forEach(c => c.read = true); save(); },
   cheer: v => { const to = byId(document.getElementById("cheerTo").value), me = byId(ui.who); to.inbox.push({ from: me.name, text: CHEERS[v], day: keyFor(0) }); me.sent = (me.sent || 0) + 1; save(); toast(`Cheer sent to ${to.name}!`); },
@@ -734,17 +957,17 @@ document.addEventListener("click", ev => {
   const r = act[el.dataset.act]?.(el.dataset.v, el, ev);
   if (r !== false) render();
   for (const m of S.members) { if (!before[m.id]) continue; const fresh = earned(m).filter(id => !before[m.id].includes(id));
-    if (fresh.length) { const b = BADGES.find(x => x.id === fresh[0]); setTimeout(() => toast(`New badge for ${m.name}: ${b.icon} ${b.name}!`), 400); break; } }
+    if (fresh.length) { const b = BADGES.find(x => x.id === fresh[0]); setTimeout(() => toast(`New badge for ${m.name}: ${b.name}!`), 400); break; } }
 });
 document.addEventListener("submit", ev => {
   if (ev.target.id !== "memberForm") return;
   ev.preventDefault();
   const f = new FormData(ev.target);
-  let habit = f.get("habit") || "Read", icon = "✏️";
+  let habit = f.get("habit") || "Read", icon = "star";
   if (habit === "__custom") habit = (f.get("customHabit") || "").trim() || "My habit";
   else icon = HABITS.find(h => h[1] === habit)[0];
   const goal = Math.max(1, Math.min(300, parseInt(f.get("goal"), 10) || 10));
-  const vals = { name: f.get("name").trim().slice(0, 16), avatar: f.get("avatar") || "🦊", habit, habitIcon: icon, unit: f.get("unit"), time: f.get("time") || "afterschool" };
+  const vals = { name: f.get("name").trim().slice(0, 16), avatar: f.get("avatar") || "peach", habit, habitIcon: icon, unit: f.get("unit"), time: f.get("time") || "afterschool" };
   if (ui.editId) { const m = byId(ui.editId); if (m.goal !== goal) m.startGoal = goal; Object.assign(m, vals, { goal }); }
   else { const m = newMember(Object.assign(vals, { goal, startGoal: goal })); S.members.push(m); ui.who = m.id; }
   ui.sheet = null; save(); render();
@@ -761,11 +984,11 @@ function loadSample() {
   S = fresh(); S.teamName = "The Sample Family"; undoSnap = null;
   const rng = mulberry32(2027);
   const people = [
-    { m: newMember({ name: "Mia", avatar: "🦊", habit: "Read", habitIcon: "📚", unit: "min", goal: 20, startGoal: 20, time: "afterschool" }),
+    { m: newMember({ name: "Mia", avatar: "peach", habit: "Read", habitIcon: "book", unit: "min", goal: 20, startGoal: 20, time: "afterschool" }),
       base: 0.5, reasons: { forgot: 0.6, busy: 0.2, boring: 0.2 }, eff: { anchor: 0.9, alarm: 0.45, buddy: 0.4, move: 0.55, shrink: 0.7, split: 0.5, choice: 0.5, reward: 0.75, team: 0.6 } },
-    { m: newMember({ name: "Leo", avatar: "🐼", habit: "Practice music", habitIcon: "🎹", unit: "min", goal: 20, startGoal: 20, time: "evening" }),
+    { m: newMember({ name: "Leo", avatar: "sky", habit: "Practice music", habitIcon: "music", unit: "min", goal: 20, startGoal: 20, time: "evening" }),
       base: 0.5, reasons: { hard: 0.55, boring: 0.45 }, eff: { shrink: 0.85, steps: 0.6, split: 0.45, choice: 0.4, reward: 0.8, team: 0.55 } },
-    { m: newMember({ name: "Mom", avatar: "🦉", habit: "Exercise", habitIcon: "🏃", unit: "min", goal: 30, startGoal: 30, time: "evening" }),
+    { m: newMember({ name: "Mom", avatar: "mint", habit: "Exercise", habitIcon: "shoe", unit: "min", goal: 30, startGoal: 30, time: "evening" }),
       base: 0.55, reasons: { busy: 0.7, forgot: 0.3 }, eff: { move: 0.85, shrink: 0.6, split: 0.5, anchor: 0.75, alarm: 0.5, buddy: 0.55 } },
   ];
   S.members = people.map(p => p.m);

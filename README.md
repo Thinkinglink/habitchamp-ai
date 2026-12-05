@@ -1,4 +1,4 @@
-# HabitChamp AI 🏆
+# HabitChamp AI
 
 **An AI coach that helps teams build habits that last.**
 A student prototype for the 2027 Presidential SI Challenge (Middle School, Standard Track).
@@ -9,18 +9,18 @@ Most habit apps only track **whether** you did your habit. HabitChamp AI also as
 **Live demo:** https://thinkinglink.github.io/habitchamp-ai/
 
 Tap **"Try a sample family"** to see the app with 13 days of example data.
-Use ⚙️ → **Next day** to act out several days in a row.
+Use the settings button → **Next day** to act out several days in a row.
 
 ## Features
 | Feature | What it does |
 |---|---|
-| ✅ Daily check-in | "I did it!" or "I missed it", then one tap to say why |
-| 🤖 AI Coach | Suggests a fix that matches your reason and explains why it chose it |
-| 🧠 Learning AI | A multi-armed bandit (a type of reinforcement learning) learns which fix works best for you |
-| ⭐ Adaptive goals | Level up after 3 days in a row; "Make it tiny" if a habit is too hard |
-| 🔍 AI Pattern Finder | Finds patterns, like your top reason or your hardest day |
-| 🔮 AI Forecast | Predicts your chance of reaching 5 days this week |
-| 🏆 Team play | Weekly team challenge, 8 badges, safe cheers. Points reward showing up and improving, never the most minutes |
+| Daily check-in | "I did it!" or "I missed it", then one tap to say why |
+| AI Coach | Suggests a fix that matches your reason and explains why it chose it |
+| Learning AI | A multi-armed bandit (a type of reinforcement learning) learns which fix works best for you |
+| Adaptive goals | Level up after 3 days in a row; "Make it tiny" if a habit is too hard |
+| AI Pattern Finder | Finds patterns, like your top reason or your hardest day |
+| AI Forecast | Predicts your chance of reaching 5 days this week |
+| Team play | Weekly team challenge, 8 badges, safe cheers. Points reward showing up and improving, never the most minutes |
 
 ## How the AI learns
 1. For each person and each miss reason, the AI keeps a scoreboard: how many times each fix was tried, and how many times the next check-in was a success.
@@ -30,10 +30,10 @@ Use ⚙️ → **Next day** to act out several days in a row.
 
 | Reason | Fixes |
 |---|---|
-| 🤔 Forgot | Link it · Set a reminder · Buddy check |
-| 🏃 Too busy | Move the time · Make it tiny · Split it in two |
-| 🧗 Too hard | Make it tiny · Just start · Split it in two |
-| 😐 Boring | Switch it up · Reward after · Do it together |
+| Forgot | Link it · Set a reminder · Buddy check |
+| Too busy | Move the time · Make it tiny · Split it in two |
+| Too hard | Make it tiny · Just start · Split it in two |
+| Boring | Switch it up · Reward after · Do it together |
 
 ## Testing the AI
 `tests/ai-simulation.js` runs the app's real AI code on 300 simulated students for 8 weeks:
@@ -51,11 +51,14 @@ node tests/ai-simulation.js
 ```
 (Requires Node.js and Playwright.)
 
+## Design
+Soft, colourful "image cards": every category has its own gentle colour family and a soft 3D illustration drawn in code (no emoji, no image files), on a sky-blue background with frosted-glass cards.
+
 ## Privacy and safety
 - All data stays in your browser on your device. There are no accounts, no server, no ads, and no tracking.
 - Use a nickname. Cheers come from a safe preset list, and there is no open chat.
 - Miss reasons stay private. Nobody loses points for missing a day.
-- ⚙️ → **Erase all** deletes everything.
+- Settings → **Erase all** deletes everything.
 
 ## Credits
 Built by a team of 6th graders, with Claude (Anthropic) as an AI coding assistant.
