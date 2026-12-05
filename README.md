@@ -21,6 +21,11 @@ Use the settings button → **Next day** to act out several days in a row.
 | AI Pattern Finder | Finds patterns, like your top reason or your hardest day |
 | AI Forecast | Predicts your chance of reaching 5 days this week |
 | Team play | Weekly team challenge, 8 badges, safe cheers. Points reward showing up and improving, never the most minutes |
+| Champ buddies | Your own cartoon buddy (8 body shapes, 16 hats, capes, wings, patterns, 32 colors) |
+| AI Avatar Maker | Type a description, or a character and where it's from ("1x1x1 from Forsaken"). It looks the character up on Fandom wikis or Wikipedia, reads how it looks, finds the picture's main colors with k-means clustering, and draws a buddy in our own style |
+| Home space | Your buddy's home: cozy room, ball court, playground, spaceship, or a custom place you describe in words |
+| Rewards | A surprise item that matches your theme for every badge and every 5 done days |
+| Friends | Share your profile code. Add a friend's code to visit their buddy and home space (look only) |
 
 ## How the AI learns
 1. For each person and each miss reason, the AI keeps a scoreboard: how many times each fix was tried, and how many times the next check-in was a success.
@@ -56,6 +61,9 @@ Soft, colourful "image cards": every category has its own gentle colour family a
 
 ## Privacy and safety
 - All data stays in your browser on your device. There are no accounts, no server, no ads, and no tracking.
+- The only thing that goes online is the words typed into the AI Avatar Maker, sent to Fandom and Wikipedia when you tap "Design it". The app warns you never to type personal info, and it blocks mean or unsafe words.
+- The buddy uses a character's colors and features only. The app never shows or saves the character's picture, and weapons are left out.
+- A profile code holds only a nickname, a buddy and a home space. It never holds habits, miss reasons or points. You share it by hand with friends you know.
 - Use a nickname. Cheers come from a safe preset list, and there is no open chat.
 - Miss reasons stay private. Nobody loses points for missing a day.
 - Settings → **Erase all** deletes everything.

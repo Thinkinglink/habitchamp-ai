@@ -234,7 +234,7 @@ label.opt:has(input:checked) { background: var(--amber); box-shadow: 0 4px 12px 
 .sheet h2 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin: 0 0 14px; }
 .field { margin-bottom: 16px; }
 .field > label, .field > .label { display: block; font-size: 13px; font-weight: 800; color: var(--ink2); margin-bottom: 6px; text-transform: none; letter-spacing: 0; }
-.input { width: 100%; padding: 13px 16px; border-radius: 16px; border: 0; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); font-size: 16px; }
+.input { font-family: inherit; width: 100%; padding: 13px 16px; border-radius: 16px; border: 0; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); font-size: 16px; }
 .pickgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .pickgrid label { cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; min-height: 88px; padding: 8px 10px; font-size: 13px; font-weight: 800; line-height: 1.15; }
 .pickgrid label .pic { position: absolute; top: 2px; right: 2px; width: 52px; height: 52px; }
@@ -256,6 +256,55 @@ label.opt:has(input:checked) { background: var(--amber); box-shadow: 0 4px 12px 
 @keyframes fly { to { transform: translate(var(--x), -260px) rotate(var(--r)); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .burst { display: none; } .toast { animation: none; } button.tile { transition: none; } }
 @media (max-width: 360px) { .insights { grid-template-columns: 1fr 1fr; } h1.big { font-size: 30px; } .pickgrid { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Champ buddies + home space ---------- */
+.av.bud { background: radial-gradient(circle at 50% 30%, #fff, #DCEBFA); overflow: hidden; }
+.av.bud .buddy { width: 118%; height: 118%; margin-top: 18%; }
+.buddy .bd { animation: bob 2.6s ease-in-out infinite; transform-origin: 60px 124px; }
+.buddy .eyes { animation: blink 4.5s infinite; transform-origin: 60px 74px; }
+.flick { animation: flick 1.2s ease-in-out infinite alternate; }
+.blink { animation: flick .8s steps(2) infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-3px) scale(1.02, .98); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes flick { from { opacity: .55; } to { opacity: 1; } }
+.homecard { padding: 14px; }
+.homecard .row h3 { margin: 0; }
+.scenebox { border-radius: 20px; overflow: hidden; margin: 10px 0 12px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7), 0 6px 18px rgba(39,76,128,.12); background: #DCEBFA; }
+.scene { display: block; width: 100%; height: auto; }
+.scene .item.pop { animation: pop .7s cubic-bezier(.3,1.6,.5,1) both; transform-box: fill-box; transform-origin: center bottom; }
+@keyframes pop { from { transform: scale(0); opacity: 0; } }
+.homebtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.homebtns .opt { justify-content: center; padding: 10px 6px; font-size: 13px; position: relative; }
+.opt.amber { background: var(--amber); box-shadow: 0 6px 14px rgba(255,176,32,.35); }
+.dotn { position: absolute; top: -6px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: #F0473C; color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+.makerbox { display: flex; gap: 12px; align-items: center; }
+.bigbud { width: 132px; height: 154px; flex: none; border-radius: 24px; background: radial-gradient(circle at 50% 35%, #fff, #DCEBFA); display: grid; place-items: center; }
+.bigbud .buddy { width: 120px; height: 140px; }
+.steps2 { list-style: none; padding: 0; margin: 8px 0 0; font-size: 14px; font-weight: 700; }
+.steps2 li { display: flex; gap: 8px; align-items: center; padding: 3px 0; color: var(--ink2); }
+.steps2 li .ic { color: var(--good); }
+.steps2 li.now .ic { color: #F2A93B; animation: flick .6s infinite alternate; }
+.ideas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ideas .opt { font-size: 13px; padding: 7px 12px; }
+.partrow { display: grid; grid-template-columns: 76px 1fr 40px 40px; align-items: center; gap: 6px; padding: 4px 0; font-weight: 700; font-size: 14px; }
+.partrow .val { text-transform: capitalize; color: var(--ink2); }
+.partrow .opt { width: 40px; height: 36px; padding: 0; justify-content: center; }
+.cols { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 8px; }
+.cols button { aspect-ratio: 1; border-radius: 50%; border: 0; box-shadow: inset 0 0 0 1.5px rgba(20,33,61,.15); }
+.cols button[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }
+.slots { display: flex; flex-wrap: wrap; gap: 6px; }
+.slots .opt[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.themes button { border: 0; padding: 6px 6px 8px; border-radius: 18px; background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 800; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+.themes button .scene { border-radius: 12px; }
+.themes button[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 1px; }
+.giftbig { width: 150px; height: 150px; margin: 0 auto; display: block; }
+.giftbig.shake { animation: shake 1s ease-in-out infinite; }
+@keyframes shake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-6deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-3deg); } }
+.found { display: flex; gap: 10px; align-items: flex-start; }
+.codebox { font-family: ui-monospace, Menlo, monospace; font-weight: 700; font-size: 14px; word-break: break-all; background: #fff; border-radius: 14px; padding: 10px 12px; box-shadow: inset 0 0 0 1.5px var(--line); }
+.lrow .go + .go { margin-left: -4px; }
+@media (prefers-reduced-motion: reduce) { .buddy .bd, .buddy .eyes, .flick, .blink, .giftbig.shake, .scene .item.pop { animation: none; } }
 </style>
 </head>
 <body>
@@ -390,7 +439,7 @@ const HABITS = [ // [illustration, name, palette]
 ];
 const habitPal = m => (HABITS.find(h => h[1] === m.habit) || [])[2] || "rose";
 const AVATARS = ["peach", "sky", "mint", "lilac", "rose", "aqua", "lemon", "indigo"]; // avatar colours
-const avatar = (m, cls = "") => `<span class="av ${cls}" style="--a:${(PAL[m.avatar] || PAL.sky)[1]};--b:${(PAL[m.avatar] || PAL.sky)[2]}" aria-hidden="true">${esc((m.name || "?").trim().charAt(0).toUpperCase() || "?")}</span>`;
+const avatar = (m, cls = "") => m.buddy ? `<span class="av bud ${cls}" aria-hidden="true">${buddySVG(m.buddy)}</span>` : `<span class="av ${cls}" style="--a:${(PAL[m.avatar] || PAL.sky)[1]};--b:${(PAL[m.avatar] || PAL.sky)[2]}" aria-hidden="true">${esc((m.name || "?").trim().charAt(0).toUpperCase() || "?")}</span>`;
 const CHEERS = ["You got this!", "Proud of you!", "Comeback time!", "Let's do it together!"];
 
 const unitShort = m => m.unit === "min" ? "min" : UNITS[m.unit];
@@ -422,15 +471,467 @@ function addDays(key, n) { const [y, m, d] = key.split("-").map(Number); return 
 function dayName(key) { const [y, m, d] = key.split("-").map(Number); return new Date(y, m - 1, d, 12).toLocaleDateString(undefined, { weekday: "short" }).slice(0, 2); }
 function niceDate(key) { const [y, m, d] = key.split("-").map(Number); return new Date(y, m - 1, d, 12).toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" }); }
 
+/* ===========================================================
+   CHAMP BUDDIES: avatar maker, home spaces, rewards, friends
+   =========================================================== */
+const BCOL = ["#FFD84D", "#FFB020", "#FF7A45", "#F0473C", "#E9608A", "#FF9EC2", "#B07CF0", "#7C66E8", "#4F6BED", "#3D8BEA", "#5EC8F2", "#2FA9A0", "#33B36B", "#7ED957", "#1F7A3A", "#0B5E45",
+  "#14213D", "#2B2B2B", "#555E6E", "#9AA3B5", "#E8ECF4", "#FFFFFF", "#8B5A2B", "#C68B59", "#F1C9A5", "#FFE7C2", "#39FF14", "#00E5FF", "#FF2BD6", "#B5FF2E", "#7A1426", "#1B1464"];
+const COLOR_WORDS = [["dark green", 14], ["neon green", 26], ["light green", 13], ["light blue", 10], ["sky blue", 10], ["dark blue", 31], ["dark red", 30], ["hot pink", 28], ["light pink", 5],
+  ["yellow", 0], ["gold", 1], ["golden", 1], ["orange", 2], ["red", 3], ["crimson", 3], ["scarlet", 3], ["pink", 5], ["magenta", 28], ["purple", 6], ["violet", 6], ["lavender", 6], ["lilac", 6],
+  ["indigo", 7], ["blue", 9], ["navy", 31], ["cyan", 27], ["teal", 11], ["turquoise", 11], ["aqua", 11], ["mint", 13], ["green", 12], ["lime", 29], ["emerald", 14], ["black", 17], ["gray", 19], ["grey", 19],
+  ["silver", 19], ["white", 21], ["brown", 22], ["tan", 23], ["beige", 25], ["cream", 25], ["maroon", 30], ["peach", 24]];
+const B_SHAPES = ["bean", "blob", "block", "bot", "cat", "ghost", "bunny", "spiky"];
+const B_EYES = ["big", "happy", "sleepy", "glow", "visor", "star", "cool", "one"];
+const B_MOUTHS = ["smile", "open", "grin", "none"];
+const B_HEADS = ["none", "crown", "cap", "beanie", "headphones", "horns", "bow", "antenna", "halo", "wizard", "helmet", "flower", "leaf", "ears", "tophat", "hood"];
+const B_FACES = ["none", "glasses", "mask", "goggles"];
+const B_BACKS = ["none", "cape", "wings", "scarf", "tail", "backpack", "jetpack", "fins"];
+const B_PATTERNS = ["none", "belly", "spots", "stripes", "glitch", "ribs", "stars", "freckles"];
+const B_AURAS = ["none", "flames", "sparkles", "glitch"];
+const PART_LABEL = { s: "Body", e: "Eyes", m: "Mouth", h: "Head", f: "Face", b: "Back", p: "Pattern", a: "Aura" };
+const PART_LIST = { s: B_SHAPES, e: B_EYES, m: B_MOUTHS, h: B_HEADS, f: B_FACES, b: B_BACKS, p: B_PATTERNS, a: B_AURAS };
+function defaultBuddy(seed = 0) {
+  const c = [9, 12, 6, 2, 4, 11, 0, 3][seed % 8];
+  return { name: "", s: [0, 4, 1, 3][seed % 4], c1: c, c2: 21, hc: 1, bc: 3, ec: 3, ac: 1, e: 0, m: 0, h: [0, 13, 4, 7][seed % 4], f: 0, b: 0, p: 1, a: 0 };
+}
+const hex2 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+function mix(a, b, k) { const x = hex2(a), y = hex2(b); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * k).toString(16).padStart(2, "0")).join(""); }
+const lighten = (h, k) => mix(h, "#ffffff", k), darken = (h, k) => mix(h, "#000000", k);
+
+/* ---------- the buddy drawing (original "Champ buddy" characters) ---------- */
+const TOPY = { bean: 36, blob: 50, block: 40, bot: 42, cat: 36, ghost: 34, bunny: 36, spiky: 38 };
+const BODY = {
+  bean: "M60 36C86 36 96 58 96 84C96 110 82 124 60 124C38 124 24 110 24 84C24 58 34 36 60 36Z",
+  blob: "M60 50C92 50 104 72 104 94C104 116 86 124 60 124C34 124 16 116 16 94C16 72 28 50 60 50Z",
+  block: "M31 40H89Q96 40 96 47V117Q96 124 89 124H31Q24 124 24 117V47Q24 40 31 40Z",
+  bot: "M36 42H84Q98 42 98 56V112Q98 124 86 124H34Q22 124 22 112V56Q22 42 36 42Z",
+  ghost: "M60 34C86 34 96 56 96 82V122L87 115L78 122L69 115L60 122L51 115L42 122L33 115L24 122V82C24 56 34 34 60 34Z",
+};
+BODY.cat = BODY.bean; BODY.bunny = BODY.bean; BODY.spiky = BODY.bean;
+function buddySVG(B, attrs = "", cls = "") {
+  B = Object.assign(defaultBuddy(), B || {});
+  const id = "b" + (++_gid), C = i => BCOL[i] ?? BCOL[9];
+  const shape = B_SHAPES[B.s] || "bean", eyes = B_EYES[B.e] || "big", mouth = B_MOUTHS[B.m] || "smile";
+  const head = B_HEADS[B.h] || "none", face = B_FACES[B.f] || "none", back = B_BACKS[B.b] || "none", pat = B_PATTERNS[B.p] || "none", aura = B_AURAS[B.a] || "none";
+  const c1 = C(B.c1), c2 = C(B.c2), hc = C(B.hc), bc = C(B.bc), ec = C(B.ec), ac = C(B.ac);
+  const T = TOPY[shape], ey = shape === "blob" ? 82 : (shape === "block" || shape === "bot") ? 70 : 72, ex = shape === "blob" ? 14 : 13, my = ey + 19;
+  const ink = "#14213D", body = BODY[shape];
+  let o = `<defs><linearGradient id="${id}g" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${lighten(c1, .28)}"/><stop offset="1" stop-color="${darken(c1, .16)}"/></linearGradient>
+    <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lighten(hc, .3)}"/><stop offset="1" stop-color="${darken(hc, .12)}"/></linearGradient>
+    <linearGradient id="${id}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lighten(bc, .15)}"/><stop offset="1" stop-color="${darken(bc, .25)}"/></linearGradient>
+    <filter id="${id}f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="${id}c"><path d="${body}"/></clipPath></defs>`;
+  o += `<ellipse cx="60" cy="129" rx="34" ry="6" fill="#14213D" opacity=".14"/>`;
+  // aura behind
+  if (aura === "flames") o += `<g class="flick" opacity=".85">${[[26, 70, 1], [94, 66, -1], [34, 46, 1], [86, 42, -1], [60, T - 6, 1]].map(([x, y, d]) => `<path d="M${x} ${y + 22}c-9-6-9-18 0-28c1 8 6 9 6 14c3-4 3-8 1-13c8 8 9 21-7 27z" fill="${ac}" transform="scale(${d} 1) translate(${d < 0 ? -2 * x : 0} 0)"/>`).join("")}</g>`;
+  if (aura === "sparkles") o += `<g class="flick">${[[18, 52], [102, 46], [14, 100], [106, 96], [60, T - 14]].map(([x, y]) => `<path d="M${x} ${y - 7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${ac}"/>`).join("")}</g>`;
+  if (aura === "glitch") o += `<g class="flick" opacity=".8">${[[14, 60, 8], [100, 70, 6], [18, 98, 5], [104, 104, 7], [88, 34, 5], [26, 38, 6]].map(([x, y, s]) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${ac}"/>`).join("")}</g>`;
+  // back accessories
+  if (back === "cape") o += `<path d="M36 ${T + 26}L12 126Q60 138 108 126L84 ${T + 26}Z" fill="url(#${id}k)"/>`;
+  if (back === "wings") o += `<path d="M28 74C6 58 2 76 8 88C2 98 14 106 28 96Z" fill="${lighten(bc, .35)}" stroke="${bc}" stroke-width="2"/><path d="M92 74C114 58 118 76 112 88C118 98 106 106 92 96Z" fill="${lighten(bc, .35)}" stroke="${bc}" stroke-width="2"/>`;
+  if (back === "tail") o += `<path d="M90 112C110 112 114 96 108 86" stroke="${darken(c1, .1)}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="108" cy="84" r="6" fill="${bc}"/>`;
+  if (back === "backpack") o += `<rect x="86" y="70" width="20" height="40" rx="8" fill="url(#${id}k)"/>`;
+  if (back === "jetpack") o += `<rect x="12" y="66" width="14" height="36" rx="6" fill="#9AA3B5"/><rect x="94" y="66" width="14" height="36" rx="6" fill="#9AA3B5"/><path d="M14 102h10l-5 14z M96 102h10l-5 14z" fill="#FFB020" class="flick"/>`;
+  if (back === "fins") o += `<path d="M26 80L8 70L16 96Z M94 80L112 70L104 96Z" fill="${bc}"/>`;
+  // ears / spikes behind body
+  if (shape === "cat") o += `<path d="M30 54L30 20L54 40Z M90 54L90 20L66 40Z" fill="${darken(c1, .05)}"/><path d="M34 46L34 28L48 40Z M86 46L86 28L72 40Z" fill="#FFB3C7"/>`;
+  if (shape === "bunny") o += `<ellipse cx="44" cy="22" rx="8" ry="22" fill="${c1}" transform="rotate(-10 44 22)"/><ellipse cx="76" cy="22" rx="8" ry="22" fill="${c1}" transform="rotate(10 76 22)"/><ellipse cx="44" cy="24" rx="4" ry="15" fill="#FFB3C7" transform="rotate(-10 44 24)"/><ellipse cx="76" cy="24" rx="4" ry="15" fill="#FFB3C7" transform="rotate(10 76 24)"/>`;
+  if (shape === "spiky") o += `<path d="M36 50L42 22L52 40L60 16L68 40L78 22L84 50Z" fill="${c2 === "#FFFFFF" ? darken(c1, .2) : c2}"/>`;
+  if (head === "hood") o += `<path d="M18 92C14 46 38 ${T - 8} 60 ${T - 8}C82 ${T - 8} 106 46 102 92Z" fill="url(#${id}h)"/>`;
+  // feet + body
+  o += `<g class="bd">`;
+  if (shape !== "ghost") o += `<ellipse cx="44" cy="124" rx="11" ry="6" fill="${darken(c1, .3)}"/><ellipse cx="76" cy="124" rx="11" ry="6" fill="${darken(c1, .3)}"/>`;
+  o += `<path d="${body}" fill="url(#${id}g)"/>`;
+  // pattern (clipped to body)
+  let pp = "";
+  if (pat === "belly") pp = `<ellipse cx="60" cy="104" rx="24" ry="19" fill="${c2 === c1 ? lighten(c1, .5) : lighten(c2, .25)}" opacity=".9"/>`;
+  if (pat === "spots") pp = [[36, 96, 6], [82, 100, 7], [72, 54, 5], [44, 58, 4], [60, 112, 5]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c2}" opacity=".8"/>`).join("");
+  if (pat === "stripes") pp = [58, 84, 108].map(y => `<path d="M10 ${y}Q60 ${y + 8} 110 ${y}v7Q60 ${y + 15} 10 ${y + 7}z" fill="${c2}" opacity=".55"/>`).join("");
+  if (pat === "glitch") pp = [[30, 50, 6], [80, 58, 5], [36, 104, 7], [86, 96, 6], [66, 114, 4], [24, 80, 4]].map(([x, y, s], i) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${i % 2 ? ec : c2}" opacity=".85"/>`).join("") + `<rect x="10" y="86" width="100" height="3" fill="${c2}" opacity=".35"/>`;
+  if (pat === "ribs") pp = `<rect x="57" y="${my + 8}" width="6" height="${Math.max(10, 118 - my - 8)}" rx="3" fill="${c2}"/>` + [0, 1, 2].map(i => `<path d="M42 ${my + 12 + i * 9}Q60 ${my + 6 + i * 9} 78 ${my + 12 + i * 9}" stroke="${c2}" stroke-width="4" fill="none" stroke-linecap="round"/>`).join("");
+  if (pat === "stars") pp = [[36, 100], [84, 96], [62, 114], [80, 56], [40, 56]].map(([x, y]) => `<path d="M${x} ${y - 5}l1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z" fill="${c2}"/>`).join("");
+  if (pat === "freckles") pp = [[44, my - 4], [48, my - 1], [40, my - 1], [76, my - 4], [72, my - 1], [80, my - 1]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="${darken(c1, .4)}"/>`).join("");
+  o += `<g clip-path="url(#${id}c)">${pp}<ellipse cx="42" cy="${T + 16}" rx="12" ry="7" fill="#fff" opacity=".42" transform="rotate(-25 42 ${T + 16})"/></g>`;
+  // arms
+  const ax = shape === "blob" ? 15 : 23;
+  o += `<ellipse cx="${ax}" cy="94" rx="6" ry="11" fill="${darken(c1, .08)}" transform="rotate(22 ${ax} 94)"/><ellipse cx="${120 - ax}" cy="94" rx="6" ry="11" fill="${darken(c1, .08)}" transform="rotate(-22 ${120 - ax} 94)"/>`;
+  // bot screen
+  if (shape === "bot") o += `<rect x="32" y="${ey - 14}" width="56" height="${my - ey + 26}" rx="12" fill="#14213D"/>`;
+  // eyes
+  const L = 60 - ex, R = 60 + ex, onDark = shape === "bot";
+  let e = "";
+  const bigEye = (x, s = 1) => onDark ? `<rect x="${x - 4 * s}" y="${ey - 6 * s}" width="${8 * s}" height="${12 * s}" rx="${3 * s}" fill="${ec === "#14213D" ? "#5EC8F2" : ec}" filter="url(#${id}f)"/>`
+    : `<ellipse cx="${x}" cy="${ey}" rx="${8.5 * s}" ry="${10 * s}" fill="#fff"/><circle cx="${x + 1}" cy="${ey + 1.5}" r="${5.8 * s}" fill="${ink}"/><circle cx="${x + 3 * s}" cy="${ey - 2 * s}" r="${2 * s}" fill="#fff"/>`;
+  const stroke = onDark ? (ec === "#14213D" ? "#5EC8F2" : ec) : ink;
+  if (eyes === "big") e = bigEye(L) + bigEye(R);
+  if (eyes === "happy") e = [L, R].map(x => `<path d="M${x - 7} ${ey + 2}Q${x} ${ey - 8} ${x + 7} ${ey + 2}" stroke="${stroke}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`).join("");
+  if (eyes === "sleepy") e = [L, R].map(x => `<path d="M${x - 7} ${ey}Q${x} ${ey + 6} ${x + 7} ${ey}" stroke="${stroke}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`).join("");
+  if (eyes === "glow") e = [L, R].map(x => `<ellipse cx="${x}" cy="${ey}" rx="7" ry="8" fill="${ec}" filter="url(#${id}f)"/><ellipse cx="${x}" cy="${ey}" rx="2.6" ry="3.4" fill="#fff" opacity=".9"/>`).join("");
+  if (eyes === "visor") e = `<rect x="${L - 12}" y="${ey - 8}" width="${2 * ex + 24}" height="16" rx="8" fill="${ink}"/><rect x="${L - 7}" y="${ey - 2}" width="${2 * ex + 14}" height="4" rx="2" fill="${ec === ink ? "#5EC8F2" : ec}" filter="url(#${id}f)"/>`;
+  if (eyes === "star") e = [L, R].map(x => `<path d="M${x} ${ey - 9}l2.8 6 6.4.8-4.7 4.4 1.2 6.4-5.7-3.2-5.7 3.2 1.2-6.4-4.7-4.4 6.4-.8z" fill="${ec === ink ? "#FFB020" : ec}"/>`).join("");
+  if (eyes === "cool") e = bigEye(L) + bigEye(R) + `<path d="M${L - 9} ${ey - 15}L${L + 7} ${ey - 10}M${R + 9} ${ey - 15}L${R - 7} ${ey - 10}" stroke="${onDark ? stroke : ink}" stroke-width="3.4" stroke-linecap="round"/>`;
+  if (eyes === "one") e = onDark ? `<circle cx="60" cy="${ey}" r="9" fill="${ec === ink ? "#5EC8F2" : ec}" filter="url(#${id}f)"/>` : `<ellipse cx="60" cy="${ey}" rx="12" ry="13" fill="#fff"/><circle cx="61" cy="${ey + 2}" r="8" fill="${ink}"/><circle cx="64" cy="${ey - 2}" r="3" fill="#fff"/>`;
+  o += `<g class="eyes">${e}</g>`;
+  // mouth + cheeks
+  const ms = onDark ? stroke : ink;
+  if (mouth === "smile") o += `<path d="M53 ${my}Q60 ${my + 7} 67 ${my}" stroke="${ms}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  if (mouth === "open") o += `<path d="M52 ${my - 1}Q60 ${my + 13} 68 ${my - 1}Z" fill="#7A2238"/><path d="M56 ${my + 6}Q60 ${my + 3} 64 ${my + 6}Q60 ${my + 9} 56 ${my + 6}Z" fill="#FF7FA8"/>`;
+  if (mouth === "grin") o += `<path d="M48 ${my - 2}Q60 ${my + 13} 72 ${my - 2}Z" fill="#fff" stroke="${ms}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  if (!onDark && eyes !== "visor") o += `<ellipse cx="${L - 6}" cy="${my - 3}" rx="5" ry="3" fill="#FF7FA8" opacity=".45"/><ellipse cx="${R + 6}" cy="${my - 3}" rx="5" ry="3" fill="#FF7FA8" opacity=".45"/>`;
+  // face accessories
+  if (face === "glasses") o += `<g fill="none" stroke="${ink}" stroke-width="2.6"><circle cx="${L}" cy="${ey}" r="11"/><circle cx="${R}" cy="${ey}" r="11"/><path d="M${L + 11} ${ey}H${R - 11}"/></g>`;
+  if (face === "mask") o += `<path d="M${shape === "blob" ? 20 : 26} ${my - 7}Q60 ${my - 12} ${shape === "blob" ? 100 : 94} ${my - 7}L${shape === "blob" ? 96 : 90} ${my + 12}Q60 ${my + 20} ${shape === "blob" ? 24 : 30} ${my + 12}Z" fill="url(#${id}h)"/>`;
+  if (face === "goggles") o += `<path d="M24 ${ey}H96" stroke="${darken(hc, .2)}" stroke-width="5"/><circle cx="${L}" cy="${ey}" r="11" fill="#fff" fill-opacity=".25" stroke="url(#${id}h)" stroke-width="5"/><circle cx="${R}" cy="${ey}" r="11" fill="#fff" fill-opacity=".25" stroke="url(#${id}h)" stroke-width="5"/>`;
+  // scarf (in front)
+  if (back === "scarf") o += `<path d="M28 ${my + 10}Q60 ${my + 20} 92 ${my + 10}V${my + 19}Q60 ${my + 29} 28 ${my + 19}Z" fill="url(#${id}k)"/><path d="M74 ${my + 20}l6 22h10l-4-24z" fill="${darken(bc, .1)}"/>`;
+  if (back === "backpack") o += `<path d="M84 ${T + 24}V112" stroke="${darken(bc, .2)}" stroke-width="5"/>`;
+  // head accessories
+  const g = `url(#${id}h)`;
+  const H = {
+    crown: `<path d="M41 ${T + 4}L43 ${T - 16}L51 ${T - 6}L60 ${T - 20}L69 ${T - 6}L77 ${T - 16}L79 ${T + 4}Z" fill="${g}"/><circle cx="60" cy="${T - 3}" r="3" fill="${lighten(hc, .6)}"/>`,
+    cap: `<path d="M32 ${T + 14}Q32 ${T - 8} 60 ${T - 8}Q88 ${T - 8} 88 ${T + 14}Z" fill="${g}"/><path d="M60 ${T + 9}H100Q102 ${T + 17} 88 ${T + 17}H60Z" fill="${darken(hc, .2)}"/>`,
+    beanie: `<path d="M30 ${T + 16}Q30 ${T - 12} 60 ${T - 12}Q90 ${T - 12} 90 ${T + 16}Z" fill="${g}"/><rect x="28" y="${T + 8}" width="64" height="11" rx="5" fill="${darken(hc, .15)}"/><circle cx="60" cy="${T - 14}" r="7" fill="${lighten(hc, .4)}"/>`,
+    headphones: `<path d="M24 ${ey - 4}Q24 ${T - 12} 60 ${T - 12}Q96 ${T - 12} 96 ${ey - 4}" stroke="${darken(hc, .25)}" stroke-width="6" fill="none"/><rect x="14" y="${ey - 14}" width="14" height="24" rx="7" fill="${g}"/><rect x="92" y="${ey - 14}" width="14" height="24" rx="7" fill="${g}"/>`,
+    horns: `<path d="M38 ${T + 8}Q28 ${T - 8} 34 ${T - 20}Q40 ${T - 6} 48 ${T + 2}Z M82 ${T + 8}Q92 ${T - 8} 86 ${T - 20}Q80 ${T - 6} 72 ${T + 2}Z" fill="${g}"/>`,
+    bow: `<path d="M76 ${T + 2}L62 ${T - 10}V${T + 14}Z M76 ${T + 2}L90 ${T - 10}V${T + 14}Z" fill="${g}"/><circle cx="76" cy="${T + 2}" r="4" fill="${darken(hc, .2)}"/>`,
+    antenna: `<path d="M60 ${T}V${T - 18}" stroke="${darken(c1, .3)}" stroke-width="3"/><circle cx="60" cy="${T - 20}" r="5.5" fill="${hc}" filter="url(#${id}f)"/>`,
+    halo: `<ellipse cx="60" cy="${T - 12}" rx="20" ry="5" fill="none" stroke="${hc}" stroke-width="4" filter="url(#${id}f)"/>`,
+    wizard: `<path d="M34 ${T + 10}L62 ${T - 34}L86 ${T + 10}Z" fill="${g}"/><path d="M26 ${T + 12}H94" stroke="${darken(hc, .2)}" stroke-width="6" stroke-linecap="round"/><path d="M60 ${T - 10}l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z" fill="#FFD84D"/>`,
+    helmet: `<path d="M22 ${ey + 6}Q20 ${T - 14} 60 ${T - 14}Q100 ${T - 14} 98 ${ey + 6}" fill="${hc}" fill-opacity=".25" stroke="url(#${id}h)" stroke-width="5"/>`,
+    flower: `<g transform="translate(80 ${T + 2})">${[0, 72, 144, 216, 288].map(r => `<ellipse cx="0" cy="-7" rx="5" ry="7" fill="${hc}" transform="rotate(${r})"/>`).join("")}<circle r="4.5" fill="#FFD84D"/></g>`,
+    leaf: `<path d="M60 ${T}V${T - 10}" stroke="#1F7A3A" stroke-width="3"/><path d="M60 ${T - 8}C48 ${T - 8} 44 ${T - 18} 46 ${T - 24}C56 ${T - 22} 60 ${T - 16} 60 ${T - 8}Z M60 ${T - 10}C70 ${T - 12} 76 ${T - 20} 74 ${T - 28}C64 ${T - 24} 60 ${T - 18} 60 ${T - 10}Z" fill="${hc}"/>`,
+    ears: `<path d="M32 ${T + 14}L34 ${T - 16}L52 ${T + 2}Z M88 ${T + 14}L86 ${T - 16}L68 ${T + 2}Z" fill="${g}"/>`,
+    tophat: `<rect x="40" y="${T - 30}" width="40" height="30" rx="3" fill="${g}"/><rect x="30" y="${T - 4}" width="60" height="8" rx="4" fill="${darken(hc, .2)}"/><rect x="40" y="${T - 12}" width="40" height="6" fill="${C(B.c2)}"/>`,
+  };
+  if (H[head]) o += H[head];
+  o += `</g>`;
+  return `<svg class="buddy ${cls}" viewBox="0 0 120 140" ${attrs} aria-hidden="true" focusable="false">${o}</svg>`;
+}
+
+/* ---------- home items (soft 3D, same style as the other pictures) ---------- */
+Object.assign(ARTS, {
+  plant: (A, B, L, M, D) => `<path d="M32 30C20 20 12 28 14 36C22 38 30 34 32 30Z M32 30C44 18 54 24 52 34C44 38 36 34 32 30Z M32 34C26 14 34 6 40 8C42 18 38 28 32 34Z" fill="#33B36B"/><path d="M18 34h28l-4 22H22z" fill="${B}"/><rect x="16" y="32" width="32" height="6" rx="3" fill="${D}"/>`,
+  lamp: (A, B, L, M, D) => `<ellipse cx="32" cy="56" rx="12" ry="3" fill="${D}"/><path d="M32 54V28" stroke="${D}" stroke-width="3"/><path d="M20 30L26 10H38L44 30Z" fill="${B}"/><ellipse cx="32" cy="32" rx="10" ry="4" fill="#FFF3B0" opacity=".9"/>`,
+  shelf: (A, B, L, M, D) => `<rect x="10" y="8" width="44" height="50" rx="4" fill="${B}"/><rect x="14" y="12" width="36" height="19" fill="${L}"/><rect x="14" y="35" width="36" height="19" fill="${L}"/>${[[16, "#F0473C"], [21, "#3D8BEA"], [26, "#FFB020"], [31, "#33B36B"]].map(([x, c]) => `<rect x="${x}" y="15" width="4" height="16" fill="${c}"/>`).join("")}${[[16, "#B07CF0"], [21, "#E9608A"], [27, "#2FA9A0"]].map(([x, c]) => `<rect x="${x}" y="40" width="5" height="14" fill="${c}"/>`).join("")}<circle cx="42" cy="48" r="5" fill="#FFD84D"/>`,
+  beanbag: (A, B, L, M, D) => `<path d="M8 56C4 40 14 26 30 24C48 22 60 36 56 56Z" fill="${B}"/><path d="M16 34C22 28 32 27 40 30" stroke="#fff" stroke-width="3" opacity=".5" fill="none" stroke-linecap="round"/>`,
+  teddy: (A, B, L, M, D) => `<circle cx="20" cy="18" r="6" fill="${D}"/><circle cx="44" cy="18" r="6" fill="${D}"/><circle cx="32" cy="26" r="13" fill="${B}"/><ellipse cx="32" cy="48" rx="15" ry="11" fill="${B}"/><ellipse cx="32" cy="30" rx="6" ry="4" fill="${L}"/><circle cx="27" cy="24" r="1.8" fill="#14213D"/><circle cx="37" cy="24" r="1.8" fill="#14213D"/><circle cx="32" cy="29" r="1.6" fill="#14213D"/>`,
+  fishbowl: (A, B, L, M, D) => `<circle cx="32" cy="36" r="21" fill="#BFE6FF" opacity=".8"/><path d="M13 38a19 19 0 0 0 38 0z" fill="#5EC8F2" opacity=".8"/><path d="M28 40c4-4 10-4 12 0c-2 4-8 4-12 0z M40 40l5-4v8z" fill="#FF7A45"/><rect x="20" y="12" width="24" height="4" rx="2" fill="#fff" opacity=".8"/>`,
+  painting: (A, B, L, M, D) => `<rect x="8" y="12" width="48" height="38" rx="3" fill="${D}"/><rect x="12" y="16" width="40" height="30" fill="#E0F0FF"/><path d="M12 46L26 28L36 40L42 34L52 46Z" fill="#33B36B"/><circle cx="44" cy="23" r="4" fill="#FFB020"/>`,
+  lantern: (A, B, L, M, D) => `<path d="M2 10Q32 24 62 10" stroke="#555E6E" stroke-width="1.5" fill="none"/>${[[10, "#FFD84D"], [22, "#FF9EC2"], [34, "#5EC8F2"], [46, "#93E0A8"], [56, "#B9A7FF"]].map(([x, c], i) => `<ellipse cx="${x}" cy="${15 + [0, 4, 6, 4, 1][i]}" rx="3.5" ry="5" fill="${c}"/>`).join("")}`,
+  planet: (A, B, L, M, D) => `<circle cx="32" cy="32" r="16" fill="${B}"/><ellipse cx="32" cy="34" rx="28" ry="8" fill="none" stroke="${L}" stroke-width="3.5" transform="rotate(-18 32 34)"/><circle cx="26" cy="26" r="4" fill="#fff" opacity=".4"/>`,
+  ball: (A, B, L, M, D) => `<circle cx="32" cy="40" r="17" fill="#FF7A45"/><path d="M15 40H49M32 23V57M20 28Q32 40 20 52M44 28Q32 40 44 52" stroke="#7A2E10" stroke-width="2" fill="none"/>`,
+  soccer: (A, B, L, M, D) => `<circle cx="32" cy="40" r="17" fill="#fff" stroke="#9AA3B5" stroke-width="1.5"/><path d="M32 33l6 4-2 7h-8l-2-7z" fill="#14213D"/><path d="M18 34l5 2M46 34l-5 2M24 52l4-4M40 52l-4-4M32 23v6" stroke="#14213D" stroke-width="2"/>`,
+  cone: (A, B, L, M, D) => `<rect x="12" y="52" width="40" height="6" rx="2" fill="#F27A4E"/><path d="M24 52L30 12H34L40 52Z" fill="#FF7A45"/><path d="M27 34H37L38 42H26Z" fill="#fff"/>`,
+  bench: (A, B, L, M, D) => `<rect x="6" y="22" width="52" height="7" rx="3" fill="${B}"/><rect x="6" y="34" width="52" height="7" rx="3" fill="${B}"/><path d="M12 41V56M52 41V56" stroke="${D}" stroke-width="4"/>`,
+  bottle: (A, B, L, M, D) => `<rect x="24" y="8" width="16" height="7" rx="2" fill="${D}"/><rect x="20" y="14" width="24" height="42" rx="8" fill="${B}"/><rect x="20" y="28" width="24" height="12" fill="#fff" opacity=".6"/>`,
+  flag: (A, B, L, M, D) => `<path d="M16 58V6" stroke="#555E6E" stroke-width="3"/><path d="M17 8H52L44 18L52 28H17Z" fill="${B}"/>`,
+  skateboard: (A, B, L, M, D) => `<rect x="6" y="40" width="52" height="7" rx="3.5" fill="${B}"/><circle cx="16" cy="51" r="4.5" fill="#14213D"/><circle cx="48" cy="51" r="4.5" fill="#14213D"/>`,
+  tree: (A, B, L, M, D) => `<rect x="28" y="38" width="8" height="20" rx="3" fill="#8B5A2B"/><circle cx="32" cy="26" r="18" fill="#33B36B"/><circle cx="22" cy="32" r="10" fill="#2E9A5B"/><circle cx="42" cy="32" r="10" fill="#2E9A5B"/><circle cx="26" cy="18" r="5" fill="#93E0A8" opacity=".7"/>`,
+  flower: (A, B, L, M, D) => `<path d="M32 58V30" stroke="#33B36B" stroke-width="3"/><path d="M32 46c-8-2-10-8-8-12c6 2 8 6 8 12z" fill="#33B36B"/>${[0, 72, 144, 216, 288].map(r => `<ellipse cx="32" cy="16" rx="6" ry="9" fill="${B}" transform="rotate(${r} 32 24)"/>`).join("")}<circle cx="32" cy="24" r="5" fill="#FFD84D"/>`,
+  kite: (A, B, L, M, D) => `<path d="M32 4L50 24L32 44L14 24Z" fill="${B}"/><path d="M32 4V44M14 24H50" stroke="#fff" stroke-width="1.5" opacity=".7"/><path d="M32 44q-6 6 0 10q6 4 0 8" stroke="${D}" stroke-width="2" fill="none"/>`,
+  balloon: (A, B, L, M, D) => `<path d="M22 32Q26 46 32 58M42 30Q38 46 32 58" stroke="#555E6E" stroke-width="1.2" fill="none"/><ellipse cx="22" cy="20" rx="10" ry="13" fill="#F0473C"/><ellipse cx="42" cy="18" rx="10" ry="13" fill="#3D8BEA"/><ellipse cx="18" cy="15" rx="3" ry="4" fill="#fff" opacity=".5"/>`,
+  butterfly: (A, B, L, M, D) => `<path d="M32 30C20 10 6 18 12 30C6 42 22 46 32 34C42 46 58 42 52 30C58 18 44 10 32 30Z" fill="${B}"/><rect x="30.5" y="22" width="3" height="18" rx="1.5" fill="#14213D"/>`,
+  rainbow: (A, B, L, M, D) => `${["#F0473C", "#FFB020", "#FFD84D", "#33B36B", "#3D8BEA", "#7C66E8"].map((c, i) => `<path d="M${6 + i * 3} 44a${26 - i * 3} ${26 - i * 3} 0 0 1 ${52 - i * 6} 0" stroke="${c}" stroke-width="3.2" fill="none"/>`).join("")}<ellipse cx="10" cy="45" rx="8" ry="5" fill="#fff"/><ellipse cx="54" cy="45" rx="8" ry="5" fill="#fff"/>`,
+  slide: (A, B, L, M, D) => `<path d="M12 58V14M24 58V14" stroke="#555E6E" stroke-width="3"/><path d="M12 22H24M12 32H24M12 42H24" stroke="#555E6E" stroke-width="2"/><path d="M24 14Q36 14 44 36Q50 54 60 56V60Q46 60 40 40Q34 20 24 20Z" fill="${B}"/>`,
+  swing: (A, B, L, M, D) => `<path d="M8 58L16 8H48L56 58" stroke="${D}" stroke-width="4" fill="none"/><path d="M24 10V40M40 10V40" stroke="#555E6E" stroke-width="1.5"/><rect x="20" y="40" width="24" height="5" rx="2" fill="${B}"/>`,
+  mushroom: (A, B, L, M, D) => `<rect x="25" y="34" width="14" height="22" rx="5" fill="#FFE7C2"/><path d="M8 36Q8 12 32 12Q56 12 56 36Z" fill="#F0473C"/><circle cx="22" cy="24" r="4" fill="#fff"/><circle cx="40" cy="20" r="3.5" fill="#fff"/><circle cx="46" cy="30" r="3" fill="#fff"/>`,
+  robot: (A, B, L, M, D) => `<path d="M32 10V4" stroke="#555E6E" stroke-width="2"/><circle cx="32" cy="4" r="2.5" fill="#F0473C"/><rect x="18" y="10" width="28" height="20" rx="6" fill="#9AA3B5"/><circle cx="26" cy="20" r="3" fill="#5EC8F2"/><circle cx="38" cy="20" r="3" fill="#5EC8F2"/><rect x="20" y="32" width="24" height="20" rx="5" fill="${B}"/><rect x="22" y="52" width="6" height="6" fill="#555E6E"/><rect x="36" y="52" width="6" height="6" fill="#555E6E"/>`,
+  satellite: (A, B, L, M, D) => `<rect x="4" y="24" width="18" height="14" fill="#3D8BEA"/><rect x="42" y="24" width="18" height="14" fill="#3D8BEA"/><path d="M4 31h18M42 31h18M13 24v14M51 24v14" stroke="#fff" stroke-width="1" opacity=".6"/><rect x="24" y="22" width="16" height="18" rx="3" fill="#9AA3B5"/><path d="M32 22V12" stroke="#555E6E" stroke-width="2"/><circle cx="32" cy="10" r="3" fill="#FFD84D"/>`,
+  ufo: (A, B, L, M, D) => `<ellipse cx="32" cy="24" rx="12" ry="10" fill="#BFE6FF" opacity=".9"/><ellipse cx="32" cy="34" rx="26" ry="8" fill="${B}"/>${[14, 26, 38, 50].map(x => `<circle cx="${x}" cy="35" r="2" fill="#FFD84D"/>`).join("")}`,
+  telescope: (A, B, L, M, D) => `<path d="M20 58L30 36L40 58" stroke="#555E6E" stroke-width="3" fill="none"/><rect x="14" y="20" width="36" height="12" rx="5" fill="${B}" transform="rotate(-25 32 26)"/><circle cx="30" cy="34" r="3" fill="#555E6E"/>`,
+  crystal: (A, B, L, M, D) => `<path d="M32 4L44 22L32 58L20 22Z" fill="${B}"/><path d="M32 4L44 22H20Z" fill="${L}"/><path d="M14 30L20 40L14 58L8 40Z M50 30L56 40L50 58L44 40Z" fill="${M}"/>`,
+  alienplant: (A, B, L, M, D) => `<path d="M24 56Q22 36 18 22M32 56V20M40 56Q44 36 48 24" stroke="#33B36B" stroke-width="4" fill="none"/><circle cx="18" cy="20" r="6" fill="${B}"/><circle cx="32" cy="16" r="7" fill="${B}"/><circle cx="48" cy="22" r="6" fill="${B}"/><circle cx="32" cy="16" r="3" fill="#fff"/><circle cx="33" cy="16" r="1.5" fill="#14213D"/><path d="M18 58h28l-3-8H21z" fill="#555E6E"/>`,
+  rock: (A, B, L, M, D) => `<path d="M8 56Q6 34 22 30Q30 20 44 28Q58 32 56 56Z" fill="#9AA3B5"/><circle cx="24" cy="42" r="4" fill="#555E6E" opacity=".5"/><circle cx="42" cy="38" r="3" fill="#555E6E" opacity=".5"/><circle cx="38" cy="50" r="2.5" fill="#555E6E" opacity=".5"/>`,
+  palm: (A, B, L, M, D) => `<path d="M34 58Q30 36 32 18" stroke="#8B5A2B" stroke-width="5" fill="none"/><path d="M32 18Q16 8 4 18Q18 14 32 18Q22 26 16 38Q28 26 32 18Q44 4 58 12Q44 12 32 18Q46 22 52 36Q40 22 32 18Z" fill="#33B36B"/>`,
+  shell: (A, B, L, M, D) => `<path d="M32 18L12 50Q32 60 52 50Z" fill="${B}"/><path d="M32 18L22 52M32 18V56M32 18L42 52" stroke="#fff" stroke-width="2" opacity=".6"/>`,
+  umbrella: (A, B, L, M, D) => `<path d="M32 22V58" stroke="#555E6E" stroke-width="2.5"/><path d="M4 26Q32 -2 60 26Z" fill="${B}"/><path d="M18 26Q24 8 32 4Q40 8 46 26" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>`,
+  fish: (A, B, L, M, D) => `<path d="M10 32C20 18 40 18 48 32C40 46 20 46 10 32Z" fill="${B}"/><path d="M46 32L58 22V42Z" fill="${D}"/><circle cx="20" cy="30" r="2.5" fill="#14213D"/>`,
+  coral: (A, B, L, M, D) => `<path d="M32 58V30M32 40Q20 34 20 20M32 36Q44 30 44 14M20 28Q12 24 12 16M44 24Q52 22 52 12" stroke="${B}" stroke-width="6" stroke-linecap="round" fill="none"/>`,
+  castle: (A, B, L, M, D) => `<rect x="14" y="24" width="36" height="34" fill="#C9CFDB"/><path d="M14 24V16h6v6h6v-6h6v6h6v-6h6v6h6v8z" fill="#9AA3B5"/><path d="M26 58V44a6 6 0 0 1 12 0V58z" fill="#8B5A2B"/><path d="M32 16V4" stroke="#555E6E" stroke-width="2"/><path d="M32 4l10 3-10 3z" fill="${B}"/>`,
+  snowman: (A, B, L, M, D) => `<circle cx="32" cy="44" r="14" fill="#fff" stroke="#DDE5F0" stroke-width="2"/><circle cx="32" cy="22" r="10" fill="#fff" stroke="#DDE5F0" stroke-width="2"/><circle cx="28" cy="20" r="1.5" fill="#14213D"/><circle cx="36" cy="20" r="1.5" fill="#14213D"/><path d="M32 24l7 2-7 1z" fill="#FF7A45"/><rect x="22" y="30" width="20" height="5" rx="2.5" fill="${B}"/>`,
+  candy: (A, B, L, M, D) => `<path d="M32 58V34" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="22" r="16" fill="${B}"/><path d="M32 22m-10 0a10 10 0 1 0 10-10a6 6 0 1 1-6 6" stroke="#fff" stroke-width="3" fill="none"/>`,
+});
+const ITEM_KEYS = ["plant", "lamp", "shelf", "beanbag", "teddy", "fishbowl", "painting", "music", "clock", "trophy", "lantern", "planet",
+  "ball", "soccer", "cone", "bench", "bottle", "flag", "medal", "shoe", "skateboard", "target", "bell", "star",
+  "tree", "flower", "kite", "balloon", "butterfly", "rainbow", "slide", "swing", "mushroom", "sprout",
+  "robot", "satellite", "ufo", "telescope", "crystal", "alienplant", "rocket", "rock", "moon",
+  "palm", "shell", "umbrella", "fish", "coral", "castle", "snowman", "candy", "gift", "book", "dice", "flame", "heart", "sun"];
+const ITEM_NAME = { plant: "Potted plant", lamp: "Cozy lamp", shelf: "Bookshelf", beanbag: "Bean bag", teddy: "Teddy bear", fishbowl: "Fish bowl", painting: "Painting", music: "Music notes", clock: "Alarm clock",
+  trophy: "Gold trophy", lantern: "String lights", planet: "Planet globe", ball: "Basketball", soccer: "Soccer ball", cone: "Training cone", bench: "Bench", bottle: "Water bottle", flag: "Team flag", medal: "Medal",
+  shoe: "Fast sneaker", skateboard: "Skateboard", target: "Target", bell: "Bell", star: "Lucky star", tree: "Tree", flower: "Flower", kite: "Kite", balloon: "Balloons", butterfly: "Butterfly", rainbow: "Rainbow",
+  slide: "Slide", swing: "Swing", mushroom: "Mushroom", sprout: "Sprout", robot: "Robot pal", satellite: "Satellite", ufo: "UFO", telescope: "Telescope", crystal: "Energy crystal", alienplant: "Alien plant",
+  rocket: "Rocket", rock: "Moon rock", moon: "Moon", palm: "Palm tree", shell: "Seashell", umbrella: "Beach umbrella", fish: "Fish", coral: "Coral", castle: "Castle tower", snowman: "Snowman",
+  candy: "Lollipop", gift: "Gift", book: "Book", dice: "Dice", flame: "Campfire flame", heart: "Heart", sun: "Sun" };
+const ITEM_PAL = { plant: "peach", lamp: "lemon", shelf: "peach", beanbag: "lilac", teddy: "peach", painting: "peach", music: "lilac", clock: "peach", trophy: "lemon", planet: "lilac", bench: "peach", bottle: "aqua",
+  flag: "rose", medal: "lemon", shoe: "mint", skateboard: "lilac", target: "sky", bell: "lemon", star: "lemon", flower: "rose", kite: "sky", butterfly: "lilac", slide: "lemon", swing: "peach", sprout: "mint",
+  robot: "sky", ufo: "mint", telescope: "indigo", crystal: "aqua", alienplant: "lilac", rocket: "lemon", moon: "indigo", shell: "rose", umbrella: "rose", fish: "peach", coral: "rose", castle: "rose", snowman: "rose",
+  candy: "rose", gift: "rose", book: "sky", dice: "lilac", flame: "peach", heart: "rose", sun: "lemon" };
+const AIR_ITEMS = new Set(["painting", "clock", "lantern", "planet", "kite", "rainbow", "satellite", "ufo", "moon", "star", "sun", "balloon", "butterfly", "music", "flag"]);
+const THEME_KEYS = ["room", "court", "playground", "space", "custom"];
+const THEMES = {
+  room: { name: "Cozy room", base: 0, wall: 6, floor: 23, pal: "lilac", pool: ["plant", "lamp", "shelf", "beanbag", "teddy", "fishbowl", "painting", "music", "clock", "trophy", "lantern", "planet"] },
+  court: { name: "Ball court", base: 4, wall: 10, floor: 1, pal: "peach", pool: ["ball", "soccer", "cone", "bench", "bottle", "flag", "trophy", "medal", "shoe", "skateboard", "target", "bell"] },
+  playground: { name: "Playground", base: 1, wall: 10, floor: 13, pal: "mint", pool: ["tree", "flower", "kite", "balloon", "butterfly", "rainbow", "slide", "swing", "mushroom", "sprout", "bench", "ball"] },
+  space: { name: "Spaceship", base: 3, wall: 31, floor: 18, pal: "indigo", pool: ["planet", "robot", "satellite", "ufo", "telescope", "crystal", "alienplant", "rocket", "rock", "star", "lamp", "moon"] },
+  custom: { name: "Custom", pal: "rose" },
+};
+const GENERIC_ITEMS = ["star", "gift", "trophy", "plant", "lamp", "heart", "balloon", "medal", "book", "flower", "music", "dice"];
+// words in a custom prompt -> scene type, colours and items
+const PLACE_WORDS = [
+  [/beach|ocean|sea|island|surf/, { base: 1, wall: 10, floor: 25, props: ["palm", "shell", "umbrella", "fish"] }],
+  [/underwater|aquarium|reef|mermaid|submarine/, { base: 2, wall: 9, floor: 25, props: ["fish", "coral", "shell", "crystal"] }],
+  [/castle|kingdom|princess|prince|knight|royal|palace/, { base: 0, wall: 19, floor: 18, props: ["castle", "flag", "trophy", "lantern"] }],
+  [/forest|jungle|wood|camp|tree/, { base: 1, wall: 13, floor: 14, props: ["tree", "mushroom", "butterfly", "flame"] }],
+  [/snow|winter|ice|arctic|frozen|christmas/, { base: 1, wall: 20, floor: 21, props: ["snowman", "tree", "crystal", "gift"] }],
+  [/candy|sweet|dessert|cake|chocolate/, { base: 1, wall: 5, floor: 4, props: ["candy", "balloon", "rainbow", "gift"] }],
+  [/volcano|lava|dragon|fire/, { base: 1, wall: 30, floor: 17, props: ["crystal", "rock", "flame", "castle"] }],
+  [/music|concert|band|stage|dj/, { base: 0, wall: 7, floor: 17, props: ["music", "lantern", "star", "lamp"] }],
+  [/garden|farm|flower|park/, { base: 1, wall: 10, floor: 13, props: ["flower", "tree", "sprout", "butterfly"] }],
+  [/art|studio|paint|draw/, { base: 0, wall: 25, floor: 23, props: ["painting", "lamp", "plant", "star"] }],
+  [/library|book|reading|study/, { base: 0, wall: 25, floor: 22, props: ["shelf", "book", "lamp", "plant"] }],
+  [/game|gaming|arcade|esport|roblox|minecraft/, { base: 0, wall: 31, floor: 17, props: ["dice", "phone", "star", "trophy"] }],
+  [/sport|stadium|soccer|basketball|gym|field/, { base: 4, wall: 10, floor: 1, props: ["ball", "soccer", "trophy", "flag"] }],
+  [/space|galaxy|moon|rocket|planet|star|alien|mars/, { base: 3, wall: 31, floor: 18, props: ["planet", "rocket", "ufo", "crystal"] }],
+  [/sky|cloud|heaven|fly/, { base: 1, wall: 10, floor: 20, props: ["rainbow", "kite", "balloon", "sun"] }],
+];
+function colorWordsIn(text) { const out = []; let t = " " + text.toLowerCase() + " "; for (const [w, i] of COLOR_WORDS) { const re = new RegExp(`\\b${w}\\b`, "g"); let mm; while ((mm = re.exec(t))) { out.push({ i, at: mm.index, w }); t = t.slice(0, mm.index) + " ".repeat(w.length) + t.slice(mm.index + w.length); } } return out.sort((a, b) => a.at - b.at); }
+function designCustomTheme(text) {
+  const t = text.toLowerCase(); let res = { base: 0, wall: 25, floor: 23, props: [] };
+  for (const [re, v] of PLACE_WORDS) if (re.test(t)) { res = { ...v, props: [...v.props] }; break; }
+  const extra = PLACE_WORDS.filter(([re]) => re.test(t)).slice(1).flatMap(([, v]) => v.props);
+  res.props = [...new Set([...res.props, ...extra])].filter(p => ITEM_KEYS.includes(p)).slice(0, 4);
+  const cols = colorWordsIn(t); if (cols[0]) res.wall = cols[0].i; if (cols[1]) res.floor = cols[1].i;
+  while (res.props.length < 4) res.props.push(GENERIC_ITEMS[res.props.length]);
+  return res;
+}
+const themeOf = h => h.theme === "custom" && h.custom ? { name: "Custom", ...h.custom, pool: [...new Set([...h.custom.props, ...GENERIC_ITEMS])].slice(0, 12) } : THEMES[h.theme] || THEMES.room;
+function seededPerm(arr, seed) { const a = arr.slice(); let s = seed || 1; for (let i = a.length - 1; i > 0; i--) { s = (s * 1103515245 + 12345) & 0x7fffffff; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const doneDays = m => Object.values(m.log).filter(e => e.done).length;
+const rewardsEarned = m => earned(m).length + Math.floor(doneDays(m) / 5);
+const pendingRewards = m => Math.max(0, rewardsEarned(m) - (m.home?.opened || 0));
+const itemsOf = (home) => seededPerm(themeOf(home).pool, home.seed).slice(0, Math.min(home.opened || 0, 12));
+
+/* ---------- the home space scene ---------- */
+const AIR_SLOTS = [[62, 92, 44], [298, 88, 44], [112, 54, 34], [250, 54, 34], [22, 124, 30], [338, 128, 30]];
+const FLOOR_SLOTS = [[46, 218, 62], [314, 218, 62], [104, 206, 44], [256, 206, 44], [18, 196, 38], [342, 198, 38], [146, 230, 34], [214, 230, 34]];
+function sceneSVG(home, buddy, opts = {}) {
+  const th = themeOf(home), id = "s" + (++_gid), base = th.base ?? 0;
+  const wall = BCOL[th.wall ?? 6], floor = BCOL[th.floor ?? 23];
+  let bg = "";
+  if (base === 0) bg = `<defs><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lighten(wall, .55)}"/><stop offset="1" stop-color="${lighten(wall, .25)}"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#${id}w)"/><rect x="146" y="20" width="68" height="62" rx="8" fill="#BFE0FF" stroke="#fff" stroke-width="5"/><path d="M180 20v62M146 51h68" stroke="#fff" stroke-width="4"/><circle cx="198" cy="36" r="7" fill="#FFF1B8"/>
+    <rect y="170" width="360" height="70" fill="${floor}"/><rect y="166" width="360" height="6" fill="${darken(wall, .15)}" opacity=".5"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${i * 64} 172V240" stroke="${darken(floor, .12)}" stroke-width="1.5"/>`).join("")}<ellipse cx="180" cy="224" rx="96" ry="14" fill="${lighten(wall, .2)}" opacity=".8"/>`;
+  if (base === 1) bg = `<defs><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lighten(wall, .2)}"/><stop offset="1" stop-color="${lighten(wall, .75)}"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#${id}w)"/><circle cx="180" cy="46" r="20" fill="#FFE27A"/><circle cx="180" cy="46" r="30" fill="#FFE27A" opacity=".3"/><ellipse cx="70" cy="40" rx="30" ry="9" fill="#fff" opacity=".85"/><ellipse cx="292" cy="56" rx="26" ry="8" fill="#fff" opacity=".8"/>
+    <path d="M0 180Q90 150 180 172Q270 150 360 178V240H0Z" fill="${darken(floor, .08)}"/><path d="M0 194Q120 172 240 190Q300 182 360 192V240H0Z" fill="${floor}"/><ellipse cx="180" cy="226" rx="90" ry="12" fill="${lighten(floor, .3)}" opacity=".7"/>`;
+  if (base === 2) bg = `<defs><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lighten(wall, .3)}"/><stop offset="1" stop-color="${darken(wall, .25)}"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#${id}w)"/>${[60, 150, 250].map(x => `<path d="M${x} 0L${x + 30} 0L${x - 10} 180L${x - 30} 180Z" fill="#fff" opacity=".08"/>`).join("")}${[[40, 150, 5], [52, 128, 3], [320, 110, 4], [310, 90, 2.5], [200, 30, 3]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/>`).join("")}
+    <path d="M0 196Q90 180 180 192Q270 180 360 196V240H0Z" fill="${floor}"/>`;
+  if (base === 3) bg = `<rect width="360" height="240" fill="${darken(wall, .2)}"/><rect x="120" y="14" width="120" height="76" rx="22" fill="#0B0F2A" stroke="#555E6E" stroke-width="5"/>${[[134, 30], [160, 70], [200, 26], [224, 64], [186, 50], [146, 54]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join("")}<circle cx="214" cy="40" r="10" fill="#FF9EC2"/><ellipse cx="214" cy="40" rx="17" ry="4" fill="none" stroke="#FFD84D" stroke-width="1.5"/>
+    <path d="M0 120H360" stroke="${lighten(wall, .2)}" stroke-width="1" opacity=".5"/><rect y="176" width="360" height="64" fill="${floor}"/><path d="M0 176H360" stroke="#5EC8F2" stroke-width="2" opacity=".8"/>${[30, 330].map(x => `<rect x="${x - 18}" y="150" width="36" height="26" rx="5" fill="#555E6E"/><circle cx="${x - 8}" cy="160" r="3" fill="#33B36B" class="blink"/><circle cx="${x + 6}" cy="160" r="3" fill="#F0473C"/>`).join("")}`;
+  if (base === 4) bg = `<rect width="360" height="240" fill="${lighten(wall, .55)}"/><rect y="96" width="360" height="78" fill="${lighten(wall, .25)}"/>${[0, 1, 2].map(i => `<rect y="${104 + i * 22}" width="360" height="12" fill="${lighten(wall, .05)}" opacity=".5"/>`).join("")}
+    <rect x="150" y="20" width="60" height="40" rx="4" fill="#fff" stroke="#9AA3B5" stroke-width="3"/><rect x="168" y="36" width="24" height="16" fill="none" stroke="#F27A4E" stroke-width="2.5"/><ellipse cx="180" cy="66" rx="14" ry="3" fill="none" stroke="#F27A4E" stroke-width="3"/><path d="M168 66l4 16M192 66l-4 16M176 67l1 16M184 67l-1 16" stroke="#fff" stroke-width="1.2"/>
+    <rect y="174" width="360" height="66" fill="${floor}"/><path d="M0 200H360M180 174V240" stroke="#fff" stroke-width="2.5" opacity=".8"/><ellipse cx="180" cy="212" rx="40" ry="10" fill="none" stroke="#fff" stroke-width="2.5" opacity=".8"/>`;
+  const items = opts.items || [];
+  let air = 0, fl = 0, it = "";
+  for (const key of items) {
+    const isAir = AIR_ITEMS.has(key); const slot = isAir ? AIR_SLOTS[air++] : FLOOR_SLOTS[fl++];
+    if (!slot) continue;
+    const [x, y, s] = slot, a = art(key, ITEM_PAL[key] || th.pal || "sky");
+    it += a.replace("<svg ", `<svg x="${x - s / 2}" y="${isAir ? y - s / 2 : y - s}" width="${s}" height="${s}" class="item ${opts.newItem === key ? "pop" : ""}" `);
+  }
+  const bud = buddy ? buddySVG(buddy, `x="122" y="96" width="116" height="135"`) : "";
+  return `<svg class="scene" viewBox="0 0 360 240" role="img" aria-label="${esc(opts.label || "Home space")}">${bg}${it}${bud}</svg>`;
+}
+
+/* ---------- the AI avatar maker ---------- */
+const BLOCKED = /\b(kill|killing|murder|blood|bloody|gore|gun|guns|knife|bomb|sex|sexy|naked|nude|drug|drugs|beer|vape|weed|hate|stupid|idiot|dumb|damn|hell|shit|fuck|bitch|ass|crap)\b/i;
+const PERSONAL = /(@|\b\d{7,}\b|\bmy (real )?name is\b|\baddress\b|\bstreet\b|\bschool is\b|\bphone\b)/i;
+const WEAPONS = /\b(sword|swords|shank|venomshank|blade|axe|gun|knife|dagger|weapon|weapons|scythe|spear|bow and arrow)\b/i;
+const FEATURES = [
+  ["s", 3, /\b(robot|android|bot|cyborg|mech|machine)\b/], ["s", 4, /\b(cat|kitten|kitty|feline)\b/], ["s", 6, /\b(bunny|rabbit)\b/], ["s", 5, /\b(ghost|spirit|phantom|spooky)\b/],
+  ["s", 1, /\b(slime|blob|jelly|squishy)\b/], ["s", 2, /\b(block|blocky|roblox|minecraft|cube|noob|lego|pixel)\b/], ["s", 7, /\b(dragon|dino|dinosaur|monster|spikes?|spiky)\b/],
+  ["e", 3, /\b(glow|glowing|laser|glaring|red eye|evil eye)\b/], ["e", 4, /\b(visor)\b/], ["e", 2, /\b(sleepy|tired|lazy)\b/], ["e", 1, /\b(happy|cheerful|smiling|kind)\b/],
+  ["e", 5, /\b(star eyes|starry)\b/], ["e", 6, /\b(cool|serious|angry|evil|villain|tough|brave)\b/], ["e", 7, /\b(cyclops|one eye|one-eyed)\b/],
+  ["m", 2, /\b(grin|grinning|laugh|laughing|silly)\b/], ["m", 1, /\b(shout|shouting|roar|surprised)\b/],
+  ["h", 1, /\b(crown|king|queen|royal|prince|princess)\b/], ["h", 2, /\b(cap|baseball)\b/], ["h", 3, /\b(beanie|toque|winter hat)\b/], ["h", 4, /\b(headphones?|headset|dj)\b/],
+  ["h", 5, /\b(horns?|devil|demon)\b/], ["h", 6, /\b(bow|ribbon)\b/], ["h", 7, /\b(antenna|antennae|alien)\b/], ["h", 8, /\b(halo|angel)\b/], ["h", 9, /\b(wizard|witch|mage|magic hat)\b/],
+  ["h", 10, /\b(helmet|astronaut|knight|armor|armour)\b/], ["h", 11, /\b(flower)\b/], ["h", 12, /\b(leaf|leaves|sprout|nature)\b/], ["h", 13, /\b(ears|fox|wolf|bear)\b/],
+  ["h", 14, /\b(top hat|tophat|gentleman|magician)\b/], ["h", 15, /\b(hood|hoodie|cloak|ninja)\b/],
+  ["f", 1, /\b(glasses|nerd|spectacles|smart)\b/], ["f", 2, /\b(mask|masked|bandana)\b/], ["f", 3, /\b(goggles|pilot|scientist|inventor)\b/],
+  ["b", 1, /\b(cape|superhero|hero)\b/], ["b", 2, /\b(wings?|fairy|bird|winged)\b/], ["b", 3, /\b(scarf)\b/], ["b", 4, /\b(tail|tails)\b/], ["b", 5, /\b(backpack|explorer|adventurer)\b/],
+  ["b", 6, /\b(jetpack|jet pack)\b/], ["b", 7, /\b(fins?|fish|shark)\b/],
+  ["p", 1, /\b(belly|tummy)\b/], ["p", 2, /\b(spots?|spotted|dots?|cheetah|leopard|dalmatian)\b/], ["p", 3, /\b(stripes?|striped|tiger|zebra)\b/], ["p", 4, /\b(glitch|glitchy|hacker|hacked|corrupt|corrupted|virus|code)\b/],
+  ["p", 5, /\b(skeleton|ribs?|ribcage|bones?|skull)\b/], ["p", 6, /\b(stars|galaxy|cosmic)\b/], ["p", 7, /\b(freckles?)\b/],
+  ["a", 1, /\b(flames?|fire|burning|blaze)\b/], ["a", 2, /\b(sparkles?|sparkly|shiny|magic)\b/], ["a", 3, /\b(glitch|glitching|static|error)\b/],
+];
+const SLOT_COLOR = { h: "hc", f: "hc", b: "bc", e: "ec", p: "c2", a: "ac" };
+const BODY_WORDS = /\b(body|torso|skin|fur|color|colour|colored|coloured|all)\b/;
+function readFeatures(text) {
+  // returns {parts:{key:{v,count,first}}, colors:{slot:idx}, palette:[idx...]}
+  const t = " " + text.toLowerCase().replace(/[^a-z0-9\s'-]/g, " ").replace(/\s+/g, " ") + " ";
+  const parts = {}, colors = {}, cw = colorWordsIn(t);
+  for (const [k, v, re] of FEATURES) {
+    const g = new RegExp(re.source, "g"); let mm, n = 0, first = -1, at = [];
+    while ((mm = g.exec(t))) { n++; if (first < 0) first = mm.index; at.push(mm.index); }
+    if (!n) continue;
+    if (!parts[k] || n > parts[k].count) parts[k] = { v, count: n, first, at };
+  }
+  // colour next to a feature word ("red cape", "cape is red")
+  for (const [k, p] of Object.entries(parts)) {
+    const slot = SLOT_COLOR[k]; if (!slot) continue;
+    for (const pos of p.at) {
+      const near = cw.filter(c => (c.at < pos && pos - c.at < 28) || (c.at > pos && c.at - pos < 22)).sort((a, b) => Math.abs(a.at - pos) - Math.abs(b.at - pos))[0];
+      if (near) { colors[slot] = near.i; break; }
+    }
+  }
+  const bw = new RegExp(BODY_WORDS.source, "g"); let mm;
+  while ((mm = bw.exec(t))) { const near = cw.filter(c => Math.abs(c.at - mm.index) < 26).sort((a, b) => Math.abs(a.at - mm.index) - Math.abs(b.at - mm.index))[0]; if (near) { colors.c1 = near.i; break; } }
+  const counts = {}; cw.forEach(c => counts[c.i] = (counts[c.i] || 0) + 1);
+  const palette = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(x => +x[0]);
+  return { parts, colors, palette };
+}
+// k-means clustering of a picture's pixels (machine learning!) -> its main colours
+async function pictureColors(url) {
+  const img = new Image(); img.crossOrigin = "anonymous";
+  await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; setTimeout(no, 8000); });
+  const cv = document.createElement("canvas"); cv.width = cv.height = 48; const cx = cv.getContext("2d"); cx.drawImage(img, 0, 0, 48, 48);
+  const d = cx.getImageData(0, 0, 48, 48).data, px = [];
+  for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) px.push([d[i], d[i + 1], d[i + 2]]);
+  const K = 5; let cen = Array.from({ length: K }, (_, k) => px[Math.floor((k + .5) * px.length / K)] || [128, 128, 128]);
+  let lab = [];
+  for (let it = 0; it < 12; it++) {
+    lab = px.map(p => { let b = 0, bd = 1e9; cen.forEach((c, k) => { const dd = (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2 + (p[2] - c[2]) ** 2; if (dd < bd) { bd = dd; b = k; } }); return b; });
+    cen = cen.map((c, k) => { const mem = px.filter((_, i) => lab[i] === k); return mem.length ? [0, 1, 2].map(j => mem.reduce((a, p) => a + p[j], 0) / mem.length) : c; });
+  }
+  const size = cen.map((_, k) => lab.filter(l => l === k).length);
+  return cen.map((c, k) => { const mx = Math.max(...c), mn = Math.min(...c), light = (mx + mn) / 510, sat = mx === mn ? 0 : (mx - mn) / (255 - Math.abs(mx + mn - 255) + 1e-9);
+    return { rgb: c, share: size[k] / px.length, vivid: sat > .3 && light > .15 && light < .9, idx: nearestColor(c) }; }).sort((a, b) => b.share - a.share);
+}
+function nearestColor(rgb) { let b = 0, bd = 1e9; BCOL.forEach((h, i) => { const c = hex2(h), d = (c[0] - rgb[0]) ** 2 * .3 + (c[1] - rgb[1]) ** 2 * .59 + (c[2] - rgb[2]) ** 2 * .11; if (d < bd) { bd = d; b = i; } }); return b; }
+async function jget(url, ms = 7000) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error("bad"); return await r.json(); } finally { clearTimeout(t); }
+}
+const cleanWiki = s => s.replace(/\{\{[^{}|]*\|([^{}|]*)\}\}/g, "$1").replace(/\{\{[^{}|]*\}\}/g, " ").replace(/\{\{[^{}|]*\|/g, " ").replace(/\}\}/g, " ").replace(/\[\[(?:File|Image):[^\]]*\]\]/gi, " ")
+  .replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, "$1").replace(/\[\[([^\]]*)\]\]/g, "$1").replace(/<[^>]+>/g, " ").replace(/'''?|==+/g, " ").replace(/\s+/g, " ");
+function parseRequest(text) {
+  const t = text.trim();
+  let m = t.match(/(?:like|as|of|want|be|is)\s+(.+?)\s+from\s+(?:the\s+)?(?:game\s+|show\s+|comic\s+|movie\s+)?(.+?)[.!?]*$/i) || t.match(/^(.+?)\s+from\s+(?:the\s+)?(.+?)[.!?]*$/i);
+  if (m) return { who: m[1].replace(/^(a|an|the)\s+/i, "").trim(), from: m[2].trim() };
+  m = t.match(/(?:look like|looks like|like|as)\s+(.+?)[.!?]*$/i);
+  if (m && /[A-Z0-9]/.test(m[1])) return { who: m[1].trim(), from: "" };
+  return null;
+}
+async function lookUpCharacter(req, step) {
+  if (req.from) {
+    const s = req.from.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const cands = [s, s + "2024", s + "2025", s + "game", s + "-game", s + "roblox", "roblox-" + s, s + "2023", s + "wiki", s + "-roblox"];
+    step(`Searching for the ${req.from} wiki`);
+    const tries = await Promise.allSettled(cands.map(async (sub, i) => {
+      const d = await jget(`https://${sub}.fandom.com/api.php?action=query&list=search&srsearch=${encodeURIComponent(req.who)}&srlimit=1&titles=${encodeURIComponent(req.who)}&redirects=1&format=json&origin=*`);
+      const exact = Object.values(d?.query?.pages || {}).find(pg => !("missing" in pg) && !("invalid" in pg));
+      const hit = exact || d?.query?.search?.[0]; if (!hit) throw new Error("none"); return { i, sub, title: hit.title };
+    }));
+    const hit = tries.filter(r => r.status === "fulfilled").map(r => r.value).sort((a, b) => a.i - b.i)[0];
+    if (hit) {
+      step(`Found “${hit.title}” on the ${req.from} wiki`);
+      const api = `https://${hit.sub}.fandom.com/api.php`, tt = encodeURIComponent(hit.title);
+      const [info, secs] = await Promise.all([
+        jget(`${api}?action=query&titles=${tt}&prop=pageimages|categories&piprop=thumbnail&pithumbsize=200&cllimit=30&format=json&origin=*`).catch(() => null),
+        jget(`${api}?action=parse&page=${tt}&prop=sections&format=json&origin=*`).catch(() => null)]);
+      const page = info ? Object.values(info.query.pages)[0] : {};
+      const sec = (secs?.parse?.sections || []).find(x => /appearance|design|description|looks?\b|physiology|physical/i.test(x.line));
+      step(sec ? "Reading how the character looks" : "Reading about the character");
+      const wt = await jget(`${api}?action=parse&page=${tt}&prop=wikitext&section=${sec ? sec.index : 0}&format=json&origin=*`).catch(() => null);
+      const cats = (page.categories || []).map(c => c.title).join(" ");
+      return { title: hit.title, site: `${req.from} wiki (fandom.com)`, url: `https://${hit.sub}.fandom.com/wiki/${encodeURIComponent(hit.title.replace(/ /g, "_"))}`,
+        text: cleanWiki(wt?.parse?.wikitext?.["*"] || "").slice(0, 4000), extra: /roblox/i.test(cats + " " + req.from) ? "roblox" : "", image: page.thumbnail?.source || "" };
+    }
+  }
+  step(`Searching Wikipedia for “${req.who}”`);
+  const q = encodeURIComponent((req.who + " " + (req.from || "")).trim());
+  const d = await jget(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${q}&gsrlimit=1&prop=pageimages|extracts&exsentences=14&explaintext=1&pithumbsize=200&format=json&origin=*`).catch(() => null);
+  const p = d?.query ? Object.values(d.query.pages)[0] : null;
+  if (!p) return null;
+  step(`Found “${p.title}” on Wikipedia`);
+  return { title: p.title, site: "Wikipedia", url: `https://en.wikipedia.org/wiki/${encodeURIComponent(p.title.replace(/ /g, "_"))}`, text: (p.extract || "").slice(0, 4000), extra: "", image: p.thumbnail?.source || "" };
+}
+async function designBuddy(text, step, variant = 0) {
+  const notes = [], used = [];
+  const req = parseRequest(text);
+  let found = null, pic = null;
+  if (req) { try { found = await lookUpCharacter(req, step); } catch (e) { found = null; } if (!found) notes.push("I couldn't find that character online, so I designed it from your words."); }
+  if (found?.image) { step("Studying the picture's colors (k-means clustering)"); try { pic = await pictureColors(found.image); } catch (e) { pic = null; } }
+  step("Designing your buddy");
+  const mine = readFeatures(text), wiki = found ? readFeatures(found.text + " " + found.extra) : { parts: {}, colors: {}, palette: [] };
+  if (WEAPONS.test(text) || (found && WEAPONS.test(found.text))) notes.push("Weapons are left out. Buddies are friendly!");
+  const B = defaultBuddy(Math.floor(Math.random() * 8) + variant);
+  B.m = 0; B.p = 1; B.h = 0; B.a = 0; B.b = 0; B.f = 0; B.e = 0;
+  for (const k of Object.keys(PART_LIST)) { const p = mine.parts[k] || wiki.parts[k]; if (p) B[k] = p.v; }
+  if (found?.extra === "roblox" && !mine.parts.s) B.s = 2;
+  if (B.p === 1 && !(mine.parts.p || wiki.parts.p) && B.s === 3) B.p = 0;
+  // colours: your words first, then the wiki words, then the picture
+  const vivid = (pic || []).filter(c => c.vivid).map(c => c.idx), darkC = (pic || []).filter(c => !c.vivid && c.share > .25).map(c => c.idx);
+  const pal = [...new Set([...(mine.colors.c1 != null ? [mine.colors.c1] : []), ...mine.palette, ...(wiki.colors.c1 != null ? [wiki.colors.c1] : []), ...vivid, ...wiki.palette, ...darkC])];
+  if (pal.length) B.c1 = pal[0];
+  const rest = pal.filter(i => i !== B.c1);
+  for (const slot of ["c2", "hc", "bc", "ec", "ac"]) { const c = mine.colors[slot] ?? wiki.colors[slot]; if (c != null) B[slot] = c; }
+  if (mine.colors.c2 == null && wiki.colors.c2 == null) B.c2 = B.p === 1 ? 21 : (rest[0] ?? 21);
+  if (mine.colors.hc == null && wiki.colors.hc == null) B.hc = B.h === 1 ? (rest.find(i => i === 0 || i === 1) ?? 1) : (rest[0] ?? 1);
+  if (mine.colors.bc == null && wiki.colors.bc == null) B.bc = rest[1] ?? rest[0] ?? 3;
+  if (mine.colors.ec == null && wiki.colors.ec == null) B.ec = rest.find(i => [3, 26, 27, 28, 0].includes(i)) ?? 27;
+  if (mine.colors.ac == null && wiki.colors.ac == null) B.ac = rest[0] ?? B.c1;
+  if (variant) { // "try again": shuffle the parts you didn't ask for
+    for (const k of ["e", "m", "p"]) if (!mine.parts[k] && !wiki.parts[k]) B[k] = Math.floor(Math.random() * (k === "m" ? 3 : k === "e" ? 3 : 3));
+  }
+  for (const k of Object.keys(PART_LIST)) if (B[k] && (mine.parts[k] || wiki.parts[k]) && !(k === "s" && found?.extra === "roblox" && !mine.parts.s)) used.push(`${PART_LABEL[k]}: ${PART_LIST[k][B[k]]}`);
+  if (found?.extra === "roblox" && !mine.parts.s) used.unshift("Body: block (Roblox style)");
+  return { buddy: B, notes, used, source: found ? { title: found.title, site: found.site, url: found.url, pic: !!pic } : null };
+}
+
+/* ---------- profile codes (friends without a server) ---------- */
+const B32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ", NAMECH = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz -";
+const BUDDY_BITS = [["s", 3], ["c1", 5], ["c2", 5], ["hc", 5], ["bc", 5], ["ec", 5], ["ac", 5], ["e", 3], ["m", 2], ["h", 4], ["f", 2], ["b", 3], ["p", 3], ["a", 2]];
+function encodeProfile(m) {
+  const bits = [], put = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
+  put(1, 3);
+  const nm = [...(m.name || "")].map(c => NAMECH.indexOf(c)).filter(i => i >= 0).slice(0, 10);
+  put(nm.length, 4); nm.forEach(i => put(i, 6));
+  const b = Object.assign(defaultBuddy(), m.buddy); BUDDY_BITS.forEach(([k, n]) => put(b[k] | 0, n));
+  const h = m.home; put(Math.max(0, THEME_KEYS.indexOf(h.theme)), 3); put(h.seed & 4095, 12); put(Math.min(31, h.opened | 0), 5);
+  if (h.theme === "custom") { const c = h.custom; put(c.base, 3); put(c.wall, 5); put(c.floor, 5); for (let i = 0; i < 4; i++) put(Math.max(0, ITEM_KEYS.indexOf(c.props[i])), 6); }
+  let sum = 0; for (let i = 0; i < bits.length; i += 8) { let v = 0; for (let j = 0; j < 8; j++) v = v * 2 + (bits[i + j] || 0); sum = (sum + v) & 255; } put(sum, 8);
+  while (bits.length % 5) bits.push(0);
+  let s = ""; for (let i = 0; i < bits.length; i += 5) { let v = 0; for (let j = 0; j < 5; j++) v = v * 2 + bits[i + j]; s += B32[v]; }
+  return "HC-" + s.match(/.{1,4}/g).join("-");
+}
+function decodeProfile(code) {
+  let s = String(code).toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/^HC/, "").replace(/O/g, "0").replace(/[IL]/g, "1").replace(/U/g, "V");
+  const bits = []; for (const ch of s) { const v = B32.indexOf(ch); if (v < 0) return null; for (let i = 4; i >= 0; i--) bits.push((v >> i) & 1); }
+  let pos = 0; const get = n => { if (pos + n > bits.length) throw new Error("short"); let v = 0; for (let i = 0; i < n; i++) v = v * 2 + bits[pos++]; return v; };
+  try {
+    if (get(3) !== 1) return null;
+    const n = get(4); let name = ""; for (let i = 0; i < n; i++) name += NAMECH[get(6)];
+    const buddy = {}; BUDDY_BITS.forEach(([k, nb]) => buddy[k] = get(nb));
+    const theme = THEME_KEYS[get(3)] || "room", seed = get(12), opened = get(5);
+    let custom = null; if (theme === "custom") { custom = { base: get(3), wall: get(5), floor: get(5), props: [] }; for (let i = 0; i < 4; i++) custom.props.push(ITEM_KEYS[get(6)] || "star"); }
+    const end = pos; let sum = 0; for (let i = 0; i < end; i += 8) { let v = 0; for (let j = 0; j < 8; j++) v = v * 2 + (i + j < end ? bits[i + j] : 0); sum = (sum + v) & 255; }
+    if (get(8) !== sum) return null;
+    return { name, buddy, home: { theme, seed, opened, custom } };
+  } catch (e) { return null; }
+}
+
 /* ---------- storage ---------- */
 function fresh() { return { v: 1, teamName: "Our Team", members: [], dayOffset: 0 }; }
 function load() { try { const j = localStorage.getItem(KEY); if (j) return JSON.parse(j); } catch (e) {} return fresh(); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 let S = load();
 // upgrade data saved by older versions (emoji avatars/icons -> colours/illustrations)
-S.members.forEach((m, i) => { if (!PAL[m.avatar]) m.avatar = AVATARS[i % AVATARS.length]; if (!ARTS[m.habitIcon]) m.habitIcon = (HABITS.find(h => h[1] === m.habit) || [])[0] || "star"; });
+S.members.forEach((m, i) => { if (!PAL[m.avatar]) m.avatar = AVATARS[i % AVATARS.length]; if (!ARTS[m.habitIcon]) m.habitIcon = (HABITS.find(h => h[1] === m.habit) || [])[0] || "star"; addHome(m, i); });
+function addHome(m, i = 0) { if (!m.buddy) m.buddy = defaultBuddy(i); if (!m.home) m.home = { theme: ["room", "court", "playground", "space"][i % 4], seed: 1 + Math.floor(Math.random() * 4094), opened: 0, custom: null }; if (!m.friends) m.friends = []; return m; }
 let undoSnap = null;
-const ui = { tab: "today", who: S.members[0]?.id || null, flow: null, sheet: null, editId: null };
+const ui = { tab: "today", who: S.members[0]?.id || null, flow: null, sheet: null, editId: null, mk: null, visit: null, newItem: null, gift: null, themeDraft: null, slot: "c1" };
 
 const uid = () => Math.random().toString(36).slice(2, 9);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -439,7 +940,7 @@ const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
 
 function newMember(o) {
   return Object.assign({ id: uid(), name: "", avatar: "peach", habit: "Read", habitIcon: "book", unit: "min",
-    goal: 20, startGoal: 20, time: "afterschool", anchor: "", log: {}, coach: {}, pending: null, inbox: [], levelOfferDay: null }, o);
+    goal: 20, startGoal: 20, time: "afterschool", anchor: "", log: {}, coach: {}, pending: null, inbox: [], levelOfferDay: null, friends: [] }, o, { buddy: o?.buddy || defaultBuddy(S.members.length), home: o?.home || { theme: "room", seed: 1 + Math.floor(Math.random() * 4094), opened: 0, custom: null } });
 }
 
 /* ===========================================================
@@ -697,6 +1198,21 @@ function howSteps() {
   return `<div class="steps">${s.map(([p, t], i) => `<div class="step" style="${palVars(p)}"><div class="n">${i + 1}</div><div>${t}</div></div>`).join("")}</div>`;
 }
 
+
+function homeCard(m) {
+  const n = pendingRewards(m), th = themeOf(m.home), items = itemsOf(m.home);
+  return `<section class="card homecard" aria-label="${esc(m.name)}'s home space">
+    <div class="row"><div><p class="label" style="margin:0">Home space</p><h3>${esc(m.buddy.name || m.name + "'s buddy")}</h3></div><span class="spacer"></span>
+      <span class="pill">${esc(th.name)} · ${items.length}/12 items</span></div>
+    <div class="scenebox">${sceneSVG(m.home, m.buddy, { items, newItem: ui.newItem, label: `${m.name}'s ${th.name} with ${items.length} items` })}</div>
+    <div class="homebtns">
+      <button class="opt" data-act="open" data-v="maker">${ic("sparkles", "sm")} Buddy</button>
+      <button class="opt" data-act="open" data-v="theme">${ic("home", "sm")} Theme</button>
+      <button class="opt ${n ? "amber" : ""}" data-act="open" data-v="gift">${ic("heart", "sm")} Rewards${n ? `<span class="dotn">${n}</span>` : ""}</button>
+    </div>
+    ${items.length >= 12 ? "" : `<p class="small muted" style="margin:10px 2px 0">Earn a surprise item for every badge and every 5 done days.</p>`}
+  </section>`;
+}
 function viewToday() {
   if (!S.members.length) return viewWelcome();
   const m = byId(ui.who), day = keyFor(0), e = m.log[day], hp = habitPal(m);
@@ -707,6 +1223,7 @@ function viewToday() {
     <h3 style="margin:0 0 4px">${unread.length === 1 ? "A cheer" : unread.length + " cheers"} for you!</h3>
     ${unread.map(c => `<p class="small" style="margin:2px 0"><b>${esc(c.from)}:</b> ${esc(c.text)}</p>`).join("")}
     <button class="opt amber" data-act="readCheers" style="margin-top:8px">${ic("heart", "sm")} Thanks!</button></div></section>`;
+  h += homeCard(m);
   // hero habit card
   h += `<section class="img hero" style="${palVars(hp)}" aria-label="${esc(m.name)}'s habit">${pic(m.habitIcon, hp)}
     <div class="tag"><span class="pill">${ic("target")} ${m.goal} ${unitShort(m)}</span><span class="pill">${ic("clock")} ${TIMES[m.time].label}</span>${m.anchor ? `<span class="pill">${ic("link")} ${esc(m.anchor)}</span>` : ""}</div>
@@ -789,6 +1306,23 @@ function coachCard(m, e) {
   </section>`;
 }
 
+
+function friendsCard(me) {
+  const list = (me.friends || []).map((f, i) => ({ f, i, p: decodeProfile(f.code) })).filter(x => x.p);
+  return `<section class="card"><div class="row" style="align-items:flex-start"><div class="img thumb" style="${palVars("aqua")}">${art("people", "aqua")}</div><div style="flex:1;min-width:0">
+    <h3 style="margin:0 0 2px">${esc(me.name)}'s friends</h3><p class="small muted" style="margin:0">Visit a friend's buddy and home space. Friends can only look, not change anything.</p></div></div>
+    <p class="label" style="margin:14px 0 6px">${esc(me.name)}'s profile code</p>
+    <div class="codebox" id="myCode">${encodeProfile(me)}</div>
+    <div class="row wrap" style="margin-top:8px"><button class="opt" data-act="copyCode">${ic("copy", "sm")} Copy my code</button><span class="small muted">Give it to a friend you know in real life.</span></div>
+    <label class="label" for="friendCode" style="display:block;margin:14px 0 6px">Add a friend by their code</label>
+    <div class="row"><input id="friendCode" class="input" placeholder="HC-..." autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn primary" style="padding:13px 18px" data-act="addFriend">Add</button></div>
+    ${list.length ? list.map(({ f, i, p }) => `<div class="lrow">${avatar({ buddy: p.buddy }, "")}
+      <div class="t"><b>${esc(p.name)}</b><span>${esc(themeOf(p.home).name)} · ${Math.min(12, p.home.opened)} items · added ${esc(f.added)}</span></div>
+      <button class="go" data-act="visit" data-v="f:${i}" aria-label="Visit ${esc(p.name)}'s home space">${ic("home")}</button>
+      <button class="go" data-act="unfriend" data-v="${i}" aria-label="Remove ${esc(p.name)}">${ic("x")}</button></div>`).join("")
+      : `<p class="small muted" style="margin:12px 0 0">No friends added yet.</p>`}
+    <p class="small muted" style="margin:10px 0 0">The code holds only a nickname, a buddy and a home space. It never holds habits, miss reasons or points. To see a friend's new items, ask them for a new code.</p></section>`;
+}
 function viewTeam() {
   if (!S.members.length) return viewWelcome();
   const total = S.members.reduce((a, m) => a + points(m), 0);
@@ -812,13 +1346,15 @@ function viewTeam() {
     const i = improvement(m), hp = habitPal(m);
     return `<div class="lrow"><div class="img thumb" style="${palVars(hp)}">${art(m.habitIcon, hp)}</div>
       <div class="t"><b>${esc(m.name)}</b><span>${esc(m.habit)} · ${streak(m)}-day streak · ${points(m)} pts${i === null ? "" : ` · <span class="${i >= 0 ? "up" : "down"}">${i >= 0 ? "+" : "−"}${Math.abs(i)}%</span>`}</span></div>
+      <button class="go" data-act="visit" data-v="m:${m.id}" aria-label="Visit ${esc(m.name)}'s home space">${ic("home")}</button>
       <button class="go" data-act="who" data-v="${m.id}" aria-label="Open ${esc(m.name)}">${ic("right")}</button></div>`;
   }).join("")}
   <p class="small muted" style="margin:10px 0 0">Points are for showing up, honest check-ins and comebacks, <b>never</b> for doing the most minutes. A 5-minute reader can beat a 60-minute reader.</p></section>
   ${S.members.length > 1 ? `<section class="card"><div class="row" style="align-items:flex-start"><div class="img thumb" style="${palVars("rose")}">${art("envelope", "rose")}</div><div style="flex:1;min-width:0">
     <h3 style="margin:0 0 2px">Send a cheer</h3><p class="small muted" style="margin:0">From <b>${esc(me.name)}</b>. Cheers come from a safe list. There is no open chat.</p></div></div>
     <div class="field" style="margin:12px 0 0"><label for="cheerTo" class="sr">To</label><select id="cheerTo" class="input">${S.members.filter(m => m.id !== me.id).map(m => `<option value="${m.id}">To: ${esc(m.name)}</option>`).join("")}</select></div>
-    <div class="opts">${CHEERS.map((c, i) => `<button class="opt" data-act="cheer" data-v="${i}">${c}</button>`).join("")}</div></section>` : ""}`;
+    <div class="opts">${CHEERS.map((c, i) => `<button class="opt" data-act="cheer" data-v="${i}">${c}</button>`).join("")}</div></section>` : ""}
+  ${friendsCard(me)}`;
 }
 
 function viewBrain() {
@@ -881,7 +1417,82 @@ function resultsText(m) {
 }
 
 /* ---------- sheets ---------- */
+const IDEAS = ["1x1x1 from Forsaken", "Pikachu from Pokemon", "a purple robot with headphones", "a blue cat with a red cape", "a green slime with a crown"];
+function makerSheet(m) {
+  const k = ui.mk || (ui.mk = { prompt: "", steps: [], busy: false, draft: JSON.parse(JSON.stringify(m.buddy)), res: null });
+  const B = k.draft, slots = [["c1", "Body"], ["c2", "Pattern"], ["hc", "Head"], ["bc", "Back"], ["ec", "Eyes"], ["ac", "Aura"]];
+  return `<div class="scrim" data-act="closeScrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mkt">
+    <h2 id="mkt">AI Avatar Maker</h2>
+    <div class="makerbox"><div class="bigbud">${buddySVG(B)}</div><div style="min-width:0">
+      <p class="small" style="margin:0 0 6px">Type what you want your buddy to look like. Name a character and where it's from, and the AI looks up its design online.</p>
+      ${k.res?.source ? `<p class="small" style="margin:0"><b>Inspired by:</b> <a href="${esc(k.res.source.url)}" target="_blank" rel="noopener noreferrer">${esc(k.res.source.title)}</a> (${esc(k.res.source.site)})</p>` : ""}</div></div>
+    <div class="field" style="margin-top:12px"><label for="mkPrompt" class="sr">Describe your buddy</label>
+      <textarea id="mkPrompt" class="input" rows="2" maxlength="120" placeholder="e.g. I want 1x1x1 from Forsaken">${esc(k.prompt)}</textarea>
+      <div class="ideas">${IDEAS.map(t => `<button class="opt" data-act="idea" data-v="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>
+    <div class="note" style="margin:0 0 12px">${ic("shield")}<div><b>This search goes online</b> (Fandom wikis and Wikipedia). Only the words you type are sent. Never type your real name, school or address.</div></div>
+    <div class="grid2"><button class="btn primary" data-act="makeBuddy" ${k.busy ? "disabled" : ""}>${ic("sparkles")} ${k.busy ? "Designing..." : "Design it"}</button>
+      <button class="btn ghost" data-act="makeBuddy" data-v="again" ${k.busy || !k.res ? "disabled" : ""}>${ic("undo")} Try again</button></div>
+    ${k.steps.length ? `<ul class="steps2" aria-live="polite">${k.steps.map((s, i) => `<li class="${k.busy && i === k.steps.length - 1 ? "now" : ""}">${ic(k.busy && i === k.steps.length - 1 ? "dot" : "check", "sm")}${esc(s)}</li>`).join("")}</ul>` : ""}
+    ${k.res ? `<div class="card" style="margin:12px 0 0;padding:12px 14px"><p class="label" style="margin:0 0 4px">What the AI used</p>
+      <p class="small" style="margin:0">${k.res.used.length ? k.res.used.map(esc).join(" · ") : "Mostly colors"}${k.res.source?.pic ? " · colors from the character's picture" : ""}</p>
+      ${k.res.notes.map(n => `<p class="small muted" style="margin:4px 0 0">${esc(n)}</p>`).join("")}</div>` : ""}
+    <hr class="sep"><p class="label">Change it yourself</p>
+    ${Object.keys(PART_LIST).map(p => `<div class="partrow"><span>${PART_LABEL[p]}</span><span class="val">${PART_LIST[p][B[p]]}</span>
+      <button class="opt" data-act="part" data-v="${p}:-1" aria-label="Previous ${PART_LABEL[p]}">${ic("left", "sm")}</button><button class="opt" data-act="part" data-v="${p}:1" aria-label="Next ${PART_LABEL[p]}">${ic("right", "sm")}</button></div>`).join("")}
+    <p class="label" style="margin:12px 0 6px">Colors</p>
+    <div class="slots">${slots.map(([s, l]) => `<button class="opt" data-act="slot" data-v="${s}" aria-pressed="${ui.slot === s}">${l}</button>`).join("")}</div>
+    <div class="cols">${BCOL.map((c, i) => `<button style="background:${c}" data-act="color" data-v="${i}" aria-label="Color ${i + 1}" aria-pressed="${B[ui.slot] === i}"></button>`).join("")}</div>
+    <div class="field" style="margin-top:14px"><label for="bname">Buddy name</label><input id="bname" class="input" maxlength="12" value="${esc(B.name)}" placeholder="e.g. Sparky"></div>
+    <div class="row"><button class="btn primary" data-act="saveBuddy">Save buddy</button><button class="btn ghost" data-act="close">Cancel</button></div>
+  </div></div>`;
+}
+function themeSheet(m) {
+  const d = ui.themeDraft || (ui.themeDraft = { theme: m.home.theme, custom: m.home.custom, text: m.home.customText || "" });
+  const prev = (theme, custom) => sceneSVG({ theme, custom, seed: m.home.seed, opened: 0 }, null, { items: theme === "custom" ? (custom?.props || []) : THEMES[theme].pool.slice(0, 4) });
+  return `<div class="scrim" data-act="closeScrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tht">
+    <h2 id="tht">Pick a home theme</h2>
+    <div class="themes">${["room", "court", "playground", "space"].map(t => `<button data-act="pickTheme" data-v="${t}" aria-pressed="${d.theme === t}">${prev(t)}${THEMES[t].name}</button>`).join("")}</div>
+    <hr class="sep"><p class="label">Or make a custom theme</p>
+    <div class="field"><label for="thPrompt" class="sr">Describe your dream place</label><input id="thPrompt" class="input" maxlength="80" value="${esc(d.text)}" placeholder="e.g. an underwater castle with pink walls"></div>
+    <button class="btn ghost block" data-act="makeTheme">${ic("sparkles")} Make my theme</button>
+    ${d.custom ? `<button class="themes" style="display:block;width:100%;border:0;background:none;padding:0;margin-top:10px" data-act="pickTheme" data-v="custom"><span style="display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:18px;background:rgba(255,255,255,.85);${d.theme === "custom" ? "outline:3px solid var(--ink);" : ""}font-weight:800">${prev("custom", d.custom)}Custom: ${esc(d.text)}</span></button>` : ""}
+    <p class="small muted">Your items change to match the theme you pick. You never lose them.</p>
+    <div class="row"><button class="btn primary" data-act="saveTheme">Save theme</button><button class="btn ghost" data-act="close">Cancel</button></div>
+  </div></div>`;
+}
+function giftSheet(m) {
+  const n = pendingRewards(m), g = ui.gift;
+  let body;
+  if (g) body = `<div class="bigbud" style="width:auto;height:auto;padding:14px">${art(g, ITEM_PAL[g] || "sky", "giftbig")}</div>
+    <h3 style="text-align:center;margin:12px 0 4px">You got: ${esc(ITEM_NAME[g] || g)}!</h3><p class="small muted" style="text-align:center;margin:0">It's in your home space now.</p>
+    ${n ? `<button class="btn amber block" style="margin-top:14px" data-act="openGift">Open the next one (${n} left)</button>` : ""}`;
+  else if (n) body = `<div style="text-align:center">${art("gift", "rose", "giftbig shake")}<h3 style="margin:8px 0 4px">${n} surprise${n === 1 ? "" : "s"} waiting!</h3>
+    <p class="small muted" style="margin:0 0 12px">You earned ${n === 1 ? "it" : "them"} with badges and done days.</p><button class="btn amber block" data-act="openGift">Open it</button></div>`;
+  else body = `<div style="text-align:center">${art("gift", "sky", "giftbig")}<h3 style="margin:8px 0 4px">${itemsOf(m.home).length >= 12 ? "Your home is full. Amazing!" : "No new rewards yet"}</h3>
+    <p class="small muted" style="margin:0">${itemsOf(m.home).length >= 12 ? "You collected every item for this theme. Try a new theme to see them change!" : `Next reward: earn a new badge, or reach ${(Math.floor(doneDays(m) / 5) + 1) * 5} done days (you have ${doneDays(m)}).`}</p></div>`;
+  return `<div class="scrim" data-act="closeScrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gft">
+    <h2 id="gft">Rewards</h2>${body}
+    <button class="btn ${g && !n ? "primary" : "ghost"} block" style="margin-top:14px" data-act="close">${g ? "See my home" : "Close"}</button></div></div>`;
+}
+function visitSheet() {
+  const v = ui.visit; let who;
+  if (v?.startsWith("m:")) { const t = byId(v.slice(2)); if (t) who = { name: t.name, buddy: t.buddy, home: t.home }; }
+  else if (v?.startsWith("f:")) { const f = byId(ui.who).friends[+v.slice(2)]; if (f) who = decodeProfile(f.code); }
+  if (!who) return "";
+  const items = itemsOf(who.home), th = themeOf(who.home);
+  return `<div class="scrim" data-act="closeScrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="vst">
+    <h2 id="vst">Visiting ${esc(who.name)}</h2>
+    <div class="scenebox">${sceneSVG(who.home, who.buddy, { items, label: `${who.name}'s ${th.name}` })}</div>
+    <p style="margin:0 0 4px"><b>${esc(who.buddy.name || who.name + "'s buddy")}</b> lives in a <b>${esc(th.name.toLowerCase())}</b> with ${items.length} item${items.length === 1 ? "" : "s"}.</p>
+    ${items.length ? `<p class="small muted" style="margin:0">${items.map(k => esc(ITEM_NAME[k] || k)).join(", ")}</p>` : ""}
+    <div class="note" style="margin-top:12px">${ic("lock")}<div>You're just looking. Only ${esc(who.name)} can change this home.</div></div>
+    <button class="btn primary block" style="margin-top:14px" data-act="close">Leave</button></div></div>`;
+}
 function sheet() {
+  if (ui.sheet === "maker") return makerSheet(byId(ui.who));
+  if (ui.sheet === "theme") return themeSheet(byId(ui.who));
+  if (ui.sheet === "gift") return giftSheet(byId(ui.who));
+  if (ui.sheet === "visit") return visitSheet();
   if (ui.sheet === "settings") return `<div class="scrim" data-act="closeScrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="st">
     <h2 id="st">Settings</h2>
     <div class="field"><label for="tname">Team name</label><input id="tname" class="input" value="${esc(S.teamName)}" maxlength="30"></div>
@@ -890,7 +1501,7 @@ function sheet() {
     <hr class="sep"><p class="label">Demo tools (for testing & the video)</p>
     <div class="grid2"><button class="btn ghost" data-act="nextDay">${ic("next")} Next day</button><button class="btn ghost" data-act="realDay" ${S.dayOffset ? "" : "disabled"}>${ic("undo")} Back to today</button></div>
     <div class="grid2" style="margin-top:10px"><button class="btn ghost" data-act="sample">${ic("beaker")} Sample family</button><button class="btn ghost" data-act="erase">${ic("trash")} Erase all</button></div>
-    <div class="note" style="margin-top:16px">${ic("shield")}<div><b>Privacy:</b> everything stays on this device. No accounts, no internet uploads, no ads. Use nicknames. Miss reasons are only shown to you and your AI coach's scoreboard.</div></div>
+    <div class="note" style="margin-top:16px">${ic("shield")}<div><b>Privacy:</b> everything stays on this device. No accounts, no ads. Use nicknames. Miss reasons are only shown to you and your AI coach's scoreboard. The only thing that goes online is the words you type in the AI Avatar Maker, and only when you tap Design it. Friend codes are shared by you, by hand.</div></div>
     <button class="btn primary block" style="margin-top:16px" data-act="close">Done</button></div></div>`;
   if (ui.sheet === "member") {
     const m = ui.editId ? byId(ui.editId) : newMember({ avatar: AVATARS[S.members.length % AVATARS.length] });
@@ -921,10 +1532,50 @@ function burst() {
 }
 function snapshot() { undoSnap = JSON.stringify(S); }
 
+
+function keepName() { const el = document.getElementById("bname"); if (el && ui.mk) ui.mk.draft.name = el.value.trim().slice(0, 12); const p = document.getElementById("mkPrompt"); if (p && ui.mk) ui.mk.prompt = p.value; }
+function keepThemeText() { const el = document.getElementById("thPrompt"); if (el && ui.themeDraft) ui.themeDraft.text = el.value; }
+async function runMaker(again) {
+  keepName(); const k = ui.mk, text = k.prompt.trim();
+  if (!text) { toast("Type what your buddy should look like"); return; }
+  if (BLOCKED.test(text)) { toast("Let's keep it kind. Try a different idea!"); return; }
+  if (PERSONAL.test(text)) { toast("Please don't type personal info like names, phone numbers or addresses."); return; }
+  k.busy = true; k.steps = ["Reading your words"]; render();
+  const step = s => { if (ui.mk !== k) return; k.steps.push(s); render(); };
+  try {
+    const res = await designBuddy(text, step, again ? 1 + Math.floor(Math.random() * 7) : 0);
+    if (ui.mk !== k) return;
+    res.buddy.name = k.draft.name; k.draft = res.buddy; k.res = res; k.steps.push("Done! Change anything you like below.");
+  } catch (e) { k.steps.push("Something went wrong. Check the internet and try again."); }
+  k.busy = false; if (ui.mk === k) render();
+}
 const act = {
   tab: v => { ui.tab = v; ui.flow = null; window.scrollTo(0, 0); },
   who: v => { ui.who = v; ui.flow = null; if (ui.tab === "team") ui.tab = "today"; },
-  open: v => { ui.sheet = v; if (v === "member") ui.editId = null; },
+  open: v => { ui.sheet = v; if (v === "member") ui.editId = null; if (v === "maker") ui.mk = null; if (v === "theme") ui.themeDraft = null; if (v === "gift") ui.gift = null; },
+  idea: v => { ui.mk.prompt = v; },
+  makeBuddy: v => { runMaker(v === "again"); },
+  part: v => { const [p, d] = v.split(":"), n = PART_LIST[p].length, B = ui.mk.draft; B[p] = (B[p] + +d + n) % n; keepName(); },
+  slot: v => { ui.slot = v; keepName(); },
+  color: v => { ui.mk.draft[ui.slot] = +v; keepName(); },
+  saveBuddy: () => { keepName(); const m = byId(ui.who); m.buddy = ui.mk.draft; ui.mk = null; ui.sheet = null; save(); toast("Buddy saved!"); },
+  pickTheme: v => { keepThemeText(); ui.themeDraft.theme = v; },
+  makeTheme: () => { keepThemeText(); const t = ui.themeDraft.text.trim(); if (!t) { toast("Type a place first"); return; } if (BLOCKED.test(t) || PERSONAL.test(t)) { toast("Let's pick a different idea"); return; } ui.themeDraft.custom = designCustomTheme(t); ui.themeDraft.theme = "custom"; },
+  saveTheme: () => { keepThemeText(); const m = byId(ui.who), d = ui.themeDraft; m.home.theme = d.theme; if (d.custom) { m.home.custom = d.custom; m.home.customText = d.text; } ui.sheet = null; save(); toast(`Theme: ${themeOf(m.home).name}`); },
+  openGift: () => { const m = byId(ui.who); if (!pendingRewards(m)) return; m.home.opened = (m.home.opened || 0) + 1; const its = itemsOf(m.home); ui.gift = ui.newItem = its[its.length - 1]; save(); burst(); setTimeout(() => { ui.newItem = null; }, 1500); },
+  visit: v => { ui.visit = v; ui.sheet = "visit"; },
+  copyCode: () => { const text = document.getElementById("myCode").textContent; (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast("Code copied!"), () => toast("Press and hold the code to copy it")); return false; },
+  addFriend: () => {
+    const me = byId(ui.who), raw = document.getElementById("friendCode").value, p = decodeProfile(raw);
+    if (!p) { toast("That code doesn't look right. Check it and try again."); return false; }
+    const code = encodeProfile({ name: p.name, buddy: p.buddy, home: p.home });
+    if (code === encodeProfile(me)) { toast("That's your own code!"); return false; }
+    const i = me.friends.findIndex(f => decodeProfile(f.code)?.name === p.name);
+    const entry = { code, added: niceDate(keyFor(0)).split(",").slice(-1)[0].trim() };
+    if (i >= 0) { me.friends[i] = entry; toast(`Updated ${p.name}'s home`); } else { me.friends.push(entry); toast(`${p.name} added as a friend!`); }
+    save();
+  },
+  unfriend: v => { const me = byId(ui.who), p = decodeProfile(me.friends[+v].code); if (confirm(`Remove ${p?.name || "this friend"}?`)) { me.friends.splice(+v, 1); save(); } },
   close: () => { ui.sheet = null; },
   closeScrim: (v, el, ev) => { if (ev.target === el) ui.sheet = null; else return false; },
   edit: v => { ui.sheet = "member"; ui.editId = v; },
@@ -954,11 +1605,12 @@ const act = {
 };
 document.addEventListener("click", ev => {
   const el = ev.target.closest("[data-act]"); if (!el) return;
-  const before = Object.fromEntries(S.members.map(m => [m.id, earned(m)]));
+  const before = Object.fromEntries(S.members.map(m => [m.id, earned(m)])), gifts = Object.fromEntries(S.members.map(m => [m.id, pendingRewards(m)]));
   const r = act[el.dataset.act]?.(el.dataset.v, el, ev);
   if (r !== false) render();
   for (const m of S.members) { if (!before[m.id]) continue; const fresh = earned(m).filter(id => !before[m.id].includes(id));
-    if (fresh.length) { const b = BADGES.find(x => x.id === fresh[0]); setTimeout(() => toast(`New badge for ${m.name}: ${b.name}!`), 400); break; } }
+    if (fresh.length) { const b = BADGES.find(x => x.id === fresh[0]); setTimeout(() => toast(`New badge for ${m.name}: ${b.name}! A reward is waiting in the home space.`), 400); break; } }
+  for (const m of S.members) if (gifts[m.id] !== undefined && pendingRewards(m) > gifts[m.id] && el.dataset.act !== "openGift") { setTimeout(() => toast(`New reward for ${m.name}! Tap Rewards to open it.`), 2700); break; }
 });
 document.addEventListener("submit", ev => {
   if (ev.target.id !== "memberForm") return;
@@ -973,7 +1625,9 @@ document.addEventListener("submit", ev => {
   else { const m = newMember(Object.assign(vals, { goal, startGoal: goal })); S.members.push(m); ui.who = m.id; }
   ui.sheet = null; save(); render();
 });
-document.addEventListener("keydown", ev => { if (ev.key === "Escape" && ui.sheet) { ui.sheet = null; render(); } });
+document.addEventListener("input", ev => { if (ev.target.id === "mkPrompt" && ui.mk) ui.mk.prompt = ev.target.value; if (ev.target.id === "bname" && ui.mk) ui.mk.draft.name = ev.target.value.trim().slice(0, 12); if (ev.target.id === "thPrompt" && ui.themeDraft) ui.themeDraft.text = ev.target.value; });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && ui.sheet) { ui.sheet = null; render(); }
+  if (ev.key === "Enter" && ev.target.id === "friendCode") { act.addFriend(); render(); } });
 
 /* ===========================================================
    SAMPLE FAMILY — 13 days of simulated data for demos.
@@ -1015,6 +1669,13 @@ function loadSample() {
   people[0].m.inbox.push({ from: "Mom", text: CHEERS[0], day: keyFor(-1) });
   people[1].m.inbox.push({ from: "Mia", text: CHEERS[2], day: keyFor(-1) });
   people[0].m.sent = 3; people[2].m.sent = 2;
+  // buddies + home spaces
+  Object.assign(people[0].m, { buddy: { name: "Bunbun", s: 6, c1: 5, c2: 21, hc: 7, bc: 3, ec: 3, ac: 1, e: 0, m: 0, h: 6, f: 0, b: 3, p: 1, a: 0 }, home: { theme: "room", seed: 734, opened: 0, custom: null } });
+  Object.assign(people[1].m, { buddy: { name: "Beep", s: 3, c1: 10, c2: 21, hc: 6, bc: 3, ec: 27, ac: 1, e: 0, m: 0, h: 4, f: 0, b: 6, p: 0, a: 0 }, home: { theme: "space", seed: 2210, opened: 0, custom: null } });
+  Object.assign(people[2].m, { buddy: { name: "Sprout", s: 4, c1: 12, c2: 21, hc: 1, bc: 3, ec: 3, ac: 1, e: 1, m: 2, h: 2, f: 0, b: 0, p: 2, a: 0 }, home: { theme: "playground", seed: 1555, opened: 0, custom: null } });
+  people.forEach((p, i) => { p.m.home.opened = Math.max(0, Math.min(12, rewardsEarned(p.m)) - (i === 0 ? 1 : 0)); });
+  const kai = { name: "Kai", buddy: { name: "Zap", s: 7, c1: 13, c2: 0, hc: 0, bc: 3, ec: 3, ac: 0, e: 6, m: 2, h: 0, f: 3, b: 1, p: 3, a: 2 }, home: { theme: "court", seed: 3101, opened: 7 } };
+  people[0].m.friends = [{ code: encodeProfile(kai), added: "Dec 1" }];
   save();
 }
 
