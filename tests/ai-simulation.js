@@ -19,7 +19,7 @@ const { chromium } = require('playwright');
       let done = 0, total = 0, afterN = 0, afterW = 0; const bestHit = {1:[0,0],2:[0,0],3:[0,0],4:[0,0],5:[0,0],6:[0,0],7:[0,0],8:[0,0]};
       for (let i = 0; i < N; i++) {
         const st = makeStudent(mulberry32(1000 + i)); const rng = mulberry32(5000 + i);
-        const m = newMember({ name: "S" + i }); S = fresh(); S.members = [m];
+        S = fresh(); const M = newMember({ name: "S" + i }); S.members = [M]; const m = M.habits[0];
         let pending = null; // {reason,sid}
         for (let d = 0; d < DAYS; d++) {
           const day = addDays("2026-11-02", d);

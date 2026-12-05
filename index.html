@@ -305,12 +305,55 @@ label.opt:has(input:checked) { background: var(--amber); box-shadow: 0 4px 12px 
 .codebox { font-family: ui-monospace, Menlo, monospace; font-weight: 700; font-size: 14px; word-break: break-all; background: #fff; border-radius: 14px; padding: 10px 12px; box-shadow: inset 0 0 0 1.5px var(--line); }
 .lrow .go + .go { margin-left: -4px; }
 @media (prefers-reduced-motion: reduce) { .buddy .bd, .buddy .eyes, .flick, .blink, .giftbig.shake, .scene .item.pop { animation: none; } }
+
+/* ---------- habit chips ---------- */
+.habitbar { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: none; position: relative; }
+.habitbar::-webkit-scrollbar { display: none; }
+.hchip { flex: none; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 18px; padding: 6px 12px 6px 6px; font-weight: 800; font-size: 14px; background: rgba(255,255,255,.8); box-shadow: inset 0 0 0 1.5px var(--line); position: relative; max-width: 190px; }
+.hchip .hicon { width: 36px; height: 36px; flex: none; border-radius: 12px; background: linear-gradient(150deg, var(--l), var(--m)); display: grid; place-items: center; overflow: hidden; }
+.hchip .hicon svg { width: 34px; height: 34px; }
+.hchip .hn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hchip[aria-pressed="true"] { background: linear-gradient(150deg, var(--l), var(--m)); box-shadow: inset 0 0 0 2.5px var(--ink); }
+.hchip .st { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.hchip .st.ok { background: var(--good); } .hchip .st.no { background: #F2A93B; }
+.hchip.add { padding: 10px 14px; color: var(--ink2); box-shadow: inset 0 0 0 1.5px var(--line); border: 1.5px dashed rgba(20,33,61,.25); background: rgba(255,255,255,.5); }
+.hero .tag button.pill { border: 0; font: inherit; cursor: pointer; }
+/* ---------- splash ---------- */
+#splash { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; text-align: center; background: linear-gradient(180deg, #9FCBF2, #CFE5FA 55%, #EEF5FC); transition: opacity .45s ease, visibility .45s; }
+#splash.out { opacity: 0; visibility: hidden; }
+#splash .logo { width: 170px; height: 170px; animation: hop 1s cubic-bezier(.3,1.5,.5,1) both, bob2 1.6s ease-in-out 1s infinite; }
+#splash h1 { margin: 10px 0 2px; font-size: 34px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); animation: rise .6s .25s ease-out both; }
+#splash h1 span { color: #2A6FC4; }
+#splash p { margin: 0; font-weight: 700; color: var(--ink2); animation: rise .6s .4s ease-out both; }
+#splash .load { width: 120px; height: 6px; border-radius: 9px; background: rgba(255,255,255,.7); margin: 22px auto 0; overflow: hidden; }
+#splash .load i { display: block; height: 100%; width: 100%; border-radius: inherit; background: linear-gradient(90deg, #FFC83D, #FF9E3D); transform-origin: left; animation: fill 1.7s ease-in-out both; }
+@keyframes hop { from { transform: translateY(40px) scale(.6); opacity: 0; } }
+@keyframes bob2 { 50% { transform: translateY(-6px); } }
+@keyframes rise { from { transform: translateY(12px); opacity: 0; } }
+@keyframes fill { from { transform: scaleX(0); } }
+.brandlogo { width: 46px; height: 46px; flex: none; }
+/* ---------- tutorial ---------- */
+#tour { position: fixed; inset: 0; z-index: 40; }
+#tour .hole { position: fixed; border-radius: 22px; box-shadow: 0 0 0 9999px rgba(20,33,61,.62); transition: all .3s ease; pointer-events: none; outline: 3px solid #FFC83D; outline-offset: 2px; }
+#tour .hole.none { width: 0; height: 0; left: 50%; top: 40%; outline: 0; }
+#tour .tip { position: fixed; left: 16px; right: 16px; max-width: 448px; margin: 0 auto; background: #fff; border-radius: 24px; padding: 16px 18px; box-shadow: 0 16px 40px rgba(20,33,61,.3); transition: top .3s ease; }
+#tour .tip h3 { margin: 0 0 4px; font-size: 19px; }
+#tour .tip p { margin: 0 0 12px; font-size: 15px; }
+#tour .tip .logo { width: 86px; height: 86px; display: block; margin: 0 auto 6px; }
+#tour .dots { display: flex; gap: 5px; margin: 0 0 12px; }
+#tour .tbtns { display: flex; gap: 8px; justify-content: flex-end; }
+#tour .dots i { width: 7px; height: 7px; border-radius: 9px; background: rgba(20,33,61,.18); }
+#tour .dots i.on { width: 18px; background: var(--ink); }
+#tour .btn { padding: 11px 18px; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { #splash .logo, #splash h1, #splash p, #splash .load i { animation: none; } #tour .hole, #tour .tip { transition: none; } }
 </style>
 </head>
 <body>
 <div class="app" id="app"></div>
 <nav class="tabs" id="tabs" aria-label="Main"></nav>
 <div id="layer"></div>
+<div id="tourLayer"></div>
+<div id="splash" role="img" aria-label="HabitChamp AI is loading"></div>
 
 <script>
 /* ===========================================================
@@ -390,6 +433,8 @@ const pic = (name, pal, cls = "pic") => `<div class="${cls}">${art(name, pal)}</
 
 /* ---------- line icons (UI controls only) ---------- */
 const ICONS = {
+  download: `<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>`,
+  upload: `<path d="M12 16V5"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/>`,
   home: `<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>`,
   users: `<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3.2-6 6.5-6s6 2 6.5 6"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14c3 0 5 1.8 5.5 5"/>`,
   sparkles: `<path d="M10 3c.7 4.3 2.7 6.3 7 7-4.3.7-6.3 2.7-7 7-.7-4.3-2.7-6.3-7-7 4.3-.7 6.3-2.7 7-7z"/><path d="M18.5 15c.3 2 1 2.7 3 3-2 .3-2.7 1-3 3-.3-2-1-2.7-3-3 2-.3 2.7-1 3-3z"/>`,
@@ -706,7 +751,7 @@ function designCustomTheme(text) {
 }
 const themeOf = h => h.theme === "custom" && h.custom ? { name: "Custom", ...h.custom, pool: [...new Set([...h.custom.props, ...GENERIC_ITEMS])].slice(0, 12) } : THEMES[h.theme] || THEMES.room;
 function seededPerm(arr, seed) { const a = arr.slice(); let s = seed || 1; for (let i = a.length - 1; i > 0; i--) { s = (s * 1103515245 + 12345) & 0x7fffffff; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-const doneDays = m => Object.values(m.log).filter(e => e.done).length;
+const doneDays = m => habitsOf(m).reduce((a, h) => a + Object.values(h.log).filter(e => e.done).length, 0);
 const rewardsEarned = m => earned(m).length + Math.floor(doneDays(m) / 5);
 const pendingRewards = m => Math.max(0, rewardsEarned(m) - (m.home?.opened || 0));
 const itemsOf = (home) => seededPerm(themeOf(home).pool, home.seed).slice(0, Math.min(home.opened || 0, 12));
@@ -929,13 +974,61 @@ function decodeProfile(code) {
   } catch (e) { return null; }
 }
 
+
+/* ---------- habits: each person can have up to 5 ----------
+   A habit object holds its own log and its own AI coach scoreboard.
+   Its prototype is the person, so habit.name / habit.inbox still work. */
+const MAX_HABITS = 5, ALLSTAR = 5; // All-Star bonus: 5 points per habit when you do every habit in one day
+const HABIT_KEYS = ["habit", "habitIcon", "unit", "goal", "startGoal", "time", "anchor", "log", "coach", "pending", "levelOfferDay", "levelAnswered", "leveled"];
+function rid() { return Math.random().toString(36).slice(2, 9); }
+function newHabit(o = {}) {
+  const h = Object.assign({ hid: rid(), habit: "Read", habitIcon: "book", unit: "min", goal: 20, time: "afterschool", anchor: "", log: {}, coach: {}, pending: null, levelOfferDay: null }, o);
+  if (h.startGoal == null) h.startGoal = h.goal;
+  return h;
+}
+function link(m) {
+  if (!Array.isArray(m.habits) || !m.habits.length) { const h = {}; for (const k of HABIT_KEYS) if (Object.prototype.hasOwnProperty.call(m, k)) { h[k] = m[k]; delete m[k]; } m.habits = [newHabit(h)]; }
+  m.habits = m.habits.slice(0, MAX_HABITS);
+  m.hi = Math.max(0, Math.min(m.hi | 0, m.habits.length - 1));
+  if (!m.bonus || typeof m.bonus !== "object") m.bonus = {};
+  m.habits.forEach(h => { if (!h.hid) h.hid = rid(); Object.setPrototypeOf(h, m); });
+  return m;
+}
+const cur = m => m && m.habits[m.hi || 0];
+const habitsOf = m => m.habits || [m];
+const allHabits = () => S.members.flatMap(habitsOf);
+// make data from older versions, or from a backup file, safe to use
+function migrate(i, m) {
+  if (typeof m.name !== "string") m.name = "Champ"; m.name = m.name.slice(0, 16);
+  if (!m.id) m.id = rid();
+  if (!PAL[m.avatar]) m.avatar = AVATARS[i % AVATARS.length];
+  if (!Array.isArray(m.inbox)) m.inbox = []; m.inbox = m.inbox.filter(c => c && typeof c.text === "string");
+  link(m);
+  m.habits.forEach(h => {
+    if (typeof h.habit !== "string") h.habit = "My habit";
+    if (!ARTS[h.habitIcon]) h.habitIcon = (HABITS.find(x => x[1] === h.habit) || [])[0] || "star";
+    if (!UNITS[h.unit]) h.unit = "min"; if (!TIMES[h.time]) h.time = "afterschool";
+    h.goal = Math.max(1, Math.min(300, +h.goal || 10)); h.startGoal = Math.max(1, Math.min(300, +h.startGoal || h.goal));
+    if (typeof h.anchor !== "string") h.anchor = "";
+    if (!h.log || typeof h.log !== "object") h.log = {};
+    for (const [k, e] of Object.entries(h.log)) if (!/^\d{4}-\d\d-\d\d$/.test(k) || !e || (!e.done && (!REASONS[e.reason] || !STRATS[e.sid])) || (e.after && !STRATS[e.after.sid])) delete h.log[k];
+    if (!h.coach || typeof h.coach !== "object") h.coach = {};
+    for (const r of Object.keys(h.coach)) if (!REASONS[r]) delete h.coach[r]; else for (const id of Object.keys(h.coach[r])) if (!STRATS[id]) delete h.coach[r][id];
+    if (h.pending && (!REASONS[h.pending.reason] || !STRATS[h.pending.sid])) h.pending = null;
+  });
+  addHome(m, i);
+  if (!THEME_KEYS.includes(m.home.theme)) m.home.theme = "room";
+  if (m.home.custom) { m.home.custom.props = (m.home.custom.props || []).filter(p => ITEM_KEYS.includes(p)).slice(0, 4); while (m.home.custom.props.length < 4) m.home.custom.props.push("star"); }
+  if (!Array.isArray(m.friends)) m.friends = [];
+  return m;
+}
 /* ---------- storage ---------- */
 function fresh() { return { v: 1, teamName: "Our Team", members: [], dayOffset: 0 }; }
 function load() { try { const j = localStorage.getItem(KEY); if (j) return JSON.parse(j); } catch (e) {} return fresh(); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 let S = load();
 // upgrade data saved by older versions (emoji avatars/icons -> colours/illustrations)
-S.members.forEach((m, i) => { if (!PAL[m.avatar]) m.avatar = AVATARS[i % AVATARS.length]; if (!ARTS[m.habitIcon]) m.habitIcon = (HABITS.find(h => h[1] === m.habit) || [])[0] || "star"; addHome(m, i); });
+S.members.forEach((m, i) => migrate(i, m));
 function addHome(m, i = 0) { if (!m.buddy) m.buddy = defaultBuddy(i); if (!m.home) m.home = { theme: ["room", "court", "playground", "space"][i % 4], seed: 1 + Math.floor(Math.random() * 4094), opened: 0, custom: null }; if (!m.friends) m.friends = []; return m; }
 let undoSnap = null;
 const ui = { tab: "today", who: S.members[0]?.id || null, flow: null, sheet: null, editId: null, mk: null, visit: null, newItem: null, gift: null, themeDraft: null, slot: "c1" };
@@ -945,9 +1038,13 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const byId = id => S.members.find(m => m.id === id);
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
 
-function newMember(o) {
-  return Object.assign({ id: uid(), name: "", avatar: "peach", habit: "Read", habitIcon: "book", unit: "min",
-    goal: 20, startGoal: 20, time: "afterschool", anchor: "", log: {}, coach: {}, pending: null, inbox: [], levelOfferDay: null, friends: [] }, o, { buddy: o?.buddy || defaultBuddy(S.members.length), home: o?.home || { theme: "room", seed: 1 + Math.floor(Math.random() * 4094), opened: 0, custom: null } });
+function newMember(o = {}) {
+  const hab = {}, rest = {};
+  for (const [k, v] of Object.entries(o)) (HABIT_KEYS.includes(k) ? hab : rest)[k] = v;
+  const m = Object.assign({ id: uid(), name: "", avatar: "peach", inbox: [], friends: [], bonus: {}, hi: 0 }, rest,
+    { buddy: o.buddy || defaultBuddy(S.members.length), home: o.home || { theme: "room", seed: 1 + Math.floor(Math.random() * 4094), opened: 0, custom: null } });
+  m.habits = [newHabit(hab)];
+  return link(m);
 }
 
 /* ===========================================================
@@ -962,14 +1059,14 @@ function newMember(o) {
      have their own data.
    =========================================================== */
 function myTally(m, reason, sid) { return (m.coach[reason] || {})[sid] || { tries: 0, wins: 0 }; }
-function teamTally(reason, sid, exceptId) {
+function teamTally(reason, sid, except) { // every OTHER habit: your other habits + your team's habits
   let tries = 0, wins = 0;
-  for (const o of S.members) if (o.id !== exceptId) { const t = myTally(o, reason, sid); tries += t.tries; wins += t.wins; }
+  for (const o of allHabits()) if (o !== except) { const t = myTally(o, reason, sid); tries += t.tries; wins += t.wins; }
   return { tries, wins };
 }
 // success score with "+1/+2" smoothing so an untested idea starts at 50%
 function scoreOf(m, reason, sid) {
-  const own = myTally(m, reason, sid), fam = teamTally(reason, sid, m.id);
+  const own = myTally(m, reason, sid), fam = teamTally(reason, sid, m);
   const tries = own.tries + FAMILY_WEIGHT * fam.tries, wins = own.wins + FAMILY_WEIGHT * fam.wins;
   return { sid, own, fam, score: (wins + 1) / (tries + 2) };
 }
@@ -1034,6 +1131,17 @@ function streak(m) {
   return n;
 }
 const points = m => Object.values(m.log).reduce((a, e) => a + (e.pts || 0), 0);
+const memberPoints = m => habitsOf(m).reduce((a, h) => a + points(h), 0) + Object.values(m.bonus || {}).reduce((a, b) => a + b, 0);
+// one log for a person: a day counts as "done" if they did at least one of their habits
+function dayView(m) {
+  const log = {};
+  for (const h of habitsOf(m)) for (const [k, e] of Object.entries(h.log)) { if (!log[k]) log[k] = { done: false }; if (e.done) log[k].done = true; }
+  return Object.assign(Object.create(m), { log });
+}
+function updateBonus(m, day) { // All-Star: every habit done on the same day (2+ habits)
+  if (m.habits.length >= 2 && m.habits.every(h => h.log[day]?.done)) m.bonus[day] = ALLSTAR * m.habits.length; else delete m.bonus[day];
+  return m.bonus[day] || 0;
+}
 function rate(m, from, to) { // offsets, inclusive (e.g. -6..0)
   let d = 0, n = 0;
   for (let o = from; o <= to; o++) { const e = m.log[keyFor(o)]; if (e) { n++; if (e.done) d++; } }
@@ -1057,7 +1165,7 @@ function weekChallenge(shift = 0) {
   const offs = weekOffsets().map(o => o - 7 * shift);
   const goal = Math.max(1, S.members.length) * WEEK_TARGET;
   let done = 0; const per = {};
-  for (const m of S.members) { per[m.id] = 0; for (const o of offs) if (m.log[keyFor(o)]?.done) { done++; per[m.id]++; } }
+  for (const m of S.members) { const v = dayView(m); per[m.id] = 0; for (const o of offs) if (v.log[keyFor(o)]?.done) { done++; per[m.id]++; } }
   return { goal, done, per, daysLeft: offs.filter(o => o > 0).length, complete: done >= goal };
 }
 const everWonChallenge = () => [0, 1, 2, 3].some(w => S.members.length && weekChallenge(w).complete);
@@ -1081,8 +1189,9 @@ const BADGES = [
   { id: "level", art: "rocket", pal: "sky", name: "Level Up", desc: "Raise your goal", test: m => !!m.leveled },
   { id: "cheer", art: "envelope", pal: "lilac", name: "Team Player", desc: "Send 3 cheers", test: m => (m.sent || 0) >= 3 },
   { id: "champs", art: "trophy", pal: "lemon", name: "Team Champs", desc: "Win a team challenge", test: () => everWonChallenge() },
+  { id: "allstar", art: "star", pal: "lemon", name: "All-Star", desc: "Do every habit in one day (2+ habits)", test: m => Object.keys(m.bonus || {}).length > 0 },
 ];
-const earned = m => BADGES.filter(b => b.test(m)).map(b => b.id);
+const earned = m => BADGES.filter(b => habitsOf(m).some(h => b.test(h))).map(b => b.id); // badges belong to the person
 
 // AI forecast: chance to reach 5 done-days this week (binomial model from the last 14 days)
 function forecast(m) {
@@ -1163,7 +1272,7 @@ function greeting() { const h = new Date().getHours(); return h < 12 ? "Good mor
 function header() {
   const m = byId(ui.who);
   return `<header class="top">
-    ${m ? avatar(m) : `<span class="av" style="--a:#FFDD6B;--b:#F2A93B">${ic("sparkles")}</span>`}
+    ${m ? avatar(m) : champLogo("brandlogo")}
     <div class="hello"><small>HabitChamp AI</small><b>${m ? `${greeting()}, ${esc(m.name)}` : "Welcome, Champ!"}</b>
       ${S.dayOffset ? `<br><span class="demo-day">Demo day: ${esc(niceDate(keyFor(0)))}</span>` : ""}</div>
     <button class="roundbtn" data-act="open" data-v="settings" aria-label="Settings and demo tools">${ic("settings")}</button>
@@ -1187,7 +1296,7 @@ function weekStrip(m) {
 function viewWelcome() {
   return `<h1 class="big">Build habits<br><span>that last.</span></h1>
   <p class="sub">An AI coach for your team and family.</p>
-  <section class="img welcome" style="${palVars("lemon")}">${pic("trophy", "lemon")}
+  <section class="img welcome" style="${palVars("lemon")}"><div class="pic">${champLogo("art")}</div>
     <h2>Welcome, Champ!</h2>
     <p class="small" style="margin:0 0 14px">When you miss a day, tell the app <b>why</b>. The AI coach suggests a fix and learns which fixes work best for <b>you</b>.</p>
     <div class="row wrap"><button class="btn primary" data-act="open" data-v="member">${ic("plus")} Add yourself</button>
@@ -1220,9 +1329,19 @@ function homeCard(m) {
     ${items.length >= 12 ? "" : `<p class="small muted" style="margin:10px 2px 0">Earn a surprise item for every badge and every 5 done days.</p>`}
   </section>`;
 }
+
+const nextHabit = M => M.habits.findIndex((x, i) => i !== (M.hi || 0) && !x.log[keyFor(0)]);
+function habitBar(M, title = true) {
+  const day = keyFor(0), hs = M.habits, doneN = hs.filter(x => x.log[day]?.done).length;
+  return `${title ? `<div class="sechead"><h2>${esc(M.name)}'s habits</h2><span class="small muted" style="font-weight:700">${hs.length > 1 ? `${doneN} of ${hs.length} done today` : `${hs.length} of ${MAX_HABITS}`}</span></div>` : ""}
+  <div class="habitbar" role="group" aria-label="${esc(M.name)}'s habits">${hs.map((x, i) => { const e = x.log[day], p = habitPal(x);
+    return `<button class="hchip" data-act="pickHabit" data-v="${i}" aria-pressed="${i === (M.hi || 0)}" style="${palVars(p)}"><span class="hicon">${art(x.habitIcon, p)}</span><span class="hn">${esc(x.habit)}</span>${e ? `<span class="st ${e.done ? "ok" : "no"}" aria-label="${e.done ? "done today" : "missed today"}">${ic(e.done ? "check" : "x", "sm")}</span>` : ""}</button>`; }).join("")}
+    ${title && hs.length < MAX_HABITS ? `<button class="hchip add" data-act="open" data-v="habit">${ic("plus", "sm")}<span class="hn">Add habit</span></button>` : ""}</div>
+  ${title && hs.length > 1 ? `<p class="small muted" style="margin:6px 4px 0">${doneN === hs.length ? `All-Star day! Every habit done: <b>+${ALLSTAR * hs.length} bonus points</b>.` : `Do all ${hs.length} habits today for an <b>All-Star bonus of +${ALLSTAR * hs.length}</b> points.`}</p>` : ""}`;
+}
 function viewToday() {
   if (!S.members.length) return viewWelcome();
-  const m = byId(ui.who), day = keyFor(0), e = m.log[day], hp = habitPal(m);
+  const M = byId(ui.who), m = cur(M), day = keyFor(0), e = m.log[day], hp = habitPal(m);
   let h = whoChips();
   // cheers inbox
   const unread = m.inbox.filter(c => !c.read);
@@ -1230,19 +1349,19 @@ function viewToday() {
     <h3 style="margin:0 0 4px">${unread.length === 1 ? "A cheer" : unread.length + " cheers"} for you!</h3>
     ${unread.map(c => `<p class="small" style="margin:2px 0"><b>${esc(c.from)}:</b> ${esc(c.text)}</p>`).join("")}
     <button class="opt amber" data-act="readCheers" style="margin-top:8px">${ic("heart", "sm")} Thanks!</button></div></section>`;
-  h += homeCard(m);
+  h += homeCard(M) + habitBar(M);
   // hero habit card
   h += `<section class="img hero" style="${palVars(hp)}" aria-label="${esc(m.name)}'s habit">${pic(m.habitIcon, hp)}
-    <div class="tag"><span class="pill">${ic("target")} ${m.goal} ${unitShort(m)}</span><span class="pill">${ic("clock")} ${TIMES[m.time].label}</span>${m.anchor ? `<span class="pill">${ic("link")} ${esc(m.anchor)}</span>` : ""}</div>
+    <div class="tag"><button class="pill" data-act="editHabit" aria-label="Edit this habit">${ic("edit")} Edit</button><span class="pill">${ic("target")} ${m.goal} ${unitShort(m)}</span><span class="pill">${ic("clock")} ${TIMES[m.time].label}</span>${m.anchor ? `<span class="pill">${ic("link")} ${esc(m.anchor)}</span>` : ""}</div>
     <div class="glassbar"><div class="t"><small>${esc(m.name)}'s habit</small><b>${esc(m.habit)}</b></div>
       <span class="pill amber">${ic("flame")} ${streak(m)} day${streak(m) === 1 ? "" : "s"}</span></div>
   </section>`;
   // AI insights
-  const f = forecast(m), ch = weekChallenge(), imp = improvement(m);
+  const f = forecast(m), ch = weekChallenge(), imp = improvement(dayView(M));
   h += `<div class="sechead"><h2>AI Insights Today</h2><button data-act="tab" data-v="brain">See all ${ic("right", "sm")}</button></div>
   <div class="insights">
     <div class="img ins" style="${palVars("sky")}">${pic("target", "sky")}<b>${f.need === 0 ? "Done!" : f.pct + "%"}</b><small>${f.need === 0 ? "5 days reached this week" : "chance to hit 5 days this week"}</small></div>
-    <div class="img ins" style="${palVars("peach")}">${pic("star", "peach")}<b>${points(m)}</b><small>points${imp === null ? "" : ` · ${imp >= 0 ? "+" : ""}${imp}% vs last week`}</small></div>
+    <div class="img ins" style="${palVars("peach")}">${pic("star", "peach")}<b>${memberPoints(M)}</b><small>points${imp === null ? "" : ` · ${imp >= 0 ? "+" : ""}${imp}% vs last week`}</small></div>
     <button class="img ins" style="${palVars("lemon")}" data-act="tab" data-v="team">${pic("trophy", "lemon")}<b>${ch.done}/${ch.goal}</b><small>team challenge${ch.complete ? " complete!" : ""}</small></button>
   </div>
   <section class="card" style="margin-top:14px"><div class="row" style="margin-bottom:10px"><h3 style="margin:0">This week</h3><span class="spacer"></span>
@@ -1263,7 +1382,9 @@ function viewToday() {
   } else if (e.done) {
     h += `<div style="height:14px"></div><section class="img donecard" style="${palVars("mint")}" aria-live="polite">${pic("check", "mint")}
       <h2>Done today! +${e.pts} points</h2>
-      <p>${e.after ? `Comeback bonus! The <b>${STRATS[e.after.sid].name}</b> fix worked, so the AI will pick it more often for you.` : "Every check-in makes your habit stronger."}</p></section>`;
+      <p>${e.after ? `Comeback bonus! The <b>${STRATS[e.after.sid].name}</b> fix worked, so the AI will pick it more often for you.` : "Every check-in makes your habit stronger."}</p>
+      ${M.bonus[day] ? `<p><b>All-Star day! +${M.bonus[day]} bonus points</b> for doing every habit.</p>` : ""}
+      ${nextHabit(M) >= 0 ? `<button class="btn primary" style="margin-top:10px" data-act="pickHabit" data-v="${nextHabit(M)}">Next: ${esc(M.habits[nextHabit(M)].habit)} ${ic("right", "sm")}</button>` : ""}</section>`;
     if (levelUpOffer(m, day)) {
       if (m.levelOfferDay !== day) { m.levelOfferDay = day; m.levelAnswered = false; save(); }
       h += `<section class="card levelup"><div class="row" style="align-items:flex-start"><div class="img thumb" style="${palVars("lemon")}">${art("rocket", "lemon")}</div><div>
@@ -1274,22 +1395,23 @@ function viewToday() {
     h += `<button class="link" data-act="undo">${ic("undo", "sm")} Change today's answer</button>`;
   } else {
     h += `<div style="height:14px"></div>` + coachCard(m, e);
+    if (nextHabit(M) >= 0) h += `<button class="btn ghost block" style="margin-top:10px" data-act="pickHabit" data-v="${nextHabit(M)}">Next habit: ${esc(M.habits[nextHabit(M)].habit)} ${ic("right", "sm")}</button>`;
     h += `<button class="link" data-act="undo">${ic("undo", "sm")} Change today's answer</button>`;
   }
-  const got = earned(m);
+  const got = earned(M);
   h += `<div class="sechead"><h2>Badges</h2><span class="small muted" style="font-weight:700">${got.length} of ${BADGES.length}</span></div>
     <section class="card"><div class="badges">${BADGES.map(b => { const on = got.includes(b.id);
     return `<div class="badge ${on ? "" : "locked"}" title="${b.desc}"><div class="img med" style="${palVars(b.pal)}">${art(b.art, b.pal)}</div>${b.name}<span class="sr">${on ? " (earned)" : " (locked: " + b.desc + ")"}</span></div>`; }).join("")}</div></section>`;
   return h;
 }
 function explain(m, e) {
-  const own = myTally(m, e.reason, e.sid), fam = teamTally(e.reason, e.sid, m.id);
+  const own = myTally(m, e.reason, e.sid), fam = teamTally(e.reason, e.sid, m);
   const rs = `“${REASONS[e.reason].label.toLowerCase().replace(/^i /, "I ")}”`;
   if (e.mode === "choice") return `You picked a different fix. The AI learns from this one too.`;
   if (e.mode === "explore") return `<b>Test day!</b> The AI tries a different idea 1 out of 5 times so it doesn't miss something better.`;
   if (e.mode === "new" || (own.tries === 0 && fam.tries === 0)) return `No data yet for ${rs}. Let's test this fix and learn if it works for you.`;
   if (own.tries > 0) return `When you missed because of ${rs}, this fix worked <b>${own.wins} of ${own.tries}</b> times. It's your best one so far.`;
-  return `No data for you yet, but it worked for your team <b>${fam.wins} of ${fam.tries}</b> times. Let's see if it works for you too.`;
+  return `No data for this habit yet, but it worked for your other habits and your team <b>${fam.wins} of ${fam.tries}</b> times. Let's see if it works for you too.`;
 }
 function coachCard(m, e) {
   const st = STRATS[e.sid], r = REASONS[e.reason];
@@ -1332,8 +1454,8 @@ function friendsCard(me) {
 }
 function viewTeam() {
   if (!S.members.length) return viewWelcome();
-  const total = S.members.reduce((a, m) => a + points(m), 0);
-  const imps = S.members.map(improvement).filter(x => x !== null);
+  const total = S.members.reduce((a, m) => a + memberPoints(m), 0);
+  const imps = S.members.map(m => improvement(dayView(m))).filter(x => x !== null);
   const avgImp = imps.length ? Math.round(imps.reduce((a, b) => a + b, 0) / imps.length) : null;
   const me = byId(ui.who), ch = weekChallenge();
   return `<h1 class="big">${esc(S.teamName)}</h1><p class="sub">${S.members.length} teammate${S.members.length === 1 ? "" : "s"} · winning together</p>
@@ -1350,9 +1472,9 @@ function viewTeam() {
     <div class="img kpi" style="${palVars("mint")}">${pic("chart", "mint")}<b>${avgImp === null ? "—" : (avgImp >= 0 ? "+" : "") + avgImp + "%"}</b><small>team improvement vs last week</small></div>
   </div>
   <section class="card"><h3>Teammates</h3>${S.members.map(m => {
-    const i = improvement(m), hp = habitPal(m);
-    return `<div class="lrow"><div class="img thumb" style="${palVars(hp)}">${art(m.habitIcon, hp)}</div>
-      <div class="t"><b>${esc(m.name)}</b><span>${esc(m.habit)} · ${streak(m)}-day streak · ${points(m)} pts${i === null ? "" : ` · <span class="${i >= 0 ? "up" : "down"}">${i >= 0 ? "+" : "−"}${Math.abs(i)}%</span>`}</span></div>
+    const v = dayView(m), i = improvement(v);
+    return `<div class="lrow">${avatar(m, "l")}
+      <div class="t"><b>${esc(m.name)}</b><span>${m.habits.map(x => esc(x.habit)).join(", ")} · ${streak(v)}-day streak · ${memberPoints(m)} pts${i === null ? "" : ` · <span class="${i >= 0 ? "up" : "down"}">${i >= 0 ? "+" : "−"}${Math.abs(i)}%</span>`}</span></div>
       <button class="go" data-act="visit" data-v="m:${m.id}" aria-label="Visit ${esc(m.name)}'s home space">${ic("home")}</button>
       <button class="go" data-act="who" data-v="${m.id}" aria-label="Open ${esc(m.name)}">${ic("right")}</button></div>`;
   }).join("")}
@@ -1366,7 +1488,7 @@ function viewTeam() {
 
 function viewBrain() {
   if (!S.members.length) return viewWelcome();
-  const m = byId(ui.who);
+  const M = byId(ui.who), m = cur(M);
   const sections = Object.entries(REASONS).map(([rk, r]) => {
     const rows = r.ids.map(id => { const t = myTally(m, rk, id); return { id, t, s: scoreOf(m, rk, id) }; });
     if (!rows.some(x => x.t.tries > 0)) return "";
@@ -1380,8 +1502,8 @@ function viewBrain() {
     </section>`;
   }).join("");
   const p = patterns(m);
-  return whoChips(false) + `<h1 class="big" style="margin-top:6px">Inside the<br><span>AI coach</span></h1>
-    <p class="sub">What the AI learned about ${esc(m.name)}. Every miss gets a fix, and the next check-in is the test result.</p>
+  return whoChips(false) + (M.habits.length > 1 ? habitBar(M, false) : "") + `<h1 class="big" style="margin-top:6px">Inside the<br><span>AI coach</span></h1>
+    <p class="sub">What the AI learned about ${esc(m.name)}'s <b>${esc(m.habit)}</b> habit. Every habit has its own AI coach. Every miss gets a fix, and the next check-in is the test result.</p>
     <div class="sechead" style="margin-top:6px"><h2>Patterns the AI found</h2></div>
     <section class="card">${p ? p.map(x => `<div class="insight"><div class="img thumb" style="${palVars(x.pal)}">${art(x.art, x.pal)}</div><div>${x.html}</div></div>`).join("")
       : `<p class="muted small" style="margin:0">After 5 check-ins, the AI looks for patterns, like which day is hardest.</p>`}</section>
@@ -1394,7 +1516,7 @@ function viewBrain() {
 function viewResults() {
   if (!S.members.length) return viewWelcome();
   let all = { n: 0, d: 0, a: 0, aw: 0, reasons: {} };
-  S.members.forEach(m => { const s = memberSummary(m); all.n += s.entries.length; all.d += s.done; all.a += s.afters; all.aw += s.aWins; for (const k in s.reasons) all.reasons[k] = (all.reasons[k] || 0) + s.reasons[k]; });
+  allHabits().forEach(m => { const s = memberSummary(m); all.n += s.entries.length; all.d += s.done; all.a += s.afters; all.aw += s.aWins; for (const k in s.reasons) all.reasons[k] = (all.reasons[k] || 0) + s.reasons[k]; });
   const misses = all.n - all.d;
   return `<h1 class="big">Mini-test<br><span>results</span></h1><p class="sub">Real numbers from your team's check-ins.</p>
   <div class="kpis" style="margin:0 0 14px">
@@ -1405,9 +1527,9 @@ function viewResults() {
   </div>
   ${misses ? `<section class="card"><h3>Why we missed</h3>${Object.entries(REASONS).map(([k, r]) => `<div class="srow" style="${palVars(r.pal)}"><div class="img thumb">${art(r.art, r.pal)}</div><div><b>${r.label}</b></div><div class="small muted" style="font-weight:700">${all.reasons[k] || 0}</div><div class="bar"><i style="width:${pct(all.reasons[k] || 0, misses)}%"></i></div></div>`).join("")}</section>` : ""}
   <button class="btn primary block" style="margin:0 0 14px" data-act="copy" data-v="team">${ic("copy")} Copy team results</button>
-  ${S.members.map(m => { const s = memberSummary(m), hp = habitPal(m); return `<section class="card"><div class="lrow" style="padding-top:0"><div class="img thumb" style="${palVars(hp)}">${art(m.habitIcon, hp)}</div>
+  ${allHabits().map(m => { const s = memberSummary(m), hp = habitPal(m); return `<section class="card"><div class="lrow" style="padding-top:0"><div class="img thumb" style="${palVars(hp)}">${art(m.habitIcon, hp)}</div>
     <div class="t"><b>${esc(m.name)} · ${esc(m.habit)}</b><span>${s.entries.length} check-ins · ${pct(s.done, s.entries.length)}% done · AI fixes worked ${s.aWins}/${s.afters}${s.entries.length >= 4 ? ` · first half ${s.r1}% → second half ${s.r2}%` : ""}</span></div></div>
-    <button class="btn ghost block" style="margin-top:6px" data-act="copy" data-v="${m.id}">${ic("copy")} Copy ${esc(m.name)}'s results</button></section>`; }).join("")}
+    <button class="btn ghost block" style="margin-top:6px" data-act="copy" data-v="${m.hid}">${ic("copy")} Copy ${esc(m.name)}'s ${esc(m.habit)} results</button></section>`; }).join("")}
   <p class="small muted" style="margin:0 4px">Paste results into the team Google Doc. Use nicknames only, no last names.</p>`;
 }
 function resultsText(m) {
@@ -1505,29 +1627,177 @@ function sheet() {
     <div class="field"><label for="tname">Team name</label><input id="tname" class="input" value="${esc(S.teamName)}" maxlength="30"></div>
     <div class="row wrap"><button class="btn primary" data-act="saveTeam">Save name</button><button class="btn ghost" data-act="open" data-v="member">${ic("plus")} Add member</button></div>
     ${S.members.length ? `<hr class="sep"><p class="label">Members</p>${S.members.map(m => `<div class="mrow">${avatar(m, "s")}<b>${esc(m.name)}</b><span class="spacer"></span><button class="opt" data-act="edit" data-v="${m.id}">${ic("edit", "sm")} Edit</button><button class="opt" data-act="remove" data-v="${m.id}">Remove</button></div>`).join("")}` : ""}
+    <hr class="sep"><p class="label">Your profile and data</p>
+    <p class="small" style="margin:0 0 10px">Your profiles, habits and stats save on <b>this device</b> by themselves. If the browser's data is erased (like clearing cookies and site data), it's gone, so download a backup file now and then.</p>
+    <div class="grid2"><button class="btn ghost" data-act="backup">${ic("download")} Download backup</button><button class="btn ghost" data-act="restore">${ic("upload")} Restore backup</button></div>
+    <input type="file" id="restoreFile" accept=".json,application/json" class="sr" tabindex="-1" aria-hidden="true">
+    <p class="small ${S.lastBackup ? "muted" : ""}" style="margin:8px 2px 0;${S.lastBackup ? "" : "color:#B4531A;font-weight:700"}">${S.lastBackup ? `Last backup: ${esc(niceDate(S.lastBackup))}` : "No backup yet."}</p>
+    <button class="btn ghost block" style="margin-top:12px" data-act="replayTour">${ic("info")} Replay the tutorial</button>
     <hr class="sep"><p class="label">Demo tools (for testing & the video)</p>
     <div class="grid2"><button class="btn ghost" data-act="nextDay">${ic("next")} Next day</button><button class="btn ghost" data-act="realDay" ${S.dayOffset ? "" : "disabled"}>${ic("undo")} Back to today</button></div>
     <div class="grid2" style="margin-top:10px"><button class="btn ghost" data-act="sample">${ic("beaker")} Sample family</button><button class="btn ghost" data-act="erase">${ic("trash")} Erase all</button></div>
-    <div class="note" style="margin-top:16px">${ic("shield")}<div><b>Privacy:</b> everything stays on this device. No accounts, no ads. Use nicknames. Miss reasons are only shown to you and your AI coach's scoreboard. The only thing that goes online is the words you type in the AI Avatar Maker, and only when you tap Design it. Friend codes are shared by you, by hand.</div></div>
+    <div class="note" style="margin-top:16px">${ic("shield")}<div><b>Privacy:</b> everything stays on this device (and in backup files you download). No accounts, no ads. Use nicknames. Miss reasons are only shown to you and your AI coach's scoreboard. The only thing that goes online is the words you type in the AI Avatar Maker, and only when you tap Design it. Friend codes are shared by you, by hand.</div></div>
     <button class="btn primary block" style="margin-top:16px" data-act="close">Done</button></div></div>`;
+  if (ui.sheet === "habit") {
+    const M = byId(ui.who), h = ui.editHabit ? cur(M) : newHabit({ habit: (HABITS.find(x => !M.habits.some(y => y.habit === x[1])) || HABITS[0])[1], habitIcon: (HABITS.find(x => !M.habits.some(y => y.habit === x[1])) || HABITS[0])[0], goal: 10 });
+    return `<div class="scrim" data-act="closeScrim"><form class="sheet" id="habitForm" role="dialog" aria-modal="true" aria-labelledby="ht">
+      <h2 id="ht">${ui.editHabit ? `Edit ${esc(h.habit)}` : `Add a habit for ${esc(M.name)}`}</h2>
+      ${ui.editHabit ? "" : `<div class="note" style="margin-bottom:14px">${ic("info")}<div>You can have up to ${MAX_HABITS} habits (${M.habits.length} now). Each one gets its own AI coach. <b>Tip:</b> add a new habit when your others feel easy, and start it small.</div></div>`}
+      ${habitFields(h)}
+      <div class="row wrap"><button type="submit" class="btn primary">${ui.editHabit ? "Save" : "Add habit"}</button><button type="button" class="btn ghost" data-act="close">Cancel</button>
+        ${ui.editHabit && M.habits.length > 1 ? `<button type="button" class="btn ghost" data-act="removeHabit">${ic("trash")} Remove</button>` : ""}</div>
+    </form></div>`;
+  }
   if (ui.sheet === "member") {
     const m = ui.editId ? byId(ui.editId) : newMember({ avatar: AVATARS[S.members.length % AVATARS.length] });
-    const custom = !HABITS.some(h => h[1] === m.habit);
     return `<div class="scrim" data-act="closeScrim"><form class="sheet" id="memberForm" role="dialog" aria-modal="true" aria-labelledby="mt">
       <h2 id="mt">${ui.editId ? "Edit member" : "Add a teammate"}</h2>
       <div class="field"><label for="mname">Nickname</label><input id="mname" name="name" class="input" required maxlength="16" value="${esc(m.name)}" placeholder="e.g. Mia" autocomplete="off"></div>
       <div class="field"><span class="label">Colour</span><div class="swatches">${AVATARS.map(a => `<label><input class="sr" type="radio" name="avatar" value="${a}" ${a === m.avatar ? "checked" : ""}>${avatar({ avatar: a, name: m.name || "A" })}<span class="sr">${a}</span></label>`).join("")}</div></div>
-      <div class="field"><span class="label">Habit</span><div class="pickgrid">${HABITS.map(([i, n, p]) => `<label class="img" style="${palVars(p)}"><input class="sr" type="radio" name="habit" value="${n}" ${m.habit === n ? "checked" : ""}>${pic(i, p)}<span>${n}</span></label>`).join("")}
-        <label class="img" style="${palVars("rose")}"><input class="sr" type="radio" name="habit" value="__custom" ${custom ? "checked" : ""}>${pic("star", "rose")}<span>Other</span></label></div>
-        <input name="customHabit" class="input" style="margin-top:8px" maxlength="24" placeholder="Other habit (e.g. Draw)" value="${custom ? esc(m.habit) : ""}"></div>
-      <div class="grid2"><div class="field"><label for="mgoal">Daily goal</label><input id="mgoal" name="goal" type="number" min="1" max="300" class="input" value="${m.goal}" required></div>
-        <div class="field"><label for="munit">Unit</label><select id="munit" name="unit" class="input">${Object.entries(UNITS).map(([k, v]) => `<option value="${k}" ${m.unit === k ? "selected" : ""}>${v}</option>`).join("")}</select></div></div>
-      <div class="field"><span class="label">Best time</span><div class="pickgrid">${Object.entries(TIMES).map(([k, t]) => `<label class="img" style="${palVars(t.pal)}"><input class="sr" type="radio" name="time" value="${k}" ${m.time === k ? "checked" : ""}>${pic(t.art, t.pal)}<span>${t.label}</span></label>`).join("")}</div></div>
+      ${ui.editId ? `<p class="small muted">To change ${esc(m.name)}'s habits, use the habit buttons on the Today screen.</p>` : `<p class="label" style="margin-top:4px">First habit</p>` + habitFields(cur(m))}
       <div class="row"><button type="submit" class="btn primary">Save</button><button type="button" class="btn ghost" data-act="close">Cancel</button></div>
     </form></div>`;
   }
   return "";
 }
+function habitFields(m) {
+  const custom = !HABITS.some(h => h[1] === m.habit);
+  return `<div class="field"><span class="label">Habit</span><div class="pickgrid">${HABITS.map(([i, n, p]) => `<label class="img" style="${palVars(p)}"><input class="sr" type="radio" name="habit" value="${n}" ${m.habit === n ? "checked" : ""}>${pic(i, p)}<span>${n}</span></label>`).join("")}
+        <label class="img" style="${palVars("rose")}"><input class="sr" type="radio" name="habit" value="__custom" ${custom ? "checked" : ""}>${pic("star", "rose")}<span>Other</span></label></div>
+        <input name="customHabit" class="input" style="margin-top:8px" maxlength="24" placeholder="Other habit (e.g. Draw)" value="${custom ? esc(m.habit) : ""}"></div>
+      <div class="grid2"><div class="field"><label for="mgoal">Daily goal</label><input id="mgoal" name="goal" type="number" min="1" max="300" class="input" value="${m.goal}" required></div>
+        <div class="field"><label for="munit">Unit</label><select id="munit" name="unit" class="input">${Object.entries(UNITS).map(([k, v]) => `<option value="${k}" ${m.unit === k ? "selected" : ""}>${v}</option>`).join("")}</select></div></div>
+      <div class="field"><span class="label">Best time</span><div class="pickgrid">${Object.entries(TIMES).map(([k, t]) => `<label class="img" style="${palVars(t.pal)}"><input class="sr" type="radio" name="time" value="${k}" ${m.time === k ? "checked" : ""}>${pic(t.art, t.pal)}<span>${t.label}</span></label>`).join("")}</div></div>`;
+}
+
+
+/* ===========================================================
+   SPLASH, TUTORIAL, BACKUP
+   =========================================================== */
+// "Champ", our happy trophy mascot (original art in the same soft style as the buddies)
+function champLogo(cls = "logo") {
+  const id = "lg" + (++_gid);
+  return `<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true"><defs>
+    <linearGradient id="${id}a" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#FFE380"/><stop offset=".6" stop-color="#FFC83D"/><stop offset="1" stop-color="#F29A1E"/></linearGradient>
+    <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8EC5FF"/><stop offset="1" stop-color="#3D8BEA"/></linearGradient></defs>
+    <ellipse cx="60" cy="112" rx="30" ry="5" fill="#14213D" opacity=".12"/>
+    <path d="M30 40C14 40 12 62 30 66M90 40C106 40 108 62 90 66" stroke="#F2A93B" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M26 28H94V52C94 74 79 88 60 88C41 88 26 74 26 52Z" fill="url(#${id}a)"/>
+    <ellipse cx="42" cy="40" rx="8" ry="5" fill="#fff" opacity=".5" transform="rotate(-25 42 40)"/>
+    <rect x="52" y="86" width="16" height="10" fill="#F29A1E"/>
+    <rect x="36" y="94" width="48" height="16" rx="8" fill="url(#${id}b)"/>
+    <path d="M45 54Q50 47 55 54M65 54Q70 47 75 54" stroke="#14213D" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M50 64Q60 76 70 64Z" fill="#7A2238"/><path d="M55 69Q60 66 65 69Q60 72 55 69Z" fill="#FF7FA8"/>
+    <ellipse cx="41" cy="64" rx="5" ry="3" fill="#FF7FA8" opacity=".55"/><ellipse cx="79" cy="64" rx="5" ry="3" fill="#FF7FA8" opacity=".55"/>
+    <path d="M60 6l4 8 9 1.2-6.5 6.2 1.6 8.8L60 26l-8.1 4.2 1.6-8.8L47 15.2l9-1.2z" fill="#FFF3B0" stroke="#F2A93B" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M14 22l1.6 3.6 3.6 1.6-3.6 1.6L14 32.4l-1.6-3.6-3.6-1.6 3.6-1.6zM106 18l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z" fill="#fff"/>
+  </svg>`;
+}
+function showSplash() {
+  const sp = document.getElementById("splash");
+  sp.innerHTML = `<div>${champLogo()}<h1>HabitChamp <span>AI</span></h1><p>Build habits that last.</p><div class="load"><i></i></div></div>`;
+  let gone = false;
+  const hide = () => { if (gone) return; gone = true; sp.classList.add("out"); setTimeout(() => { sp.remove(); maybeTour(); }, 460); };
+  sp.addEventListener("click", hide);
+  setTimeout(hide, matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 2000);
+}
+
+// ---- first-time tutorial: a spotlight walks through the real screen ----
+const TOUR_KEY = "habitchamp-ai-tour";
+const tourSeen = () => { try { return JSON.parse(localStorage.getItem(TOUR_KEY)) || {}; } catch (e) { return {}; } };
+const tourMark = k => { try { localStorage.setItem(TOUR_KEY, JSON.stringify(Object.assign(tourSeen(), { [k]: true }))); } catch (e) {} };
+const TOURS = {
+  welcome: [
+    { title: "Hi! I'm Champ.", text: "Welcome to HabitChamp AI, the habit app with an AI coach that learns what helps YOU. Let me show you around.", logo: true },
+    { sel: ".welcome .btn.primary", title: "Start here", text: "Tap “Add yourself” to pick a nickname and your first habit. You can add up to 5 habits later." },
+    { sel: ".welcome .btn.ghost", title: "Just looking?", text: "“Try a sample family” fills the app with 13 days of pretend data so you can explore everything." },
+  ],
+  dashboard: [
+    { title: "This is your dashboard", text: "Everything for today is on this screen. Tap Next to see each part.", logo: true },
+    { sel: ".homecard", title: "Your buddy's home", text: "Tap “Buddy” to design your avatar with AI. Earn surprise items for your home with every badge and every 5 done days." },
+    { sel: ".habitbar", title: "Your habits", text: "Tap a habit to switch to it. Tap “Add habit” to work on up to 5 at once. Do them all in one day for an All-Star bonus!" },
+    { sel: ".hero", title: "Today's habit", text: "Your goal, your best time and your streak. Tap “Edit” to change the habit." },
+    { sel: ".insights", title: "AI insights", text: "The AI predicts your chance of hitting 5 days this week and tracks your points." },
+    { sel: ".checkin", title: "Check in every day", text: "Did it? Tap “I did it!”. Missed it? Tell the AI why, and it picks a fix that matches your reason.", alt: ".donecard, .coach" },
+    { sel: "nav button[data-v=team]", title: "Team", text: "Your family's weekly challenge, cheers and friends." },
+    { sel: "nav button[data-v=brain]", title: "AI Coach", text: "See what the AI learned: your patterns and which fixes work best for you." },
+    { sel: "nav button[data-v=results]", title: "Results", text: "Your real numbers, ready to copy for a report." },
+    { sel: ".roundbtn", title: "Settings and backup", text: "Your data saves on this device by itself. Download a backup here so you can restore your profile if the browser's data gets erased." },
+    { title: "You're ready, Champ!", text: "Check in once a day. When you miss, tell the AI why. It learns what works for you.", logo: true, last: true },
+  ],
+};
+let tour = null;
+function maybeTour(force) {
+  if (document.getElementById("splash") || ui.sheet) return;
+  const k = S.members.length ? "dashboard" : "welcome";
+  if (!force && tourSeen()[k]) return;
+  if (k === "dashboard" && ui.tab !== "today") { ui.tab = "today"; render(); }
+  tour = { k, i: 0 }; window.scrollTo(0, 0); drawTour();
+}
+function endTour() { if (tour) tourMark(tour.k); tour = null; document.getElementById("tourLayer").innerHTML = ""; window.scrollTo({ top: 0, behavior: "smooth" }); }
+function tourTarget(st) { for (const sel of [st.sel, st.alt].filter(Boolean)) { const el = document.querySelector(sel); if (el && el.getClientRects().length) return el; } return null; }
+function drawTour() {
+  const L = document.getElementById("tourLayer");
+  if (!tour) { L.innerHTML = ""; return; }
+  const steps = TOURS[tour.k];
+  while (tour.i < steps.length && steps[tour.i].sel && !tourTarget(steps[tour.i])) tour.i++;
+  if (tour.i >= steps.length) return endTour();
+  const st = steps[tour.i], el = st.sel ? tourTarget(st) : null;
+  if (el && getComputedStyle(el.closest("nav") || el).position !== "fixed") el.scrollIntoView({ block: "center" });
+  const r = el ? el.getBoundingClientRect() : null, pad = 6;
+  const hole = r ? `left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px` : "";
+  const below = r && r.top + r.height / 2 < innerHeight / 2;
+  const tipPos = !r ? "top:50%;transform:translateY(-50%)" : below ? `top:${Math.min(innerHeight - 220, r.bottom + 16)}px` : `bottom:${Math.max(12, innerHeight - r.top + 16)}px`;
+  L.innerHTML = `<div id="tour" role="dialog" aria-modal="true" aria-labelledby="tourT"><div class="hole ${r ? "" : "none"}" style="${hole}"></div>
+    <div class="tip" style="${tipPos}">${st.logo ? champLogo() : ""}<h3 id="tourT">${st.title}</h3><p>${st.text}</p>
+      <div class="dots" aria-label="Step ${tour.i + 1} of ${steps.length}">${steps.map((_, i) => `<i class="${i === tour.i ? "on" : ""}"></i>`).join("")}</div><div class="tbtns">
+        ${st.last ? "" : `<button class="btn ghost" data-tour="skip">Skip</button>`}${tour.i > 0 ? `<button class="btn ghost" data-tour="back" aria-label="Back">${ic("left")}</button>` : ""}
+        <button class="btn primary" data-tour="next">${st.last ? "Let's go!" : "Next"}</button></div></div></div>`;
+  L.querySelector('[data-tour="next"]').focus({ preventScroll: true });
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-tour]"); if (!b || !tour) return;
+  ev.stopPropagation();
+  const v = b.dataset.tour, steps = TOURS[tour.k];
+  if (v === "skip") return endTour();
+  if (v === "back") { do tour.i--; while (tour.i > 0 && steps[tour.i].sel && !tourTarget(steps[tour.i])); tour.i = Math.max(0, tour.i); }
+  if (v === "next") { if (tour.i >= steps.length - 1) return endTour(); tour.i++; }
+  drawTour();
+}, true);
+addEventListener("resize", () => tour && drawTour());
+document.addEventListener("keydown", ev => { if (!tour) return; if (ev.key === "Escape") endTour(); if (ev.key === "ArrowRight") document.querySelector('[data-tour="next"]')?.click(); if (ev.key === "ArrowLeft") document.querySelector('[data-tour="back"]')?.click(); });
+
+// ---- backup file: download it, and restore it if this browser's data is erased ----
+function downloadBackup() {
+  const today = fmt(new Date());
+  S.lastBackup = today; save();
+  const blob = new Blob([JSON.stringify({ app: "HabitChamp AI", kind: "backup", version: 2, savedOn: today, data: S }, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `habitchamp-backup-${today}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast("Backup downloaded. Keep the file somewhere safe!");
+}
+function restoreBackup(file) {
+  if (!file) return;
+  if (file.size > 5e6) { toast("That file is too big to be a HabitChamp backup."); return; }
+  const rd = new FileReader();
+  rd.onload = () => {
+    let j; try { j = JSON.parse(rd.result); } catch (e) { toast("That file isn't a HabitChamp backup."); return; }
+    const d = j && j.app === "HabitChamp AI" ? j.data : j;
+    if (!d || !Array.isArray(d.members) || d.members.length > 20 || !d.members.every(m => m && typeof m === "object" && typeof m.name === "string")) { toast("That file isn't a HabitChamp backup."); return; }
+    if (!confirm(`Restore the backup from ${j.savedOn || "this file"} (${d.members.length} ${d.members.length === 1 ? "person" : "people"})? It replaces the data on this device.`)) return;
+    try {
+      const next = Object.assign(fresh(), { teamName: typeof d.teamName === "string" ? d.teamName.slice(0, 30) : "Our Team", members: d.members, dayOffset: 0, lastBackup: j.savedOn || null });
+      const old = S; S = next;
+      try { S.members.forEach((m, i) => migrate(i, m)); } catch (e) { S = old; throw e; }
+      ui.who = S.members[0]?.id || null; ui.sheet = null; ui.tab = "today"; undoSnap = null; save(); render();
+      toast("Welcome back! Your profile is restored.");
+    } catch (e) { toast("Sorry, that backup couldn't be read."); }
+  };
+  rd.readAsText(file);
+}
+document.addEventListener("change", ev => { if (ev.target.id === "restoreFile") { restoreBackup(ev.target.files[0]); ev.target.value = ""; } });
+// ask the browser to keep our saved data (so it isn't cleared when space is low)
+try { navigator.storage?.persist?.().catch(() => {}); } catch (e) {}
 
 /* ---------- actions ---------- */
 function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
@@ -1559,7 +1829,7 @@ async function runMaker(again) {
 const act = {
   tab: v => { ui.tab = v; ui.flow = null; window.scrollTo(0, 0); },
   who: v => { ui.who = v; ui.flow = null; if (ui.tab === "team") ui.tab = "today"; },
-  open: v => { ui.sheet = v; if (v === "member") ui.editId = null; if (v === "maker") ui.mk = null; if (v === "theme") ui.themeDraft = null; if (v === "gift") ui.gift = null; },
+  open: v => { ui.sheet = v; if (v === "member") ui.editId = null; if (v === "habit") ui.editHabit = false; if (v === "maker") ui.mk = null; if (v === "theme") ui.themeDraft = null; if (v === "gift") ui.gift = null; },
   idea: v => { ui.mk.prompt = v; },
   makeBuddy: v => { runMaker(v === "again"); },
   part: v => { const [p, d] = v.split(":"), n = PART_LIST[p].length, B = ui.mk.draft; B[p] = (B[p] + +d + n) % n; keepName(); },
@@ -1588,23 +1858,29 @@ const act = {
   edit: v => { ui.sheet = "member"; ui.editId = v; },
   remove: v => { const m = byId(v); if (confirm(`Remove ${m.name} and their data?`)) { S.members = S.members.filter(x => x.id !== v); save(); } },
   saveTeam: () => { S.teamName = document.getElementById("tname").value.trim() || "Our Team"; save(); toast("Team name saved"); },
-  done: () => { snapshot(); const m = byId(ui.who); checkIn(m, keyFor(0), true); save(); burst(); },
+  done: () => { snapshot(); const M = byId(ui.who); checkIn(cur(M), keyFor(0), true); const b = updateBonus(M, keyFor(0)); save(); burst(); if (b) setTimeout(() => toast(`All-Star day! +${b} bonus points`), 300); },
   startMiss: () => { ui.flow = "reasons"; },
   cancelFlow: () => { ui.flow = null; },
-  miss: v => { snapshot(); checkIn(byId(ui.who), keyFor(0), false, v); ui.flow = null; save(); },
-  another: () => { anotherStrategy(byId(ui.who), keyFor(0)); save(); },
-  accept: v => { acceptStrategy(byId(ui.who), keyFor(0), v); save(); toast("Plan set! See you tomorrow"); },
-  undo: () => { if (undoSnap) { S = JSON.parse(undoSnap); undoSnap = null; save(); } else toast("Can't undo after reloading the page"); },
-  levelUp: () => { const m = byId(ui.who); m.goal += stepUp(m); m.levelAnswered = true; m.leveled = true; save(); toast(`New goal: ${m.goal} ${unitShort(m)}!`); },
-  levelNo: () => { byId(ui.who).levelAnswered = true; save(); },
+  miss: v => { snapshot(); const M = byId(ui.who); checkIn(cur(M), keyFor(0), false, v); updateBonus(M, keyFor(0)); ui.flow = null; save(); },
+  pickHabit: v => { const M = byId(ui.who); M.hi = Math.max(0, Math.min(+v, M.habits.length - 1)); ui.flow = null; save(); window.scrollTo({ top: Math.max(0, (document.querySelector('.habitbar')?.getBoundingClientRect().top || 0) + scrollY - 90) }); },
+  editHabit: () => { ui.sheet = "habit"; ui.editHabit = true; },
+  removeHabit: () => { const M = byId(ui.who), h = cur(M); if (!confirm(`Remove the ${h.habit} habit and its data?`)) return false; snapshot(); M.habits.splice(M.hi, 1); M.hi = 0; Object.keys(M.bonus).forEach(d => updateBonus(M, d)); ui.sheet = null; save(); toast("Habit removed"); },
+  another: () => { anotherStrategy(cur(byId(ui.who)), keyFor(0)); save(); },
+  accept: v => { acceptStrategy(cur(byId(ui.who)), keyFor(0), v); save(); toast("Plan set! See you tomorrow"); },
+  backup: () => { if (!S.members.length) { toast("Add yourself first"); return false; } downloadBackup(); },
+  restore: () => { document.getElementById("restoreFile").click(); return false; },
+  replayTour: () => { ui.sheet = null; setTimeout(() => maybeTour(true), 50); },
+  undo: () => { if (undoSnap) { S = JSON.parse(undoSnap); S.members.forEach(link); undoSnap = null; save(); } else toast("Can't undo after reloading the page"); },
+  levelUp: () => { const m = cur(byId(ui.who)); m.goal += stepUp(m); m.levelAnswered = true; m.leveled = true; save(); toast(`New goal: ${m.goal} ${unitShort(m)}!`); },
+  levelNo: () => { cur(byId(ui.who)).levelAnswered = true; save(); },
   readCheers: () => { byId(ui.who).inbox.forEach(c => c.read = true); save(); },
   cheer: v => { const to = byId(document.getElementById("cheerTo").value), me = byId(ui.who); to.inbox.push({ from: me.name, text: CHEERS[v], day: keyFor(0) }); me.sent = (me.sent || 0) + 1; save(); toast(`Cheer sent to ${to.name}!`); },
   nextDay: () => { S.dayOffset++; undoSnap = null; ui.sheet = null; save(); toast("Moved to the next day (demo)"); },
   realDay: () => { S.dayOffset = 0; undoSnap = null; ui.sheet = null; save(); },
-  sample: () => { if (S.members.length && !confirm("Replace all data with the sample family?")) return false; loadSample(); ui.who = S.members[0].id; ui.sheet = null; ui.tab = "today"; toast("Sample family loaded: 13 days of data"); },
+  sample: () => { if (S.members.length && !confirm("Replace all data with the sample family?")) return false; loadSample(); ui.who = S.members[0].id; ui.sheet = null; ui.tab = "today"; toast("Sample family loaded: 13 days of data"); setTimeout(() => maybeTour(), 400); },
   erase: () => { if (confirm("Erase ALL data on this device?")) { S = fresh(); ui.who = null; ui.sheet = null; undoSnap = null; save(); } },
   copy: v => {
-    const text = v === "team" ? `Team: ${S.teamName}\n\n` + S.members.map(resultsText).join("\n\n") : resultsText(byId(v));
+    const text = v === "team" ? `Team: ${S.teamName}\n\n` + allHabits().map(resultsText).join("\n\n") : resultsText(allHabits().find(h => h.hid === v));
     const fallback = () => { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); toast("Copied! Paste it in the Google Doc"); };
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast("Copied! Paste it in the Google Doc"), fallback); else fallback();
     return false;
@@ -1619,18 +1895,27 @@ document.addEventListener("click", ev => {
     if (fresh.length) { const b = BADGES.find(x => x.id === fresh[0]); setTimeout(() => toast(`New badge for ${m.name}: ${b.name}! A reward is waiting in the home space.`), 400); break; } }
   for (const m of S.members) if (gifts[m.id] !== undefined && pendingRewards(m) > gifts[m.id] && el.dataset.act !== "openGift") { setTimeout(() => toast(`New reward for ${m.name}! Tap Rewards to open it.`), 2700); break; }
 });
+function readHabit(f) {
+  let habit = f.get("habit") || "Read", icon = "star";
+  if (habit === "__custom") habit = (f.get("customHabit") || "").trim().slice(0, 24) || "My habit";
+  else icon = (HABITS.find(h => h[1] === habit) || ["star"])[0];
+  const goal = Math.max(1, Math.min(300, parseInt(f.get("goal"), 10) || 10));
+  return { habit, habitIcon: icon, unit: UNITS[f.get("unit")] ? f.get("unit") : "min", time: TIMES[f.get("time")] ? f.get("time") : "afterschool", goal };
+}
 document.addEventListener("submit", ev => {
-  if (ev.target.id !== "memberForm") return;
+  if (ev.target.id !== "memberForm" && ev.target.id !== "habitForm") return;
   ev.preventDefault();
   const f = new FormData(ev.target);
-  let habit = f.get("habit") || "Read", icon = "star";
-  if (habit === "__custom") habit = (f.get("customHabit") || "").trim() || "My habit";
-  else icon = HABITS.find(h => h[1] === habit)[0];
-  const goal = Math.max(1, Math.min(300, parseInt(f.get("goal"), 10) || 10));
-  const vals = { name: f.get("name").trim().slice(0, 16), avatar: f.get("avatar") || "peach", habit, habitIcon: icon, unit: f.get("unit"), time: f.get("time") || "afterschool" };
-  if (ui.editId) { const m = byId(ui.editId); if (m.goal !== goal) m.startGoal = goal; Object.assign(m, vals, { goal }); }
-  else { const m = newMember(Object.assign(vals, { goal, startGoal: goal })); S.members.push(m); ui.who = m.id; }
-  ui.sheet = null; save(); render();
+  if (ev.target.id === "habitForm") {
+    const M = byId(ui.who), v = readHabit(f);
+    if (ui.editHabit) { const h = cur(M); if (h.goal !== v.goal) h.startGoal = v.goal; Object.assign(h, v); toast("Habit saved"); }
+    else if (M.habits.length < MAX_HABITS) { M.habits.push(newHabit(v)); link(M); M.hi = M.habits.length - 1; toast(`${v.habit} added! ${M.habits.length} of ${MAX_HABITS} habits`); }
+    ui.sheet = null; ui.flow = null; save(); render(); return;
+  }
+  const vals = { name: f.get("name").trim().slice(0, 16), avatar: f.get("avatar") || "peach" };
+  if (ui.editId) Object.assign(byId(ui.editId), vals);
+  else { const m = newMember(Object.assign(vals, readHabit(f))); S.members.push(m); ui.who = m.id; }
+  ui.sheet = null; save(); render(); maybeTour();
 });
 document.addEventListener("input", ev => { if (ev.target.id === "mkPrompt" && ui.mk) ui.mk.prompt = ev.target.value; if (ev.target.id === "bname" && ui.mk) ui.mk.draft.name = ev.target.value.trim().slice(0, 12); if (ev.target.id === "thPrompt" && ui.themeDraft) ui.themeDraft.text = ev.target.value; });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && ui.sheet) { ui.sheet = null; render(); }
@@ -1658,7 +1943,7 @@ function loadSample() {
   for (let off = -13; off <= -1; off++) {
     const day = keyFor(off);
     for (const p of people) {
-      const m = p.m;
+      const m = cur(p.m);
       if (rng() < 0.06) continue;                       // forgot to check in that day
       const pr = m.pending ? (p.eff[m.pending.sid] ?? 0.5) : p.base;
       const done = rng() < pr;
@@ -1673,6 +1958,21 @@ function loadSample() {
       }
     }
   }
+  // Mia's 2nd habit, simulated AFTER the first ones so the original sample stays the same
+  const rng2 = mulberry32(77);
+  const extra = { h: newHabit({ habit: "Sleep on time", habitIcon: "moon", unit: "min", goal: 10, time: "evening" }),
+    base: 0.55, reasons: { busy: 0.5, boring: 0.3, forgot: 0.2 }, eff: { move: 0.8, shrink: 0.6, split: 0.5, anchor: 0.7, alarm: 0.6, buddy: 0.5, choice: 0.5, reward: 0.7, team: 0.6 } };
+  people[0].m.habits.push(extra.h); link(people[0].m);
+  for (let off = -13; off <= -1; off++) {
+    const day = keyFor(off), h = extra.h;
+    if (rng2() < 0.06) continue;
+    const pr = h.pending ? (extra.eff[h.pending.sid] ?? 0.5) : extra.base;
+    if (rng2() < pr) checkIn(h, day, true, null, rng2);
+    else { const e = checkIn(h, day, false, weighted2(extra.reasons), rng2); const st = STRATS[e.sid];
+      acceptStrategy(h, day, st.action === "move" ? "afterschool" : st.action === "anchor" ? ANCHORS[3] : undefined); }
+    updateBonus(people[0].m, day);
+  }
+  function weighted2(obj) { let r = rng2(), acc = 0; for (const [k, w] of Object.entries(obj)) { acc += w; if (r < acc) return k; } return Object.keys(obj)[0]; }
   people[0].m.inbox.push({ from: "Mom", text: CHEERS[0], day: keyFor(-1) });
   people[1].m.inbox.push({ from: "Mia", text: CHEERS[2], day: keyFor(-1) });
   people[0].m.sent = 3; people[2].m.sent = 2;
@@ -1687,6 +1987,7 @@ function loadSample() {
 }
 
 render();
+showSplash();
 </script>
 </body>
 </html>
