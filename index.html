@@ -385,6 +385,12 @@ const palVars = k => { const p = PAL[k] || PAL.sky; return `--l:${p[0]};--m:${p[
 const W = "#fff";
 const hi = (d, o = .55) => `<path d="${d}" fill="${W}" opacity="${o}"/>`;
 const ARTS = {
+  plate: (A, B, L, M, D) => `<ellipse cx="30" cy="40" rx="25" ry="13" fill="${B}"/><ellipse cx="30" cy="37" rx="25" ry="13" fill="${A}"/><ellipse cx="30" cy="37" rx="15" ry="7.5" fill="${W}" opacity=".55"/><circle cx="48" cy="15" r="6" fill="${W}" opacity=".85" stroke="${M}" stroke-width="1.5"/><circle cx="56" cy="26" r="3.6" fill="${W}" opacity=".85" stroke="${M}" stroke-width="1.5"/><circle cx="39" cy="9" r="3" fill="${W}" opacity=".85" stroke="${M}" stroke-width="1.5"/>`,
+  table: (A, B, L, M, D) => `<rect x="6" y="31" width="52" height="8" rx="4" fill="${B}"/><rect x="12" y="39" width="5" height="17" rx="2" fill="${D}"/><rect x="47" y="39" width="5" height="17" rx="2" fill="${D}"/><ellipse cx="32" cy="27" rx="12" ry="4.6" fill="${A}"/><ellipse cx="32" cy="26" rx="6.5" ry="2.4" fill="${W}" opacity=".6"/><rect x="14" y="13" width="2.8" height="16" rx="1.4" fill="${M}"/><path d="M12 13v5a3 3 0 0 0 7 0v-5" stroke="${M}" stroke-width="1.6" fill="none"/><path d="M46 13q5 4 0 16z" fill="${M}"/>`,
+  trashbin: (A, B, L, M, D) => `<rect x="13" y="17" width="38" height="6" rx="3" fill="${D}"/><rect x="26" y="11" width="12" height="7" rx="2.5" fill="${D}"/><path d="M16 25h32l-3 29a4 4 0 0 1-4 3.5H23a4 4 0 0 1-4-3.5z" fill="${A}"/><path d="M26 31v20M32 31v20M38 31v20" stroke="${M}" stroke-width="2.6" stroke-linecap="round"/>`,
+  bed: (A, B, L, M, D) => `<rect x="6" y="19" width="7" height="36" rx="3" fill="${D}"/><rect x="51" y="34" width="7" height="21" rx="3" fill="${D}"/><rect x="8" y="34" width="48" height="12" rx="4" fill="${W}" opacity=".9"/><rect x="14" y="26" width="15" height="10" rx="5" fill="${W}"/><path d="M27 30h27a3 3 0 0 1 3 3v13H27z" fill="${A}"/><rect x="8" y="46" width="48" height="5" rx="2" fill="${B}"/>`,
+  tooth: (A, B, L, M, D) => `<path d="M19 12c5-3 9 1 13 1s8-4 13-1c7 4 6 14 3 22-2 6-2 18-6 19-3 1-4-12-10-12s-7 13-10 12c-4-1-4-13-6-19-3-8-4-18 3-22z" fill="${A}" stroke="${M}" stroke-width="2"/>${hi("M23 17q4-2 7 1q-4 0-6 4z", .8)}<path d="M52 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${L}" stroke="${M}" stroke-width="1"/>`,
+  bulb: (A, B, L, M, D) => `<circle cx="32" cy="25" r="16" fill="${A}"/><rect x="25" y="39" width="14" height="9" rx="2" fill="${B}"/><rect x="26.5" y="49" width="11" height="5" rx="2.5" fill="${D}"/><path d="M27 29q5-8 10 0" stroke="${W}" stroke-width="2.5" fill="none" stroke-linecap="round"/>${hi("M22 18q4-6 10-6q-7 3-8 9z", .7)}`,
   book: (A, B, L, M, D) => `<path d="M7 49 q12.5-6 25 0 q12.5-6 25 0 v4 q-12.5-6-25 0 q-12.5-6-25 0z" fill="${D}"/><path d="M8 16 q12-7 24 0 v32 q-12-7-24 0z" fill="${A}"/><path d="M56 16 q-12-7-24 0 v32 q12-7 24 0z" fill="${B}"/><path d="M13 24 q7-2 14 0M13 31 q7-2 14 0M13 38 q7-2 14 0M37 24 q7-2 14 0M37 31 q7-2 14 0M37 38 q5-1.5 9 0" stroke="${W}" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/>`,
   pencil: (A, B, L, M, D) => `<g transform="rotate(38 32 32)"><rect x="25" y="4" width="14" height="40" rx="4" fill="${B}"/><rect x="25" y="4" width="6" height="40" rx="3" fill="${W}" opacity=".35"/><rect x="25" y="2" width="14" height="8" rx="4" fill="${L}"/><path d="M25 44h14l-7 14z" fill="#FFE3BF"/><path d="M29.5 53h5l-2.5 5z" fill="${D}"/></g>`,
   music: (A, B, L, M, D) => `<path d="M26 16 L54 9 v9 L26 25z" fill="${A}"/><rect x="26" y="16" width="5.5" height="31" rx="2.5" fill="${B}"/><rect x="49" y="9" width="5.5" height="31" rx="2.5" fill="${B}"/><ellipse cx="21" cy="47" rx="10" ry="8" fill="${B}"/><ellipse cx="44" cy="40" rx="10" ry="8" fill="${B}"/>${hi("M15 44 q3-4 8-3 q-5 1-6 5z")}${hi("M38 37 q3-4 8-3 q-5 1-6 5z")}`,
@@ -475,13 +481,69 @@ const TIMES = {
   morning:     { label: "Morning",      art: "sun",      pal: "lemon", phrase: "in the morning" },
   afterschool: { label: "After school", art: "backpack", pal: "peach", phrase: "after school" },
   evening:     { label: "Evening",      art: "moon",     pal: "indigo", phrase: "in the evening" },
+  dinner:      { label: "Dinner time",  art: "plate",    pal: "rose",   phrase: "at dinner time" },
+  night:       { label: "Bedtime",      art: "sleepy",   pal: "lilac",  phrase: "at bedtime" },
 };
 const ANCHORS = ["after breakfast", "after I get home", "after dinner", "after brushing my teeth"];
-const UNITS = { min: "minutes", pages: "pages", times: "times" };
+const UNITS = { min: "minutes", pages: "pages", times: "times", task: "just get it done", bedtime: "bedtime", limit: "max minutes" };
 const HABITS = [ // [illustration, name, palette]
-  ["book", "Read", "sky"], ["pencil", "Homework on time", "lemon"], ["music", "Practice music", "lilac"],
+  ["book", "Read", "sky"], ["bulb", "Study", "lemon"], ["pencil", "Homework on time", "peach"], ["music", "Practice music", "lilac"],
   ["shoe", "Exercise", "mint"], ["moon", "Sleep on time", "indigo"], ["phone", "Less screen time", "aqua"],
+  ["plate", "Wash the dishes", "aqua"], ["table", "Set the table", "peach"], ["trashbin", "Take out the trash", "mint"],
+  ["bed", "Make your bed", "lilac"], ["tooth", "Brush your teeth", "sky"],
 ];
+// Each habit gets its own kind of goal and its own sensible times of day.
+// kind: amount (minutes/pages), count (times a day), task (just get it done), bedtime (in bed by a time), limit (screen time max)
+const ALL_TIMES = ["morning", "afterschool", "evening", "night"];
+const HCFG = {
+  "Read":               { kind: "amount", units: ["min", "pages"], goal: 20, times: ["morning", "afterschool", "evening", "night"] },
+  "Study":              { kind: "amount", units: ["min"], goal: 20, times: ["morning", "afterschool", "evening"] },
+  "Homework on time":   { kind: "task", times: ["afterschool", "evening"] },
+  "Practice music":     { kind: "amount", units: ["min"], goal: 15, times: ["morning", "afterschool", "evening"] },
+  "Exercise":           { kind: "amount", units: ["min"], goal: 20, times: ["morning", "afterschool", "evening"] },
+  "Sleep on time":      { kind: "bedtime", goal: 1290, times: ["night"] },
+  "Less screen time":   { kind: "limit", goal: 60, times: ["afterschool", "evening"] },
+  "Wash the dishes":    { kind: "task", times: ["morning", "dinner"] },
+  "Set the table":      { kind: "task", times: ["dinner"] },
+  "Take out the trash": { kind: "task", times: ["morning", "afterschool", "evening"] },
+  "Make your bed":      { kind: "task", times: ["morning"] },
+  "Brush your teeth":   { kind: "count", units: ["times"], goal: 2, max: 3, times: ["morning", "night"] },
+};
+const kindOfUnit = u => u === "task" ? "task" : u === "times" ? "count" : u === "bedtime" ? "bedtime" : u === "limit" ? "limit" : "amount";
+const cfgOf = h => HCFG[h.habit] || { kind: kindOfUnit(h.unit), units: ["min", "pages", "times", "task"], goal: 10, times: ALL_TIMES, custom: true };
+const kindOf = h => HCFG[h.habit] ? HCFG[h.habit].kind : kindOfUnit(h.unit);
+const unitsFor = cf => cf.custom ? cf.units : cf.kind === "task" ? ["task"] : cf.kind === "bedtime" ? ["bedtime"] : cf.kind === "limit" ? ["limit"] : cf.units;
+const timesFor = h => cfgOf(h).times;
+const clock = v => { const h = Math.floor(v / 60) % 24, m = v % 60; return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`; };
+function goalText(h, g = h.goal) {
+  if (h.unit === "task") return "Get it done";
+  if (h.unit === "bedtime") return `In bed by ${clock(g)}`;
+  if (h.unit === "limit") return `Max ${g} min`;
+  if (h.unit === "times") return `${g} time${g === 1 ? "" : "s"} a day`;
+  return `${g} ${h.unit === "min" ? "min" : UNITS[h.unit]}`;
+}
+function goalRange(h) { const k = kindOf(h); return h.unit === "bedtime" ? [1080, 1440] : h.unit === "task" ? [1, 1] : h.unit === "limit" ? [15, 300] : h.unit === "times" ? [1, (cfgOf(h).max || 10)] : [1, 300]; }
+function defaultsFor(name) {
+  const cf = HCFG[name] || cfgOf({ habit: name, unit: "min" }), unit = unitsFor(cf)[0];
+  return { habit: name, habitIcon: (HABITS.find(x => x[1] === name) || ["star"])[0], unit, goal: unit === "task" ? 1 : (cf.goal || 10), time: cf.times[0] };
+}
+// fixes that make sense for each kind of habit (same reasons, different fixes)
+const SUBS = { task: { shrink: "firstpart", split: "timer" }, bedtime: { shrink: "winddown", split: "screensoff", move: "routine" }, limit: { shrink: "swap", split: "zones" }, count: { split: "ready" } };
+function stratIds(h, reason) {
+  const sub = SUBS[kindOf(h)] || {}, out = [];
+  for (let id of REASONS[reason].ids) {
+    id = sub[id] || id;
+    if (id === "move" && timesFor(h).length < 2) id = "ready";
+    if (id === "shrink" && h.goal <= goalRange(h)[0]) id = "firstpart";
+    if (out.includes(id)) id = ["steps", "ready", "timer", "firstpart", "reward"].find(x => !out.includes(x));
+    out.push(id);
+  }
+  return out;
+}
+function anchorsFor(h) {
+  if (kindOf(h) === "bedtime") return ["after dinner", "after brushing my teeth", "after my shower"];
+  return ANCHORS.filter(a => !(/teeth/i.test(h.habit) && /teeth/.test(a)) && !(/dishes|table/i.test(h.habit) && /dinner/.test(a) && false));
+}
 const habitPal = m => (HABITS.find(h => h[1] === m.habit) || [])[2] || "rose";
 const AVATARS = ["peach", "sky", "mint", "lilac", "rose", "aqua", "lemon", "indigo"]; // avatar colours
 const avatar = (m, cls = "") => m.buddy ? `<span class="av bud ${cls}" aria-hidden="true">${buddySVG(m.buddy)}</span>` : `<span class="av ${cls}" style="--a:${(PAL[m.avatar] || PAL.sky)[1]};--b:${(PAL[m.avatar] || PAL.sky)[2]}" aria-hidden="true">${esc((m.name || "?").trim().charAt(0).toUpperCase() || "?")}</span>`;
@@ -489,19 +551,28 @@ const CHEERS = ["You got this!", "Proud of you!", "Comeback time!", "Let's do it
 
 const unitShort = m => m.unit === "min" ? "min" : UNITS[m.unit];
 const shrunk = m => Math.max(m.unit === "min" ? 5 : 1, Math.round(m.goal / 2));
-const stepUp = m => m.unit === "times" ? 1 : 5;
+const stepUp = m => m.unit === "limit" ? -15 : m.unit === "times" ? 1 : 5;
+const canLevel = m => m.unit === "limit" ? m.goal - 15 >= 15 : m.unit === "times" ? m.goal < (cfgOf(m).max || 10) : m.unit === "min" || m.unit === "pages";
 
 const STRATS = {
   anchor: { name: "Link it",          art: "link",     pal: "lilac",  action: "anchor", tip: m => `Do your habit right after something you already do every day. Pick one:` },
   alarm:  { name: "Set a reminder",   art: "bell",     pal: "lemon",  action: "tip",    tip: m => `Put a sticky note or an alarm where you'll see it ${TIMES[m.time].phrase}.` },
   buddy:  { name: "Buddy check",      art: "people",   pal: "rose",   action: "tip",    tip: m => `Ask a teammate to send you a cheer ${TIMES[m.time].phrase} as a reminder.` },
   move:   { name: "Move the time",    art: "calendar", pal: "peach",  action: "move",   tip: m => `${TIMES[m.time].label} isn't working. Pick a time that's less busy:` },
-  shrink: { name: "Make it tiny",     art: "sprout",   pal: "mint",   action: "shrink", tip: m => `Change your goal from ${m.goal} to ${shrunk(m)} ${unitShort(m)}. Small wins still build the habit.` },
+  shrink: { name: "Make it tiny",     art: "sprout",   pal: "mint",   action: "shrink", tip: m => `Change your goal from ${goalText(m)} to ${goalText(m, shrunk(m))}. Small wins still build the habit.` },
   split:  { name: "Split it in two",  art: "split",    pal: "aqua",   action: "tip",    tip: m => `Do half now and half later — about ${Math.max(1, Math.round(m.goal / 2))} ${unitShort(m)} each time.` },
-  steps:  { name: "Just start",       art: "steps",    pal: "sky",    action: "tip",    tip: m => `Only promise yourself the first 2 minutes. Starting is the hardest part.` },
-  choice: { name: "Switch it up",     art: "dice",     pal: "lilac",  action: "tip",    tip: m => `Keep the habit, change how you do it: a new book, a new song, a new spot.` },
+  steps:  { name: "Just start",       art: "steps",    pal: "sky",    action: "tip",    tip: m => kindOf(m) === "bedtime" ? `Just put your pajamas on. That's the only promise. The rest gets easier.` : `Only promise yourself the first 2 minutes. Starting is the hardest part.` },
+  choice: { name: "Switch it up",     art: "dice",     pal: "lilac",  action: "tip",    tip: m => ({ task: `Make it fun: put on music, or race a family member to finish first.`, bedtime: `Try something new in bed, like a calm book or quiet music.`, limit: `Find a new thing you like that isn't a screen, like drawing, Lego or shooting hoops.`, count: `Try a new toothpaste flavor or a 2-minute song while you do it.` })[kindOf(m)] || `Keep the habit, change how you do it: a new book, a new song, a new spot.` },
   reward: { name: "Reward after",     art: "gift",     pal: "rose",   action: "tip",    tip: m => `Pick a small treat you get right after you finish.` },
   team:   { name: "Do it together",   art: "people",   pal: "sky",    action: "tip",    tip: m => `Do it at the same time as a teammate.` },
+  firstpart:  { name: "Start with one part", art: "sprout", pal: "mint", action: "tip", tip: m => `Just do the first small part, like one plate, one corner, or one page. Once you start, finishing is easier.` },
+  timer:      { name: "Beat the timer",   art: "clock",    pal: "aqua",   action: "tip",    tip: m => `Set a 5-minute timer and race to finish before it rings.` },
+  winddown:   { name: "Wind down early",  art: "sleepy",   pal: "lilac",  action: "tip",    tip: m => `Start getting ready 15 minutes early, at ${clock(m.goal - 15)}: pajamas, teeth, lights low.` },
+  screensoff: { name: "Screens off early", art: "phone",   pal: "aqua",   action: "tip",    tip: m => `Put screens away 30 minutes before bed, by ${clock(m.goal - 30)}. Your brain falls asleep faster.` },
+  routine:    { name: "Same routine",     art: "loop",     pal: "sky",    action: "tip",    tip: m => `Do the same 3 steps every night: pajamas, brush teeth, then read or rest.` },
+  swap:       { name: "Swap one show",    art: "dice",     pal: "lemon",  action: "tip",    tip: m => `Swap just one screen time today for something else you like, like drawing or playing outside.` },
+  zones:      { name: "Screen-free spots", art: "target",  pal: "rose",   action: "tip",    tip: m => `Keep screens out of your bedroom and away from the dinner table.` },
+  ready:      { name: "Set it up early",  art: "backpack", pal: "peach",  action: "tip",    tip: m => `Get what you need ready ahead of time, so it's right there when it's time.` },
 };
 
 /* ---------- dates ---------- */
@@ -945,14 +1016,22 @@ async function designBuddy(text, step, variant = 0) {
 /* ---------- profile codes (friends without a server) ---------- */
 const B32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ", NAMECH = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz -";
 const BUDDY_BITS = [["s", 3], ["c1", 5], ["c2", 5], ["hc", 5], ["bc", 5], ["ec", 5], ["ac", 5], ["e", 3], ["m", 2], ["h", 4], ["f", 2], ["b", 3], ["p", 3], ["a", 2]];
+// week number since Jan 5 2026 (a Monday), so a friend's code can say which week its progress is from
+function weekNo(key = keyFor(0)) { const [y, m, d] = key.split("-").map(Number); return Math.max(0, Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(2026, 0, 5)) / 6048e5)) & 4095; }
+function myWeek(m) { // done days this week and current streak, for a friend's code
+  const v = dayView(m), offs = weekOffsets().filter(o => o <= 0);
+  return { wk: weekNo(), wd: offs.filter(o => v.log[keyFor(o)]?.done).length, st: Math.min(127, streak(v)) };
+}
 function encodeProfile(m) {
   const bits = [], put = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
-  put(1, 3);
+  const prog = m.habits ? myWeek(m) : m.prog;
+  put(prog ? 2 : 1, 3);
   const nm = [...(m.name || "")].map(c => NAMECH.indexOf(c)).filter(i => i >= 0).slice(0, 10);
   put(nm.length, 4); nm.forEach(i => put(i, 6));
   const b = Object.assign(defaultBuddy(), m.buddy); BUDDY_BITS.forEach(([k, n]) => put(b[k] | 0, n));
   const h = m.home; put(Math.max(0, THEME_KEYS.indexOf(h.theme)), 3); put(h.seed & 4095, 12); put(Math.min(31, h.opened | 0), 5);
   if (h.theme === "custom") { const c = h.custom; put(c.base, 3); put(c.wall, 5); put(c.floor, 5); for (let i = 0; i < 4; i++) put(Math.max(0, ITEM_KEYS.indexOf(c.props[i])), 6); }
+  if (prog) { put(prog.wk & 4095, 12); put(Math.min(7, prog.wd), 3); put(Math.min(127, prog.st), 7); }
   let sum = 0; for (let i = 0; i < bits.length; i += 8) { let v = 0; for (let j = 0; j < 8; j++) v = v * 2 + (bits[i + j] || 0); sum = (sum + v) & 255; } put(sum, 8);
   while (bits.length % 5) bits.push(0);
   let s = ""; for (let i = 0; i < bits.length; i += 5) { let v = 0; for (let j = 0; j < 5; j++) v = v * 2 + bits[i + j]; s += B32[v]; }
@@ -963,14 +1042,15 @@ function decodeProfile(code) {
   const bits = []; for (const ch of s) { const v = B32.indexOf(ch); if (v < 0) return null; for (let i = 4; i >= 0; i--) bits.push((v >> i) & 1); }
   let pos = 0; const get = n => { if (pos + n > bits.length) throw new Error("short"); let v = 0; for (let i = 0; i < n; i++) v = v * 2 + bits[pos++]; return v; };
   try {
-    if (get(3) !== 1) return null;
+    const ver = get(3); if (ver !== 1 && ver !== 2) return null;
     const n = get(4); let name = ""; for (let i = 0; i < n; i++) name += NAMECH[get(6)];
     const buddy = {}; BUDDY_BITS.forEach(([k, nb]) => buddy[k] = get(nb));
     const theme = THEME_KEYS[get(3)] || "room", seed = get(12), opened = get(5);
     let custom = null; if (theme === "custom") { custom = { base: get(3), wall: get(5), floor: get(5), props: [] }; for (let i = 0; i < 4; i++) custom.props.push(ITEM_KEYS[get(6)] || "star"); }
+    const prog = ver === 2 ? { wk: get(12), wd: get(3), st: get(7) } : null;
     const end = pos; let sum = 0; for (let i = 0; i < end; i += 8) { let v = 0; for (let j = 0; j < 8; j++) v = v * 2 + (i + j < end ? bits[i + j] : 0); sum = (sum + v) & 255; }
     if (get(8) !== sum) return null;
-    return { name, buddy, home: { theme, seed, opened, custom } };
+    return { name, buddy, home: { theme, seed, opened, custom }, prog };
   } catch (e) { return null; }
 }
 
@@ -1008,7 +1088,11 @@ function migrate(i, m) {
     if (typeof h.habit !== "string") h.habit = "My habit";
     if (!ARTS[h.habitIcon]) h.habitIcon = (HABITS.find(x => x[1] === h.habit) || [])[0] || "star";
     if (!UNITS[h.unit]) h.unit = "min"; if (!TIMES[h.time]) h.time = "afterschool";
-    h.goal = Math.max(1, Math.min(300, +h.goal || 10)); h.startGoal = Math.max(1, Math.min(300, +h.startGoal || h.goal));
+    const cf = cfgOf(h), us = unitsFor(cf);
+    if (!us.includes(h.unit)) { h.unit = us[0]; h.goal = h.unit === "task" ? 1 : (cf.goal || 10); h.startGoal = h.goal; }
+    if (!cf.times.includes(h.time)) h.time = cf.times[0];
+    const [lo, hi2] = goalRange(h), dg = h.unit === "task" ? 1 : (cf.goal || 10);
+    h.goal = Math.max(lo, Math.min(hi2, +h.goal || dg)); h.startGoal = Math.max(lo, Math.min(hi2, +h.startGoal || h.goal));
     if (typeof h.anchor !== "string") h.anchor = "";
     if (!h.log || typeof h.log !== "object") h.log = {};
     for (const [k, e] of Object.entries(h.log)) if (!/^\d{4}-\d\d-\d\d$/.test(k) || !e || (!e.done && (!REASONS[e.reason] || !STRATS[e.sid])) || (e.after && !STRATS[e.after.sid])) delete h.log[k];
@@ -1071,8 +1155,8 @@ function scoreOf(m, reason, sid) {
   return { sid, own, fam, score: (wins + 1) / (tries + 2) };
 }
 function pickStrategy(m, reason, exclude = [], rng = Math.random) {
-  let ids = REASONS[reason].ids.filter(id => !exclude.includes(id));
-  if (!ids.length) ids = REASONS[reason].ids.slice();
+  let ids = stratIds(m, reason).filter(id => !exclude.includes(id));
+  if (!ids.length) ids = stratIds(m, reason);
   // shuffle first so ties are broken fairly
   ids = ids.map(id => [rng(), id]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   const scored = ids.map(id => scoreOf(m, reason, id)).sort((a, b) => b.score - a.score);
@@ -1109,7 +1193,7 @@ function checkIn(m, day, done, reason, rng = Math.random) {
 }
 function anotherStrategy(m, day) {
   const e = m.log[day]; if (!e || e.done) return;
-  const ids = REASONS[e.reason].ids;
+  const ids = stratIds(m, e.reason);
   let left = ids.filter(id => !e.shown.includes(id));
   if (!left.length) { e.shown = [e.sid]; left = ids.filter(id => id !== e.sid); }
   const pick = pickStrategy(m, e.reason, ids.filter(id => !left.includes(id)));
@@ -1118,7 +1202,7 @@ function anotherStrategy(m, day) {
 }
 function acceptStrategy(m, day, choice) {
   const e = m.log[day]; const st = STRATS[e.sid];
-  if (st.action === "shrink") { e.change = `Goal: ${m.goal} → ${shrunk(m)} ${unitShort(m)}`; m.goal = shrunk(m); }
+  if (st.action === "shrink") { e.change = `Goal: ${goalText(m)} → ${goalText(m, shrunk(m))}`; m.goal = shrunk(m); }
   if (st.action === "move" && choice) { e.change = `Time: ${TIMES[m.time].label} → ${TIMES[choice].label}`; m.time = choice; }
   if (st.action === "anchor" && choice) { e.change = `Linked: ${choice}`; m.anchor = choice; }
   e.accepted = true;
@@ -1235,7 +1319,7 @@ function patterns(m) { // returns [{art, pal, html}]
 }
 
 function levelUpOffer(m, day) {
-  if (!m.log[day]?.done) return false;
+  if (!m.log[day]?.done || !canLevel(m)) return false;
   for (let i = 0; i < 3; i++) if (!m.log[addDays(day, -i)]?.done) return false;
   if (m.levelOfferDay && m.levelOfferDay > addDays(day, -3)) return m.levelOfferDay === day && !m.levelAnswered;
   return true;
@@ -1266,7 +1350,10 @@ function render() {
   $app.innerHTML = header() + ({ today: viewToday, team: viewTeam, brain: viewBrain, results: viewResults }[ui.tab])();
   $tabs.innerHTML = `<div class="in">${NAV.map(([id, i, l]) =>
     `<button data-act="tab" data-v="${id}" aria-label="${l}" ${ui.tab === id ? 'aria-current="page"' : ""}>${ic(i)}<span class="l">${l}</span></button>`).join("")}</div>`;
+  const old = $layer.querySelector(".sheet"), top = old ? old.scrollTop : 0, kind = $layer.dataset.kind;
   $layer.innerHTML = ui.sheet ? sheet() : "";
+  const nw = $layer.querySelector(".sheet"); if (nw && kind === ui.sheet) nw.scrollTop = top;
+  $layer.dataset.kind = ui.sheet || "";
 }
 function greeting() { const h = new Date().getHours(); return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; }
 function header() {
@@ -1352,7 +1439,7 @@ function viewToday() {
   h += homeCard(M) + habitBar(M);
   // hero habit card
   h += `<section class="img hero" style="${palVars(hp)}" aria-label="${esc(m.name)}'s habit">${pic(m.habitIcon, hp)}
-    <div class="tag"><button class="pill" data-act="editHabit" aria-label="Edit this habit">${ic("edit")} Edit</button><span class="pill">${ic("target")} ${m.goal} ${unitShort(m)}</span><span class="pill">${ic("clock")} ${TIMES[m.time].label}</span>${m.anchor ? `<span class="pill">${ic("link")} ${esc(m.anchor)}</span>` : ""}</div>
+    <div class="tag"><button class="pill" data-act="editHabit" aria-label="Edit this habit">${ic("edit")} Edit</button><span class="pill">${ic("target")} ${esc(goalText(m))}</span><span class="pill">${ic("clock")} ${TIMES[m.time].label}</span>${m.anchor ? `<span class="pill">${ic("link")} ${esc(m.anchor)}</span>` : ""}</div>
     <div class="glassbar"><div class="t"><small>${esc(m.name)}'s habit</small><b>${esc(m.habit)}</b></div>
       <span class="pill amber">${ic("flame")} ${streak(m)} day${streak(m) === 1 ? "" : "s"}</span></div>
   </section>`;
@@ -1389,14 +1476,14 @@ function viewToday() {
       if (m.levelOfferDay !== day) { m.levelOfferDay = day; m.levelAnswered = false; save(); }
       h += `<section class="card levelup"><div class="row" style="align-items:flex-start"><div class="img thumb" style="${palVars("lemon")}">${art("rocket", "lemon")}</div><div>
         <h3 style="margin:0 0 4px">3 days in a row! Ready to level up?</h3>
-        <p class="small" style="margin:0 0 10px">The AI suggests <b>${m.goal} → ${m.goal + stepUp(m)} ${unitShort(m)}</b>. Only if it feels right!</p>
+        <p class="small" style="margin:0 0 10px">The AI suggests <b>${esc(goalText(m))} → ${esc(goalText(m, m.goal + stepUp(m)))}</b>. Only if it feels right!</p>
         <div class="row wrap"><button class="btn primary" data-act="levelUp">Level up</button><button class="btn ghost" data-act="levelNo">Not yet</button></div></div></div></section>`;
     }
-    h += `<button class="link" data-act="undo">${ic("undo", "sm")} Change today's answer</button>`;
+    h += lockNote();
   } else {
     h += `<div style="height:14px"></div>` + coachCard(m, e);
     if (nextHabit(M) >= 0) h += `<button class="btn ghost block" style="margin-top:10px" data-act="pickHabit" data-v="${nextHabit(M)}">Next habit: ${esc(M.habits[nextHabit(M)].habit)} ${ic("right", "sm")}</button>`;
-    h += `<button class="link" data-act="undo">${ic("undo", "sm")} Change today's answer</button>`;
+    h += lockNote();
   }
   const got = earned(M);
   h += `<div class="sechead"><h2>Badges</h2><span class="small muted" style="font-weight:700">${got.length} of ${BADGES.length}</span></div>
@@ -1417,8 +1504,8 @@ function coachCard(m, e) {
   const st = STRATS[e.sid], r = REASONS[e.reason];
   let actions = "";
   if (!e.accepted) {
-    if (st.action === "move") actions = `<div class="opts" role="group" aria-label="New time">${Object.entries(TIMES).filter(([k]) => k !== m.time).map(([k, t]) => `<button class="opt" data-act="accept" data-v="${k}">${t.label}</button>`).join("")}</div>`;
-    else if (st.action === "anchor") actions = `<div class="opts" role="group" aria-label="Link it to">${ANCHORS.map(a => `<button class="opt" data-act="accept" data-v="${esc(a)}">${esc(a)}</button>`).join("")}</div>`;
+    if (st.action === "move") actions = `<div class="opts" role="group" aria-label="New time">${timesFor(m).filter(k => k !== m.time).map(k => [k, TIMES[k]]).map(([k, t]) => `<button class="opt" data-act="accept" data-v="${k}">${t.label}</button>`).join("")}</div>`;
+    else if (st.action === "anchor") actions = `<div class="opts" role="group" aria-label="Link it to">${anchorsFor(m).map(a => `<button class="opt" data-act="accept" data-v="${esc(a)}">${esc(a)}</button>`).join("")}</div>`;
     else actions = `<button class="btn primary block" style="margin-top:14px" data-act="accept">I'll try it tomorrow</button>`;
     actions += `<button class="link" data-act="another">Show me a different fix ${ic("right", "sm")}</button>`;
   } else {
@@ -1430,27 +1517,28 @@ function coachCard(m, e) {
     ${e.accepted && st.action === "shrink" ? "" : `<p style="margin:0;font-weight:600">${esc(st.tip(m))}</p>`}
     <div class="why">${ic("info")}<div>${explain(m, e)}</div></div>
     ${actions}
-    <div class="strip" aria-label="Fixes the AI can choose for ${r.label}">${r.ids.map(id => `<div class="img mini ${id === e.sid ? "on" : ""}" style="${palVars(STRATS[id].pal)}" title="${STRATS[id].name}">${art(STRATS[id].art, STRATS[id].pal)}</div>`).join("")}
+    <div class="strip" aria-label="Fixes the AI can choose for ${r.label}">${stratIds(m, e.reason).map(id => `<div class="img mini ${id === e.sid ? "on" : ""}" style="${palVars(STRATS[id].pal)}" title="${STRATS[id].name}">${art(STRATS[id].art, STRATS[id].pal)}</div>`).join("")}
       <span class="small muted" style="align-self:center;margin-left:4px">+${e.pts} points for an honest check-in</span></div>
   </section>`;
 }
 
 
+const lockNote = () => `<p class="small muted" style="display:flex;gap:6px;align-items:center;justify-content:center;margin:12px 4px 0">${ic("shield", "sm")} Today's answer is locked in. Check in again tomorrow.</p>`;
 function friendsCard(me) {
   const list = (me.friends || []).map((f, i) => ({ f, i, p: decodeProfile(f.code) })).filter(x => x.p);
   return `<section class="card"><div class="row" style="align-items:flex-start"><div class="img thumb" style="${palVars("aqua")}">${art("people", "aqua")}</div><div style="flex:1;min-width:0">
-    <h3 style="margin:0 0 2px">${esc(me.name)}'s friends</h3><p class="small muted" style="margin:0">Visit a friend's buddy and home space. Friends can only look, not change anything.</p></div></div>
+    <h3 style="margin:0 0 2px">${esc(me.name)}'s friends</h3><p class="small muted" style="margin:0">Friends on <b>their own phones</b> swap codes with you. A code shows their buddy, home space and how many days they did this week. Friends can only look, not change anything.</p></div></div>
     <p class="label" style="margin:14px 0 6px">${esc(me.name)}'s profile code</p>
     <div class="codebox" id="myCode">${encodeProfile(me)}</div>
     <div class="row wrap" style="margin-top:8px"><button class="opt" data-act="copyCode">${ic("copy", "sm")} Copy my code</button><span class="small muted">Give it to a friend you know in real life.</span></div>
     <label class="label" for="friendCode" style="display:block;margin:14px 0 6px">Add a friend by their code</label>
     <div class="row"><input id="friendCode" class="input" placeholder="HC-..." autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn primary" style="padding:13px 18px" data-act="addFriend">Add</button></div>
     ${list.length ? list.map(({ f, i, p }) => `<div class="lrow">${avatar({ buddy: p.buddy }, "")}
-      <div class="t"><b>${esc(p.name)}</b><span>${esc(themeOf(p.home).name)} · ${Math.min(12, p.home.opened)} items · added ${esc(f.added)}</span></div>
+      <div class="t"><b>${esc(p.name)}</b><span>${p.prog ? (p.prog.wk === weekNo() ? `This week: ${p.prog.wd} of ${WEEK_TARGET} days · ${p.prog.st}-day streak` : `Old code from an earlier week. Ask for a new one!`) : "No progress in this code"} · updated ${esc(f.added)}</span></div>
       <button class="go" data-act="visit" data-v="f:${i}" aria-label="Visit ${esc(p.name)}'s home space">${ic("home")}</button>
       <button class="go" data-act="unfriend" data-v="${i}" aria-label="Remove ${esc(p.name)}">${ic("x")}</button></div>`).join("")
       : `<p class="small muted" style="margin:12px 0 0">No friends added yet.</p>`}
-    <p class="small muted" style="margin:10px 0 0">The code holds only a nickname, a buddy and a home space. It never holds habits, miss reasons or points. To see a friend's new items, ask them for a new code.</p></section>`;
+    <p class="small muted" style="margin:10px 0 0">The code holds only a nickname, a buddy, a home space and this week's done days and streak. It never holds habit names, miss reasons or anything private. Swap new codes each week to see each other's progress (paste the new code in again to update).</p></section>`;
 }
 function viewTeam() {
   if (!S.members.length) return viewWelcome();
@@ -1490,7 +1578,7 @@ function viewBrain() {
   if (!S.members.length) return viewWelcome();
   const M = byId(ui.who), m = cur(M);
   const sections = Object.entries(REASONS).map(([rk, r]) => {
-    const rows = r.ids.map(id => { const t = myTally(m, rk, id); return { id, t, s: scoreOf(m, rk, id) }; });
+    const rows = stratIds(m, rk).map(id => { const t = myTally(m, rk, id); return { id, t, s: scoreOf(m, rk, id) }; });
     if (!rows.some(x => x.t.tries > 0)) return "";
     const best = rows.slice().sort((a, b) => b.s.score - a.s.score)[0].id;
     return `<section class="card"><div class="row" style="margin-bottom:6px"><div class="img thumb" style="${palVars(r.pal)};width:46px;height:46px">${art(r.art, r.pal)}</div>
@@ -1536,7 +1624,7 @@ function resultsText(m) {
   const s = memberSummary(m);
   const tried = {}; Object.values(m.coach).forEach(r => Object.entries(r).forEach(([id, t]) => { tried[id] = tried[id] || { tries: 0, wins: 0 }; tried[id].tries += t.tries; tried[id].wins += t.wins; }));
   return [`HabitChamp AI results: ${m.name} (${m.habit})`,
-    `Goal: started ${m.startGoal} ${unitShort(m)}, now ${m.goal} ${unitShort(m)}`,
+    `Goal: started ${goalText(m, m.startGoal)}, now ${goalText(m)}`,
     `Check-ins: ${s.entries.length} | Done: ${s.done} (${pct(s.done, s.entries.length)}%) | Missed: ${s.entries.length - s.done}`,
     `Miss reasons: ${Object.entries(s.reasons).map(([k, n]) => `${REASONS[k].label} ${n}`).join(", ") || "none"}`,
     `AI fixes tried: ${Object.entries(tried).map(([id, t]) => `${STRATS[id].name} ${t.wins}/${t.tries}`).join(", ") || "none yet"}`,
@@ -1639,7 +1727,7 @@ function sheet() {
     <div class="note" style="margin-top:16px">${ic("shield")}<div><b>Privacy:</b> everything stays on this device (and in backup files you download). No accounts, no ads. Use nicknames. Miss reasons are only shown to you and your AI coach's scoreboard. The only thing that goes online is the words you type in the AI Avatar Maker, and only when you tap Design it. Friend codes are shared by you, by hand.</div></div>
     <button class="btn primary block" style="margin-top:16px" data-act="close">Done</button></div></div>`;
   if (ui.sheet === "habit") {
-    const M = byId(ui.who), h = ui.editHabit ? cur(M) : newHabit({ habit: (HABITS.find(x => !M.habits.some(y => y.habit === x[1])) || HABITS[0])[1], habitIcon: (HABITS.find(x => !M.habits.some(y => y.habit === x[1])) || HABITS[0])[0], goal: 10 });
+    const M = byId(ui.who), h = ui.editHabit ? cur(M) : newHabit(defaultsFor((HABITS.find(x => !M.habits.some(y => y.habit === x[1])) || HABITS[0])[1]));
     return `<div class="scrim" data-act="closeScrim"><form class="sheet" id="habitForm" role="dialog" aria-modal="true" aria-labelledby="ht">
       <h2 id="ht">${ui.editHabit ? `Edit ${esc(h.habit)}` : `Add a habit for ${esc(M.name)}`}</h2>
       ${ui.editHabit ? "" : `<div class="note" style="margin-bottom:14px">${ic("info")}<div>You can have up to ${MAX_HABITS} habits (${M.habits.length} now). Each one gets its own AI coach. <b>Tip:</b> add a new habit when your others feel easy, and start it small.</div></div>`}
@@ -1651,7 +1739,8 @@ function sheet() {
   if (ui.sheet === "member") {
     const m = ui.editId ? byId(ui.editId) : newMember({ avatar: AVATARS[S.members.length % AVATARS.length] });
     return `<div class="scrim" data-act="closeScrim"><form class="sheet" id="memberForm" role="dialog" aria-modal="true" aria-labelledby="mt">
-      <h2 id="mt">${ui.editId ? "Edit member" : "Add a teammate"}</h2>
+      <h2 id="mt">${ui.editId ? "Edit member" : "Add someone on this device"}</h2>
+      ${ui.editId ? "" : `<div class="note" style="margin-bottom:14px">${ic("info")}<div>Use this for family members who share <b>this</b> phone or tablet. Friends with their own phones don't go here: swap friend codes on the Team tab instead.</div></div>`}
       <div class="field"><label for="mname">Nickname</label><input id="mname" name="name" class="input" required maxlength="16" value="${esc(m.name)}" placeholder="e.g. Mia" autocomplete="off"></div>
       <div class="field"><span class="label">Colour</span><div class="swatches">${AVATARS.map(a => `<label><input class="sr" type="radio" name="avatar" value="${a}" ${a === m.avatar ? "checked" : ""}>${avatar({ avatar: a, name: m.name || "A" })}<span class="sr">${a}</span></label>`).join("")}</div></div>
       ${ui.editId ? `<p class="small muted">To change ${esc(m.name)}'s habits, use the habit buttons on the Today screen.</p>` : `<p class="label" style="margin-top:4px">First habit</p>` + habitFields(cur(m))}
@@ -1665,11 +1754,39 @@ function habitFields(m) {
   return `<div class="field"><span class="label">Habit</span><div class="pickgrid">${HABITS.map(([i, n, p]) => `<label class="img" style="${palVars(p)}"><input class="sr" type="radio" name="habit" value="${n}" ${m.habit === n ? "checked" : ""}>${pic(i, p)}<span>${n}</span></label>`).join("")}
         <label class="img" style="${palVars("rose")}"><input class="sr" type="radio" name="habit" value="__custom" ${custom ? "checked" : ""}>${pic("star", "rose")}<span>Other</span></label></div>
         <input name="customHabit" class="input" style="margin-top:8px" maxlength="24" placeholder="Other habit (e.g. Draw)" value="${custom ? esc(m.habit) : ""}"></div>
-      <div class="grid2"><div class="field"><label for="mgoal">Daily goal</label><input id="mgoal" name="goal" type="number" min="1" max="300" class="input" value="${m.goal}" required></div>
-        <div class="field"><label for="munit">Unit</label><select id="munit" name="unit" class="input">${Object.entries(UNITS).map(([k, v]) => `<option value="${k}" ${m.unit === k ? "selected" : ""}>${v}</option>`).join("")}</select></div></div>
-      <div class="field"><span class="label">Best time</span><div class="pickgrid">${Object.entries(TIMES).map(([k, t]) => `<label class="img" style="${palVars(t.pal)}"><input class="sr" type="radio" name="time" value="${k}" ${m.time === k ? "checked" : ""}>${pic(t.art, t.pal)}<span>${t.label}</span></label>`).join("")}</div></div>`;
+      <div id="hfDetails">${detailFields(m)}</div>`;
 }
-
+// the goal and time choices are different for each habit
+function detailFields(m) {
+  const cf = cfgOf(m), us = unitsFor(cf), unit = us.includes(m.unit) ? m.unit : us[0], h = { habit: m.habit, unit };
+  const [lo, hi2] = goalRange(h), g = Math.max(lo, Math.min(hi2, +m.goal || cf.goal || 10));
+  const hidden = `<input type="hidden" name="unit" value="${unit}">`;
+  let goal;
+  if (unit === "task" && !cf.custom) goal = hidden + `<input type="hidden" name="goal" value="1"><div class="note" style="margin-bottom:14px">${ic("check")}<div><b>Goal: just get it done.</b> No minutes to count. Check in once it's done.</div></div>`;
+  else if (unit === "bedtime") { const opts = []; for (let v = 1170; v <= 1380; v += 15) opts.push(v);
+    goal = hidden + `<div class="field"><label for="mgoal">In bed by</label><select id="mgoal" name="goal" class="input">${opts.map(v => `<option value="${v}" ${v === g ? "selected" : ""}>${clock(v)}</option>`).join("")}</select></div>`; }
+  else if (unit === "limit") goal = hidden + `<div class="field"><label for="mgoal">Most screen time a day (not counting school work)</label><select id="mgoal" name="goal" class="input">${[30, 45, 60, 90, 120, 180].map(v => `<option value="${v}" ${v === g ? "selected" : ""}>${v} minutes</option>`).join("")}</select></div>`;
+  else if (unit === "times" && !cf.custom) goal = hidden + `<div class="field"><label for="mgoal">Times a day</label><select id="mgoal" name="goal" class="input">${Array.from({ length: cf.max || 3 }, (_, i) => i + 1).map(v => `<option value="${v}" ${v === g ? "selected" : ""}>${v} time${v === 1 ? "" : "s"}</option>`).join("")}</select></div>`;
+  else if (us.length > 1) goal = `<div class="grid2"><div class="field"><label for="mgoal">Daily goal</label><input id="mgoal" name="goal" type="number" min="1" max="300" class="input" value="${g}" required></div>
+        <div class="field"><label for="munit">Unit</label><select id="munit" name="unit" class="input">${us.map(k => `<option value="${k}" ${unit === k ? "selected" : ""}>${UNITS[k]}</option>`).join("")}</select></div></div>`;
+  else goal = hidden + `<div class="field"><label for="mgoal">Daily goal (${UNITS[unit]})</label><input id="mgoal" name="goal" type="number" min="1" max="300" class="input" value="${g}" required></div>`;
+  const ts = cf.times, t = ts.includes(m.time) ? m.time : ts[0];
+  const time = ts.length === 1
+    ? `<input type="hidden" name="time" value="${t}"><div class="field"><span class="label">When</span><p class="small" style="margin:0"><b>${TIMES[t].label}</b>. This habit only fits one time of day.</p></div>`
+    : `<div class="field"><span class="label">Best time</span><div class="pickgrid">${ts.map(k => [k, TIMES[k]]).map(([k, tt]) => `<label class="img" style="${palVars(tt.pal)}"><input class="sr" type="radio" name="time" value="${k}" ${t === k ? "checked" : ""}>${pic(tt.art, tt.pal)}<span>${tt.label}</span></label>`).join("")}</div></div>`;
+  return goal + time;
+}
+document.addEventListener("change", ev => {
+  const f = ev.target.form; if (!f || (f.id !== "habitForm" && f.id !== "memberForm")) return;
+  if (ev.target.name === "habit" || (ev.target.name === "unit" && ev.target.tagName === "SELECT")) {
+    const box = f.querySelector("#hfDetails"); if (!box) return;
+    let d;
+    if (ev.target.name === "unit") { const name = f.querySelector("input[name=habit]:checked")?.value; d = { habit: name === "__custom" ? "__custom" : name, unit: ev.target.value, goal: ev.target.value === "pages" ? 10 : ev.target.value === "times" ? 1 : 10, time: f.querySelector("input[name=time]:checked")?.value }; }
+    else d = ev.target.value === "__custom" ? { habit: "__custom", unit: "min", goal: 10, time: "afterschool" } : defaultsFor(ev.target.value);
+    box.innerHTML = detailFields(d);
+    if (ev.target.value === "__custom") f.querySelector("input[name=customHabit]")?.focus();
+  }
+});
 
 /* ===========================================================
    SPLASH, TUTORIAL, BACKUP
@@ -1718,7 +1835,7 @@ const TOURS = {
     { sel: ".habitbar", title: "Your habits", text: "Tap a habit to switch to it. Tap “Add habit” to work on up to 5 at once. Do them all in one day for an All-Star bonus!" },
     { sel: ".hero", title: "Today's habit", text: "Your goal, your best time and your streak. Tap “Edit” to change the habit." },
     { sel: ".insights", title: "AI insights", text: "The AI predicts your chance of hitting 5 days this week and tracks your points." },
-    { sel: ".checkin", title: "Check in every day", text: "Did it? Tap “I did it!”. Missed it? Tell the AI why, and it picks a fix that matches your reason.", alt: ".donecard, .coach" },
+    { sel: ".checkin", title: "Check in every day", text: "Did it? Tap “I did it!”. Missed it? Tell the AI why, and it picks a fix that matches your reason. Your answer locks in for the day, so be honest!", alt: ".donecard, .coach" },
     { sel: "nav button[data-v=team]", title: "Team", text: "Your family's weekly challenge, cheers and friends." },
     { sel: "nav button[data-v=brain]", title: "AI Coach", text: "See what the AI learned: your patterns and which fixes work best for you." },
     { sel: "nav button[data-v=results]", title: "Results", text: "Your real numbers, ready to copy for a report." },
@@ -1810,6 +1927,9 @@ function burst() {
 function snapshot() { undoSnap = JSON.stringify(S); }
 
 
+let lastKeyboard = 0;
+["focusin", "focusout"].forEach(t => document.addEventListener(t, ev => { if (/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) lastKeyboard = Date.now(); }));
+if (window.visualViewport) visualViewport.addEventListener("resize", () => { lastKeyboard = Date.now(); });
 function keepName() { const el = document.getElementById("bname"); if (el && ui.mk) ui.mk.draft.name = el.value.trim().slice(0, 12); const p = document.getElementById("mkPrompt"); if (p && ui.mk) ui.mk.prompt = p.value; }
 function keepThemeText() { const el = document.getElementById("thPrompt"); if (el && ui.themeDraft) ui.themeDraft.text = el.value; }
 async function runMaker(again) {
@@ -1826,6 +1946,7 @@ async function runMaker(again) {
   } catch (e) { k.steps.push("Something went wrong. Check the internet and try again."); }
   k.busy = false; if (ui.mk === k) render();
 }
+function lockedToday(M) { if (M && cur(M).log[keyFor(0)]) { toast("Today's answer is locked in. Check in again tomorrow."); ui.flow = null; return true; } return false; }
 const act = {
   tab: v => { ui.tab = v; ui.flow = null; window.scrollTo(0, 0); },
   who: v => { ui.who = v; ui.flow = null; if (ui.tab === "team") ui.tab = "today"; },
@@ -1835,7 +1956,10 @@ const act = {
   part: v => { const [p, d] = v.split(":"), n = PART_LIST[p].length, B = ui.mk.draft; B[p] = (B[p] + +d + n) % n; keepName(); },
   slot: v => { ui.slot = v; keepName(); },
   color: v => { ui.mk.draft[ui.slot] = +v; keepName(); },
-  saveBuddy: () => { keepName(); const m = byId(ui.who); m.buddy = ui.mk.draft; ui.mk = null; ui.sheet = null; save(); toast("Buddy saved!"); },
+  saveBuddy: () => { keepName(); const m = byId(ui.who), bn = ui.mk.draft.name;
+    const clash = bn && S.members.find(x => x.id !== m.id && (same(x.buddy?.name, bn) || same(x.name, bn)));
+    if (clash) { toast(`The name ${bn} is already taken. Pick a different buddy name.`); return false; }
+    m.buddy = ui.mk.draft; ui.mk = null; ui.sheet = null; save(); toast("Buddy saved!"); },
   pickTheme: v => { keepThemeText(); ui.themeDraft.theme = v; },
   makeTheme: () => { keepThemeText(); const t = ui.themeDraft.text.trim(); if (!t) { toast("Type a place first"); return; } if (BLOCKED.test(t) || PERSONAL.test(t)) { toast("Let's pick a different idea"); return; } ui.themeDraft.custom = designCustomTheme(t); ui.themeDraft.theme = "custom"; },
   saveTheme: () => { keepThemeText(); const m = byId(ui.who), d = ui.themeDraft; m.home.theme = d.theme; if (d.custom) { m.home.custom = d.custom; m.home.customText = d.text; } ui.sheet = null; save(); toast(`Theme: ${themeOf(m.home).name}`); },
@@ -1845,23 +1969,29 @@ const act = {
   addFriend: () => {
     const me = byId(ui.who), raw = document.getElementById("friendCode").value, p = decodeProfile(raw);
     if (!p) { toast("That code doesn't look right. Check it and try again."); return false; }
-    const code = encodeProfile({ name: p.name, buddy: p.buddy, home: p.home });
-    if (code === encodeProfile(me)) { toast("That's your own code!"); return false; }
+    const code = encodeProfile({ name: p.name, buddy: p.buddy, home: p.home, prog: p.prog });
+    if (same(p.name, me.name) && JSON.stringify(p.buddy) === JSON.stringify(me.buddy)) { toast("That's your own code!"); return false; }
     const i = me.friends.findIndex(f => decodeProfile(f.code)?.name === p.name);
     const entry = { code, added: niceDate(keyFor(0)).split(",").slice(-1)[0].trim() };
-    if (i >= 0) { me.friends[i] = entry; toast(`Updated ${p.name}'s home`); } else { me.friends.push(entry); toast(`${p.name} added as a friend!`); }
+    if (i >= 0) { me.friends[i] = entry; toast(`Updated ${p.name}'s progress and home`); } else { me.friends.push(entry); toast(`${p.name} added as a friend!`); }
     save();
   },
   unfriend: v => { const me = byId(ui.who), p = decodeProfile(me.friends[+v].code); if (confirm(`Remove ${p?.name || "this friend"}?`)) { me.friends.splice(+v, 1); save(); } },
   close: () => { ui.sheet = null; },
-  closeScrim: (v, el, ev) => { if (ev.target === el) ui.sheet = null; else return false; },
+  closeScrim: (v, el, ev) => {
+    if (ev.target !== el) return false;
+    // sheets with typing boxes only close with Save / Cancel / Escape, so a tap that lands
+    // on the backdrop while the phone keyboard opens or closes can't throw your work away
+    if (el.querySelector("textarea, select, input:not([type=radio]):not([type=hidden]):not([type=file])") || Date.now() - lastKeyboard < 800) return false;
+    ui.sheet = null;
+  },
   edit: v => { ui.sheet = "member"; ui.editId = v; },
   remove: v => { const m = byId(v); if (confirm(`Remove ${m.name} and their data?`)) { S.members = S.members.filter(x => x.id !== v); save(); } },
   saveTeam: () => { S.teamName = document.getElementById("tname").value.trim() || "Our Team"; save(); toast("Team name saved"); },
-  done: () => { snapshot(); const M = byId(ui.who); checkIn(cur(M), keyFor(0), true); const b = updateBonus(M, keyFor(0)); save(); burst(); if (b) setTimeout(() => toast(`All-Star day! +${b} bonus points`), 300); },
-  startMiss: () => { ui.flow = "reasons"; },
+  done: () => { const M = byId(ui.who); if (lockedToday(M)) return; snapshot(); checkIn(cur(M), keyFor(0), true); const b = updateBonus(M, keyFor(0)); save(); burst(); if (b) setTimeout(() => toast(`All-Star day! +${b} bonus points`), 300); },
+  startMiss: () => { if (lockedToday(byId(ui.who))) return; ui.flow = "reasons"; },
   cancelFlow: () => { ui.flow = null; },
-  miss: v => { snapshot(); const M = byId(ui.who); checkIn(cur(M), keyFor(0), false, v); updateBonus(M, keyFor(0)); ui.flow = null; save(); },
+  miss: v => { const M = byId(ui.who); if (lockedToday(M) || !REASONS[v]) return; snapshot(); checkIn(cur(M), keyFor(0), false, v); updateBonus(M, keyFor(0)); ui.flow = null; save(); },
   pickHabit: v => { const M = byId(ui.who); M.hi = Math.max(0, Math.min(+v, M.habits.length - 1)); ui.flow = null; save(); window.scrollTo({ top: Math.max(0, (document.querySelector('.habitbar')?.getBoundingClientRect().top || 0) + scrollY - 90) }); },
   editHabit: () => { ui.sheet = "habit"; ui.editHabit = true; },
   removeHabit: () => { const M = byId(ui.who), h = cur(M); if (!confirm(`Remove the ${h.habit} habit and its data?`)) return false; snapshot(); M.habits.splice(M.hi, 1); M.hi = 0; Object.keys(M.bonus).forEach(d => updateBonus(M, d)); ui.sheet = null; save(); toast("Habit removed"); },
@@ -1870,8 +2000,8 @@ const act = {
   backup: () => { if (!S.members.length) { toast("Add yourself first"); return false; } downloadBackup(); },
   restore: () => { document.getElementById("restoreFile").click(); return false; },
   replayTour: () => { ui.sheet = null; setTimeout(() => maybeTour(true), 50); },
-  undo: () => { if (undoSnap) { S = JSON.parse(undoSnap); S.members.forEach(link); undoSnap = null; save(); } else toast("Can't undo after reloading the page"); },
-  levelUp: () => { const m = cur(byId(ui.who)); m.goal += stepUp(m); m.levelAnswered = true; m.leveled = true; save(); toast(`New goal: ${m.goal} ${unitShort(m)}!`); },
+  undo: () => { toast("Today's answer is locked in."); return false; },
+  levelUp: () => { const m = cur(byId(ui.who)); m.goal += stepUp(m); m.levelAnswered = true; m.leveled = true; save(); toast(`New goal: ${goalText(m)}!`); },
   levelNo: () => { cur(byId(ui.who)).levelAnswered = true; save(); },
   readCheers: () => { byId(ui.who).inbox.forEach(c => c.read = true); save(); },
   cheer: v => { const to = byId(document.getElementById("cheerTo").value), me = byId(ui.who); to.inbox.push({ from: me.name, text: CHEERS[v], day: keyFor(0) }); me.sent = (me.sent || 0) + 1; save(); toast(`Cheer sent to ${to.name}!`); },
@@ -1897,29 +2027,38 @@ document.addEventListener("click", ev => {
 });
 function readHabit(f) {
   let habit = f.get("habit") || "Read", icon = "star";
-  if (habit === "__custom") habit = (f.get("customHabit") || "").trim().slice(0, 24) || "My habit";
-  else icon = (HABITS.find(h => h[1] === habit) || ["star"])[0];
-  const goal = Math.max(1, Math.min(300, parseInt(f.get("goal"), 10) || 10));
-  return { habit, habitIcon: icon, unit: UNITS[f.get("unit")] ? f.get("unit") : "min", time: TIMES[f.get("time")] ? f.get("time") : "afterschool", goal };
+  if (habit === "__custom") habit = (f.get("customHabit") || "").trim().replace(/\s+/g, " ").slice(0, 24) || "My habit";
+  const cat = HABITS.find(h => h[1].toLowerCase() === habit.toLowerCase());
+  if (cat) { habit = cat[1]; icon = cat[0]; }
+  const cf = cfgOf({ habit, unit: f.get("unit") }), us = unitsFor(cf);
+  const unit = us.includes(f.get("unit")) ? f.get("unit") : us[0], [lo, hi2] = goalRange({ habit, unit });
+  const n = parseInt(f.get("goal"), 10), goal = unit === "task" ? 1 : Math.max(lo, Math.min(hi2, isNaN(n) ? (cf.goal || 10) : n));
+  return { habit, habitIcon: icon, unit, time: cf.times.includes(f.get("time")) ? f.get("time") : cf.times[0], goal };
 }
+const same = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
 document.addEventListener("submit", ev => {
   if (ev.target.id !== "memberForm" && ev.target.id !== "habitForm") return;
   ev.preventDefault();
   const f = new FormData(ev.target);
   if (ev.target.id === "habitForm") {
     const M = byId(ui.who), v = readHabit(f);
+    if (M.habits.some(h => same(h.habit, v.habit) && !(ui.editHabit && h === cur(M)))) { toast(`You already have a habit called ${v.habit}. Pick a different one.`); return; }
     if (ui.editHabit) { const h = cur(M); if (h.goal !== v.goal) h.startGoal = v.goal; Object.assign(h, v); toast("Habit saved"); }
     else if (M.habits.length < MAX_HABITS) { M.habits.push(newHabit(v)); link(M); M.hi = M.habits.length - 1; toast(`${v.habit} added! ${M.habits.length} of ${MAX_HABITS} habits`); }
     ui.sheet = null; ui.flow = null; save(); render(); return;
   }
-  const vals = { name: f.get("name").trim().slice(0, 16), avatar: f.get("avatar") || "peach" };
+  const vals = { name: f.get("name").trim().replace(/\s+/g, " ").slice(0, 16), avatar: f.get("avatar") || "peach" };
+  if (!vals.name) { toast("Type a nickname first"); return; }
+  const clash = S.members.find(x => same(x.name, vals.name) && x.id !== ui.editId);
+  if (clash) { toast(`Someone here is already called ${clash.name}. Pick a different nickname.`); return; }
   if (ui.editId) Object.assign(byId(ui.editId), vals);
   else { const m = newMember(Object.assign(vals, readHabit(f))); S.members.push(m); ui.who = m.id; }
   ui.sheet = null; save(); render(); maybeTour();
 });
 document.addEventListener("input", ev => { if (ev.target.id === "mkPrompt" && ui.mk) ui.mk.prompt = ev.target.value; if (ev.target.id === "bname" && ui.mk) ui.mk.draft.name = ev.target.value.trim().slice(0, 12); if (ev.target.id === "thPrompt" && ui.themeDraft) ui.themeDraft.text = ev.target.value; });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && ui.sheet) { ui.sheet = null; render(); }
-  if (ev.key === "Enter" && ev.target.id === "friendCode") { act.addFriend(); render(); } });
+  if (ev.key === "Enter" && ev.target.id === "friendCode") { act.addFriend(); render(); }
+  if (ev.key === "Enter" && (ev.target.id === "bname" || ev.target.id === "thPrompt")) { ev.preventDefault(); keepName(); keepThemeText(); ev.target.blur(); } });
 
 /* ===========================================================
    SAMPLE FAMILY — 13 days of simulated data for demos.
@@ -1954,14 +2093,14 @@ function loadSample() {
       } else {
         const e = checkIn(m, day, false, weighted(p.reasons), rng);
         const st = STRATS[e.sid];
-        acceptStrategy(m, day, st.action === "move" ? Object.keys(TIMES).find(t => t !== m.time) : st.action === "anchor" ? ANCHORS[2] : undefined);
+        acceptStrategy(m, day, st.action === "move" ? timesFor(m).find(t => t !== m.time) : st.action === "anchor" ? ANCHORS[2] : undefined);
       }
     }
   }
   // Mia's 2nd habit, simulated AFTER the first ones so the original sample stays the same
   const rng2 = mulberry32(77);
-  const extra = { h: newHabit({ habit: "Sleep on time", habitIcon: "moon", unit: "min", goal: 10, time: "evening" }),
-    base: 0.55, reasons: { busy: 0.5, boring: 0.3, forgot: 0.2 }, eff: { move: 0.8, shrink: 0.6, split: 0.5, anchor: 0.7, alarm: 0.6, buddy: 0.5, choice: 0.5, reward: 0.7, team: 0.6 } };
+  const extra = { h: newHabit({ habit: "Sleep on time", habitIcon: "moon", unit: "bedtime", goal: 1290, time: "night" }),
+    base: 0.55, reasons: { busy: 0.5, boring: 0.3, forgot: 0.2 }, eff: { routine: 0.8, winddown: 0.6, screensoff: 0.7, anchor: 0.7, alarm: 0.6, buddy: 0.5, choice: 0.5, reward: 0.7, team: 0.6 } };
   people[0].m.habits.push(extra.h); link(people[0].m);
   for (let off = -13; off <= -1; off++) {
     const day = keyFor(off), h = extra.h;
@@ -1969,7 +2108,7 @@ function loadSample() {
     const pr = h.pending ? (extra.eff[h.pending.sid] ?? 0.5) : extra.base;
     if (rng2() < pr) checkIn(h, day, true, null, rng2);
     else { const e = checkIn(h, day, false, weighted2(extra.reasons), rng2); const st = STRATS[e.sid];
-      acceptStrategy(h, day, st.action === "move" ? "afterschool" : st.action === "anchor" ? ANCHORS[3] : undefined); }
+      acceptStrategy(h, day, st.action === "move" ? timesFor(h).find(t => t !== h.time) : st.action === "anchor" ? anchorsFor(h)[0] : undefined); }
     updateBonus(people[0].m, day);
   }
   function weighted2(obj) { let r = rng2(), acc = 0; for (const [k, w] of Object.entries(obj)) { acc += w; if (r < acc) return k; } return Object.keys(obj)[0]; }
@@ -1981,7 +2120,7 @@ function loadSample() {
   Object.assign(people[1].m, { buddy: { name: "Beep", s: 3, c1: 10, c2: 21, hc: 6, bc: 3, ec: 27, ac: 1, e: 0, m: 0, h: 4, f: 0, b: 6, p: 0, a: 0 }, home: { theme: "space", seed: 2210, opened: 0, custom: null } });
   Object.assign(people[2].m, { buddy: { name: "Sprout", s: 4, c1: 12, c2: 21, hc: 1, bc: 3, ec: 3, ac: 1, e: 1, m: 2, h: 2, f: 0, b: 0, p: 2, a: 0 }, home: { theme: "playground", seed: 1555, opened: 0, custom: null } });
   people.forEach((p, i) => { p.m.home.opened = Math.max(0, Math.min(12, rewardsEarned(p.m)) - (i === 0 ? 1 : 0)); });
-  const kai = { name: "Kai", buddy: { name: "Zap", s: 7, c1: 13, c2: 0, hc: 0, bc: 3, ec: 3, ac: 0, e: 6, m: 2, h: 0, f: 3, b: 1, p: 3, a: 2 }, home: { theme: "court", seed: 3101, opened: 7 } };
+  const kai = { name: "Kai", prog: { wk: weekNo(), wd: 3, st: 2 }, buddy: { name: "Zap", s: 7, c1: 13, c2: 0, hc: 0, bc: 3, ec: 3, ac: 0, e: 6, m: 2, h: 0, f: 3, b: 1, p: 3, a: 2 }, home: { theme: "court", seed: 3101, opened: 7 } };
   people[0].m.friends = [{ code: encodeProfile(kai), added: "Dec 1" }];
   save();
 }
